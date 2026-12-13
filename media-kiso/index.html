@@ -504,9 +504,9 @@ let mode='auto',topic='',queue=[],cnt=0,cur=null,last='',lastV={},mock=null,sess
 
 function make(fam){const F=FAM[fam];let q;if(F.g){const g=G[fam];for(let i=0;i<20;i++){q=Object.assign({fam,t:g.t,k:g.k,lv:g.lv},g.fn());if(q.ch.length==4&&new Set(q.ch).size==4)break}}else{let vs=F.v;if(vs.length>1)vs=vs.filter(v=>v!==lastV[fam]);q=P(vs);lastV[fam]=q}
  const ai=q.ans!=null?q.ans:0;let order=q.ch.map((_,i)=>i);if(!q.noShuf)order=shuf(order);return Object.assign({},q,{order,ai})}
-function okFam(f){if(mode=='term')return isT(f);if(mode=='star')return (st.star||[]).includes(f);if(mode=='new')return !isT(f)&&!(st.f[f]&&st.f[f].n);if(mode=='wrong')return !!(st.f[f]&&st.f[f].lw);if(isT(f))return false;return !(mode=='topic'&&topic)||FAM[f].t==topic}
+function okFam(f){if(mode=='term')return isT(f);if(mode=='star')return (st.star||[]).includes(f);if(mode=='memo')return !!MEMO[f];if(mode=='new')return !isT(f)&&!(st.f[f]&&st.f[f].n);if(mode=='wrong')return !!(st.f[f]&&st.f[f].lw);if(isT(f))return false;return !(mode=='topic'&&topic)||FAM[f].t==topic}
 function pickFam(){const due=queue.findIndex(x=>x.due<=cnt&&okFam(x.fam));if(due>=0&&mode!='mock')return queue.splice(due,1)[0].fam;
- let fams=Object.keys(FAM);if(mode=='term')fams=fams.filter(isT);else if(mode=='star'||mode=='new')fams=fams.filter(okFam);else if(mode!='wrong')fams=fams.filter(f=>!isT(f));if(mode=='topic'&&topic)fams=fams.filter(f=>FAM[f].t==topic);if(mode=='wrong')fams=fams.filter(f=>st.f[f]&&st.f[f].lw);
+ let fams=Object.keys(FAM);if(mode=='term')fams=fams.filter(isT);else if(mode=='star'||mode=='new'||mode=='memo')fams=fams.filter(okFam);else if(mode!='wrong')fams=fams.filter(f=>!isT(f));if(mode=='topic'&&topic)fams=fams.filter(f=>FAM[f].t==topic);if(mode=='wrong')fams=fams.filter(f=>st.f[f]&&st.f[f].lw);
  if(!fams.length)return null;if(fams.length>1)fams=fams.filter(f=>f!=last);
  const w=fams.map(f=>{const r=st.f[f];const lv=(FAM[f].g?G[f].lv:FAM[f].v[0].lv)=='◎'?3:2;const wr=r&&r.n?1-r.c/r.n:0.5;return lv*(0.5+2*wr)*(r&&r.lw?2:1)*(MEMO[f]?2:1)});
  let x=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<fams.length;i++){x-=w[i];if(x<=0)return fams[i]}return fams[0]}
@@ -592,7 +592,7 @@ function exSubmit(auto){if(!EX||EX.done)return;EX.done=1;EX.auto=auto?1:0;EX.t1=
 function exNew(lim,help){EX={ex:buildExam(),ans:{},t0:Date.now(),lim,help,done:0};exSave();exPaper();window.scrollTo({top:0})}
 // ---- 一問一答 ----
 function modeOptions(){const n=Object.keys(st.f).filter(f=>st.f[f].lw&&FAM[f]).length,m=$('#mode');
- m.innerHTML='<option value="auto">おまかせ（苦手なとこ多め）</option><option value="term">まずは用語から</option><option value="wrong">間違えたとこだけ（'+n+'問）</option><option value="new">まだ解いてない型だけ</option><option value="star">保存した問題（'+(st.star||[]).filter(f=>FAM[f]).length+'問）</option><optgroup label="回でしぼる">'+Object.keys(T).map(k=>'<option value="t:'+k+'">'+T[k]+'</option>').join('')+'</optgroup>';
+ m.innerHTML='<option value="memo">絶対出るとこだけ（'+Object.keys(MEMO).filter(f=>FAM[f]).length+'種類）</option><option value="auto">おまかせ（苦手なとこ多め）</option><option value="term">まずは用語から</option><option value="wrong">間違えたとこだけ（'+n+'問）</option><option value="new">まだ解いてない型だけ</option><option value="star">保存した問題（'+(st.star||[]).filter(f=>FAM[f]).length+'問）</option><optgroup label="回でしぼる">'+Object.keys(T).map(k=>'<option value="t:'+k+'">'+T[k]+'</option>').join('')+'</optgroup>';
  m.value=mode=='topic'?'t:'+topic:mode}
 const wn=modeOptions;
 const setMode=v=>{if(v.startsWith('t:')){mode='topic';topic=v.slice(2)}else{mode=v;topic=''}modeOptions();cur=null;next()};
