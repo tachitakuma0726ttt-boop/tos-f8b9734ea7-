@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="メディア基礎">
+<meta name="theme-color" content="#1f3a5f">
+<title>メディア基礎 期末予想問題</title>
+<meta name="claude:search" content="信号処理の授業の期末試験（線形時不変システム、畳み込み、z変換、FIRフィルタ、IIRフィルタ）に向けた予想問題のページ。本番と同じ形式の60分の模擬試験と、1問ずつ答えと解説を確認する一問一答がある。解答状況の一覧から問題を移動でき、間違えた問題だけの復習、用語集、分野別の正答率表示もある。問題集や模試のように使う学習ツール。">
+<style>
+/* VOICE 落ち着いた問題集 / IDEA 試験の問題用紙と答案 / PICTURE 問題そのもの / COLOUR 紺＋1色 / TYPE Noto Sans JP 14・16・20・28px */
+:root{--fs:14px;--fb:16px;--fh:20px;--fx:28px;color-scheme:light dark;--bg:light-dark(#ffffff,#12161d);--ink:light-dark(#1b1f27,#e6e9ee);--sub:light-dark(#5b6472,#9aa3b2);--line:light-dark(#d5dae2,#343b47);--navy:light-dark(#1f3a5f,#9dbbe3);--acc:light-dark(#c8553d,#e8846c);--on:light-dark(#ffffff,#12161d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fb)/1.7 "Zen Maru Gothic","Noto Sans JP","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+button,select,input{font:inherit;font-size:var(--fb);color:inherit}
+:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.top{padding-top:env(safe-area-inset-top);position:sticky;top:0;z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+.in,main{max-width:760px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.in{padding-top:8px}
+.brand{font-weight:700;color:var(--navy)}.brand span{margin-left:8px;font-size:var(--fs);font-weight:400;color:var(--sub)}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;white-space:nowrap;background:none;border:0;border-bottom:2px solid transparent;padding:6px 12px 8px;min-height:44px;cursor:pointer;color:var(--sub)}
+.tabs button[aria-selected=true]{color:var(--navy);border-bottom-color:var(--navy);font-weight:700}
+main{padding-top:16px;padding-bottom:24px}
+h2{font-size:var(--fh);line-height:1.4;color:var(--navy);margin:24px 0 8px}
+h4{font-size:var(--fb);color:var(--navy);margin:16px 0 4px}
+p{margin:0 0 12px}
+.sub,.src{font-size:var(--fs);color:var(--sub)}
+.btn{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px 16px;min-height:44px;cursor:pointer}
+.btn.main{background:var(--navy);border-color:var(--navy);color:var(--on);font-weight:700}
+.btn[aria-pressed=true]{border:2px solid var(--navy);color:var(--navy);font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:16px 0}
+.row span{display:flex;flex-wrap:wrap;gap:8px}.row.start{justify-content:flex-start}
+select,input[type=search]{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px 10px;min-height:44px}
+table{border-collapse:collapse;width:100%;font-size:var(--fs)}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{color:var(--navy)}td.n,th.n{text-align:right;white-space:nowrap}
+table.info th{white-space:nowrap}
+.scroll{overflow-x:auto}
+.foot{position:sticky;bottom:0;z-index:10;background:var(--bg);border-top:1px solid var(--line);margin-top:24px}
+.fr{display:flex;align-items:center;gap:12px;padding:10px 0}.fr .btn:last-child{margin-left:auto;min-width:8em}
+.term{background:none;border:0;padding:0;font:inherit;color:inherit;border-bottom:1px dotted var(--navy);cursor:pointer}
+#tip{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:2px solid var(--navy)}
+.tin{max-width:760px;margin:0 auto;padding:12px max(4vw,16px) 16px}
+.dd{line-height:1.8}
+details summary{cursor:pointer;color:var(--navy);min-height:40px;display:flex;align-items:center}
+details summary::-webkit-details-marker{display:none}details summary::before{content:"＋";margin-right:6px}details[open]>summary::before{content:"－"}
+.ez{font-size:var(--fh);line-height:1.6;padding:4px 0 8px;border-bottom:1px solid var(--line)}
+.oth td{vertical-align:top}.oth .ol{white-space:nowrap;color:var(--sub);width:2em}.oth td:nth-child(2){width:38%}
+.gl{margin-top:12px}.gl dl{margin:4px 0}.gl dt{font-weight:700;color:var(--navy);margin-top:8px}.gl dd{margin:0 0 0 1em}
+.hs td{text-align:right;padding:2px 10px;border:0;font-size:var(--fb)}.hs tr:last-child td{border-top:1px solid var(--ink)}
+.fig{margin:8px 0 16px}.fig svg{display:block}.figs{display:flex;flex-wrap:wrap;gap:16px}.figs div{text-align:center;font-size:var(--fs)}
+#gq{width:100%;max-width:420px;margin-bottom:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:4.5em;margin-inline-start:-5em;white-space:normal;color:var(--sub)}.stack td:empty{display:none}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap">
+</head>
+<body>
+<header class="top"><div class="in"><div class="brand">メディア基礎 期末対策<span>第8〜12回</span></div>
+<nav class="tabs" role="tablist">
+<button role="tab" data-v="x" aria-selected="true">本番テスト</button>
+<button role="tab" data-v="q" aria-selected="false">一問一答</button>
+<button role="tab" data-v="r" aria-selected="false">赤シート</button>
+<button role="tab" data-v="s" aria-selected="false">成績</button>
+<button role="tab" data-v="g" aria-selected="false">用語集</button>
+<button role="tab" data-v="t" aria-selected="false">出題傾向</button>
+</nav></div></header>
+<main>
+<style>
+.dai h3{font-size:var(--fh);line-height:1.5;color:var(--navy);margin:32px 0 4px;padding-top:16px;border-top:1px solid var(--line)}
+.it{padding:16px 0;border-bottom:1px solid var(--line)}
+.iq{margin:0 0 10px}.no{font-weight:700;color:var(--navy);margin-right:8px}
+.para{line-height:2;margin:16px 0 8px}.bk{display:inline-block;min-width:1.5em;text-align:center;font-weight:700;color:var(--navy)}
+.blr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0}
+.blr .ec{flex:1 1 9em;width:auto;min-height:44px;padding:8px 12px}.blr .ec.dk{flex:0 0 auto}.blr>.bk{flex:none;width:2em}
+.kai{margin-top:10px;padding-top:10px;border-top:1px dotted var(--line)}
+.rs{font-weight:700;margin-right:8px}.rs.ok{color:var(--navy)}.rs.ng{color:var(--acc)}
+.ca{font-weight:700}
+.big2{font-size:var(--fx);font-weight:700;color:var(--navy);margin:8px 0}
+.sg{display:flex;gap:8px;align-items:flex-start;margin:8px 0}.sl{flex:none;width:4.5em;font-size:var(--fs);color:var(--sub);padding-top:10px}
+.cells{display:flex;flex-wrap:wrap;gap:6px}
+.cell{width:44px;height:44px;font-size:var(--fs);background:var(--bg);color:var(--ink);border:1px solid var(--line);cursor:pointer}
+.cell.c-a,.cell.c-ok{background:var(--navy);border-color:var(--navy);color:var(--on)}
+.cell.c-dk{border:1px dashed var(--sub);color:var(--sub)}
+.cell.c-ng{border:2px solid var(--acc);color:var(--acc)}
+.fp{max-height:60vh;overflow:auto;padding:8px 0;border-bottom:1px solid var(--line)}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.tm{font-weight:700;font-variant-numeric:tabular-nums;min-width:5.5em}
+#paper.onlyng .okit{display:none}
+.set{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.set .lab{width:6em;font-weight:700;color:var(--navy)}
+.seg{display:inline-flex;flex-wrap:wrap}.seg button{min-height:44px;padding:8px 16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.seg button+button{border-left:0}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--on);font-weight:700}
+.btn.big{font-size:var(--fh);padding:12px 32px;min-height:56px}
+</style>
+<section id="vx"></section>
+<style>
+.qbar{display:flex;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.qbar label{font-size:var(--fs);color:var(--sub);flex:none}.qbar select{flex:1;max-width:26em}
+.meta{font-size:var(--fs);color:var(--sub);margin:16px 0 4px}
+.qt{font-size:var(--fh);line-height:1.6;margin:0 0 16px}
+.opts,.ich{display:grid;gap:8px}
+.opt,.ec{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:12px 14px;min-height:52px;cursor:pointer;line-height:1.6}
+.opt b,.ec b{flex:none;min-width:1.2em;color:var(--sub)}
+@media(hover:hover){.opt:not(:disabled):hover,.ec:not(:disabled):hover{border-color:var(--navy)}}
+.opt.dk,.ec.dk{border-style:dashed;color:var(--sub)}
+.opt.ok,.ec.ok{border:2px solid var(--navy);color:var(--navy);font-weight:700}
+.opt.ng,.ec.ng{border:2px solid var(--acc);color:var(--acc)}
+.opt.ok::after,.ec.ok::after{content:"正解";margin-left:auto;padding-left:8px;font-size:var(--fs);flex:none}
+.opt.ng::after,.ec.ng::after{content:"あなたの解答";margin-left:auto;padding-left:8px;font-size:var(--fs);flex:none}
+.opt:disabled,.ec:disabled{cursor:default}
+.ec[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--on)}.ec[aria-pressed=true] b{color:var(--on)}
+#hint{margin-top:12px}
+.rhead{margin-top:20px;padding-top:12px;border-top:2px solid currentColor;font-size:var(--fh);scroll-margin-bottom:96px}
+.rhead small{display:block;font-size:var(--fb);color:var(--ink);line-height:1.6;margin-top:4px}
+.rhead.ok{color:var(--navy)}.rhead.ng{color:var(--acc)}
+.empty{margin:32px 0;font-weight:700}
+.keys{margin-top:20px}
+@media(hover:none){.kb{display:none}}
+</style>
+<section id="vq" hidden>
+<div class="qbar"><label for="mode">出題</label><select id="mode"></select></div>
+<div id="qa"></div>
+<p class="src keys">点線の下線がついた言葉は、押すと意味が出るよ。<span class="kb">キーボードなら 1〜4 で答える、5 でわからない、Enter で次へ。</span></p>
+<div class="foot"><div class="fr"><span id="ss" class="src"></span><button class="btn" id="nx">スキップ</button></div></div>
+</section>
+<section id="vr" hidden>
+<h2>赤シート</h2><p class="src">色のついた所が答え。押すと1つずつ見えるよ。期末範囲（第8〜12回）のまとめ・課題・メモの所から作っています。</p><div class="row start"><button class="btn" id="czh">全部かくす</button><button class="btn" id="czs">全部見る</button></div>
+<h2>第8回 LTIシステム</h2><ul class="rs-l"><li>線形システムは<button class="cz" type="button">重ね合わせの原理</button>、つまり<button class="cz" type="button">加法性</button>と<button class="cz" type="button">斉次性</button>を満たす。</li><li>時不変：L[x(n−k)] = <button class="cz" type="button">y(n−k)</button></li><li>離散時間の単位インパルスδ(n)は、n=0で<button class="cz" type="button">1</button>、それ以外は0。</li><li>単位インパルスを入れたときの出力を<button class="cz" type="button">インパルス応答</button>といい、LTIシステムはこれで<button class="cz" type="button">完全に記述できる</button>。</li><li>安定の条件：Σ|h(n)| <button class="cz" type="button">&lt; ∞</button>　因果性の条件：h(n) = 0（<button class="cz" type="button">n&lt;0</button>）</li><li>連続時間の解析は<button class="cz" type="button">ラプラス変換</button>、処理は<button class="cz" type="button">畳み込み積分</button>。離散時間の解析は<button class="cz" type="button">z変換</button>、処理は<button class="cz" type="button">畳み込み（和）</button>。</li><li>ラプラス変換で σ = <button class="cz" type="button">0</button> とするとフーリエ変換になる。</li><li>インパルスの周波数特性は<button class="cz" type="button">フラット</button>なので、インパルス応答はシステムの周波数特性を表す。</li><li>声道をLTIとみなせないのは、声道形状が変化して<button class="cz" type="button">時不変</button>とみなせないから。</li></ul>
+<h2>第9回 畳み込み・伝達関数</h2><ul class="rs-l"><li>y(n) = Σ x(k)<button class="cz" type="button">h(n−k)</button></li><li>畳み込みは、hとxを入れ替えても結果は<button class="cz" type="button">同じ</button>。</li><li>mサンプルとnサンプルの畳み込みは<button class="cz" type="button">m+n−1</button>サンプル。</li><li>h=[1, 2, −1]、x=[2, 1] の畳み込みは<button class="cz" type="button">[2, 5, 0, −1]</button>（練習問題1）</li><li>時間領域の畳み込みは、周波数領域の<button class="cz" type="button">積</button>。時間領域の積は、周波数領域の<button class="cz" type="button">畳み込み</button>（1/2π倍）。</li><li>インパルス応答の周波数特性を<button class="cz" type="button">伝達関数</button>という。Y(ω) = <button class="cz" type="button">H(ω)X(ω)</button></li><li>両辺の対数をとって20倍すると、20log₁₀|Y| = 20log₁₀|H| <button class="cz" type="button">+</button> 20log₁₀|X|</li><li>伝達関数からインパルス応答を得るには<button class="cz" type="button">逆フーリエ変換</button>する。</li></ul>
+<h2>第10回 z変換・極と零点</h2><ul class="rs-l"><li>X(z) = Σ x(n)<button class="cz" type="button">z<sup>−n</sup></button>。1サンプル遅れるごとに<button class="cz" type="button">z<sup>−1</sup></button>をかけて加算する。</li><li>x(0)=3, x(1)=1, x(2)=2, x(3)=−1 のz変換は<button class="cz" type="button">3 + z<sup>−1</sup> + 2z<sup>−2</sup> − z<sup>−3</sup></button>（問題1）</li><li>推移定理：x(n−m) ⇔ <button class="cz" type="button">z<sup>−m</sup>X(z)</button>　畳み込み定理：Y(z) = <button class="cz" type="button">H(z)X(z)</button></li><li>z = <button class="cz" type="button">e<sup>sT</sup></button>。σ=0のときzは<button class="cz" type="button">単位円</button>の上にあり、z変換はフーリエ変換と一致する。</li><li>H(z)=0となるzを<button class="cz" type="button">零点</button>、無限大となるzを<button class="cz" type="button">極</button>という。図では極を<button class="cz" type="button">×</button>、零点を<button class="cz" type="button">○</button>で描く。</li><li>3点移動平均の伝達関数は<button class="cz" type="button">(1/3)(1 + z<sup>−1</sup> + z<sup>−2</sup>)</button>で、<button class="cz" type="button">ローパス</button>フィルタ。</li><li>4点移動平均の零点は z = <button class="cz" type="button">−1, j, −j</button></li><li>y(n) = x(n) − 0.98x(n−1) の伝達関数は<button class="cz" type="button">1 − 0.98z<sup>−1</sup></button>で、高い周波数を<button class="cz" type="button">強調</button>する。</li><li>振幅は、単位円上の点と全<button class="cz" type="button">零点</button>との距離の積 ÷ 全<button class="cz" type="button">極</button>との距離の積。</li><li>分母が1のとき、フィルタ係数bは<button class="cz" type="button">インパルス応答</button>と同じ。</li></ul>
+<h2>第11回 FIRフィルタ</h2><ul class="rs-l"><li>インパルス応答が有限のフィルタを<button class="cz" type="button">FIR</button>フィルタ、無限のフィルタを<button class="cz" type="button">IIR</button>フィルタという。</li><li>M次のFIRフィルタのタップ数は<button class="cz" type="button">M+1</button>。FIRでは、フィルタ係数＝<button class="cz" type="button">インパルス応答</button>。</li><li>FIRの伝達関数は分母が<button class="cz" type="button">1</button>で、特性は<button class="cz" type="button">零点</button>の配置で決まる。</li><li>4種類のフィルタ：<button class="cz" type="button">低域通過</button>・<button class="cz" type="button">高域通過</button>・<button class="cz" type="button">帯域通過</button>・<button class="cz" type="button">帯域阻止</button></li><li>周波数サンプリング法で前後を入れ替えるのは<button class="cz" type="button">因果性</button>を満たすため。窓関数をかけるのは<button class="cz" type="button">矩形窓</button>で切り出した影響（リップル）を抑えるため。</li></ul>
+<h2>第12回 IIRフィルタ</h2><ul class="rs-l"><li>IIRフィルタの伝達関数の分母は<button class="cz" type="button">1でない多項式</button>で、分母の定数項a₀は必ず<button class="cz" type="button">1</button>にする。</li><li>全ての極が単位円の<button class="cz" type="button">内側</button> → 安定。z=1を除く単位円上（単根） → <button class="cz" type="button">臨界安定</button>（振動）。1つ以上の極が外側 → <button class="cz" type="button">不安定</button>（発散）。</li><li>ハウリングは<button class="cz" type="button">不安定（発散）</button>の例。</li><li>y(n) = (1/2)y(n−1) + x(n) の伝達関数は<button class="cz" type="button">1/(1 − (1/2)z<sup>−1</sup>)</button>、インパルス応答は h(n) = <button class="cz" type="button">(1/2)<sup>n</sup></button></li><li>FIRはIIRに比べてタップ数が<button class="cz" type="button">多い</button>が、安定で<button class="cz" type="button">直線位相</button>。IIRはタップ数が<button class="cz" type="button">少ない</button>ので、メモリが小さく高速。</li><li>位相歪みが許されない → <button class="cz" type="button">FIR</button>　高速性が必要で演算量を抑えたい → <button class="cz" type="button">IIR</button></li><li>IIRの設計に使うアナログフィルタの代表的な特性：<button class="cz" type="button">バタワース</button>特性、<button class="cz" type="button">チェビシェフ</button>特性</li></ul>
+</section>
+<section id="vs" hidden>
+<style>
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 6em;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:var(--fs)}
+.track{height:14px;background:var(--line)}.track i{display:block;height:100%;background:var(--navy)}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 5em}.track{grid-column:1/-1;grid-row:2}}
+</style>
+<h2>回ごとの正答率</h2>
+<div id="bars"></div>
+<p id="cov" class="src"></p>
+<h2>本番テストの記録</h2>
+<div class="scroll"><table><thead><tr><th>日時</th><th class="n">得点</th><th class="n">問題1</th><th class="n">問題2</th><th class="n">問題3</th><th class="n">問題4</th><th class="n">時間</th></tr></thead><tbody id="exh"></tbody></table></div>
+<h2>苦手なところ</h2>
+<div class="scroll"><table><thead><tr><th>問題の型</th><th>分野</th><th class="n">正解/解答</th><th>状態</th></tr></thead><tbody id="weak"></tbody></table></div>
+<div class="row"><span class="sub">記録はこのブラウザの中だけに残るよ。</span><span><button class="btn" id="rs">記録を消す</button> <button class="btn" id="rsy" hidden>ほんとに消す</button></span></div>
+<h2>記録を移す</h2>
+<p class="src">claude.aiの画面とダウンロードしたファイルの間で記録を移すときに使ってね。「書き出す」で出た文字をコピーして、移したい方の画面の欄に貼って「読み込む」。</p>
+<textarea id="xio" rows="4" aria-label="記録の文字"></textarea>
+<div class="row start"><button class="btn" id="xout">書き出す（コピー）</button><button class="btn" id="xin">読み込む</button><span id="xmsg" class="src"></span></div>
+</section>
+
+<section id="vg" hidden>
+<h2>用語集</h2>
+<input id="gq" type="search" placeholder="用語をさがす（例：インパルス）" aria-label="用語をさがす">
+<div class="scroll"><table class="stack"><thead><tr><th>用語</th><th>意味</th><th>回</th></tr></thead><tbody id="glt"></tbody></table></div>
+</section>
+<section id="vt" hidden>
+<h2>出題の根拠（第12回「期末試験について」）</h2>
+<p>中間と同じく基本的な用語と概念が中心。基礎（用語・定義・公式・概念・簡単な手計算）が8〜9割、応用（例題程度の数式）が1〜2割。第8〜12回の中でも、特に「テストに出す」と言った所、繰り返し説明した所、毎週の課題。MATLABのコマンドは出題しない。第8回の冒頭では「出す！と言った所を聞いていない学生が多かった」「記号を使った一般化に慣れていない」「不注意なミス」が指摘されている。</p>
+<p>中間の形式（写真の問題2・問題4）は、文中の空欄に入るものを①②から選ぶ穴埋めと、計算過程を書かない答えだけの問題。大問1は考え方を選ぶ選択式。「本番テスト」はこの形式に合わせて、問題1 選択式（考え方）、問題2 ①②から選ぶ穴埋め、問題3・4 答えだけを選ぶ計算問題、の構成にしています。一問一答では「概念」「穴埋め」「計算」「用語」の4形式で出題します。</p>
+<h2>PDFに書き込まれていたメモ</h2>
+<p>資料のPDFに入っていたメモです。メモが付いた所は、本番テストでも一問一答でも多めに出します。</p>
+<div class="scroll"><table class="stack"><thead><tr><th>場所</th><th>メモ</th><th>ページの内容</th></tr></thead><tbody>
+<tr><td>第8回 p.4</td><td>次の回は点数高めで簡単な計算が多い、テストに絶対出て配点に多い／次は記述や計算問題が増える可能性大</td><td>期末試験の対策</td></tr>
+<tr><td>第9回 p.11</td><td>計算問題として配点高く出てきます</td><td>講義内容とポリシー（簡単な手計算の習得）</td></tr>
+<tr><td>第9回 p.29</td><td>これの手計算を絶対に出すらしい</td><td>練習問題1（h=[1,2,−1]、x=[2,1]の畳み込み）</td></tr>
+<tr><td>第9回 p.54</td><td>配点高く出すから絶対間違えないように</td><td>まとめ（畳み込みの手計算、インパルス応答と伝達関数）</td></tr>
+<tr><td>第10回 p.24</td><td>簡単すぎるからこれをまんま出すかはわからないが、この形式の計算を必ず出すらしい</td><td>問題1（z変換の計算）</td></tr>
+<tr><td>第10回 p.47</td><td>絶対に出すから覚えておいて</td><td>Z変換まとめ</td></tr>
+<tr><td>第10回 p.48</td><td>復習項目＝出すところ</td><td>復習項目（z変換の仕方、伝達関数、極と零点）</td></tr>
+<tr><td>第11回 p.13</td><td>必ず出る</td><td>ここまでのまとめ（インパルス応答、畳み込み和）</td></tr>
+<tr><td>第12回 p.26</td><td>必ずテストに出す</td><td>極の配置とフィルタの安定性</td></tr>
+</tbody></table></div>
+<h2>出やすい所の一覧</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>確度</th><th>出題が予想される内容</th><th>根拠となる資料</th></tr></thead><tbody id="trend"></tbody></table></div>
+<p class="sub">確度：◎は課題・まとめ・「重要」「正解は資料から見つけること」と書かれた所、○は本文の例題・説明。</p>
+</section>
+</main>
+<style>
+/* 画面の大きさに合わせて自動で切り替え（文字は各段階とも整数px） */
+@media (max-height:640px),(max-width:520px){
+:root{--fs:13px;--fb:15px;--fh:17px;--fx:22px}
+main{padding-top:8px;padding-bottom:12px}
+h2{margin:12px 0 6px}h4{margin:10px 0 2px}p{margin:0 0 8px}
+.opt,.ec{padding:8px 12px;min-height:44px}.opts,.ich{gap:6px}
+.it{padding:10px 0}.dai h3{margin:16px 0 4px;padding-top:10px}.para{margin:10px 0 4px}.blr{padding:4px 0}
+.qbar{padding-bottom:8px}.meta{margin:10px 0 2px}.qt{margin:0 0 10px}#hint{margin-top:6px}
+.rhead{margin-top:12px;padding-top:8px}.kai{margin-top:6px;padding-top:6px}
+.set{padding:6px 0}.btn.big{padding:8px 24px;min-height:44px}.row{margin:10px 0}
+.fr{padding:6px 0}.foot{margin-top:12px}
+.fig{margin:4px 0 10px}.fig svg{width:140px;height:auto}.figs svg{width:110px}
+th,td{padding:6px}
+}
+@media (max-height:640px){.xin{display:none}.brand{display:none}.in{padding-top:0}.tabs button{min-height:40px;padding:4px 12px 6px}}
+@media (max-height:460px){.top{position:static}}
+@media (min-width:1100px) and (min-height:820px){
+:root{--fs:15px;--fb:18px;--fh:24px;--fx:32px}
+.in,main{max-width:960px}
+.opt,.ec{padding:14px 16px;min-height:56px}
+.fig svg{width:220px;height:auto}.figs svg{width:150px}
+}
+</style>
+<style>
+.cz{font:inherit;background:var(--acc);color:var(--acc);border:0;padding:0 6px;margin:0 2px;cursor:pointer;line-height:1.7}
+.cz.on{background:none;color:var(--acc);font-weight:700;border-bottom:1px solid var(--acc)}
+.cz sup{color:inherit}
+.rs-l{padding-left:20px;line-height:2}.rs-l li{margin-bottom:6px}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}.mrow .meta{margin:0}
+.star{min-height:36px;padding:4px 12px;font-size:var(--fs)}
+.trap{margin:8px 0 0;font-size:var(--fs)}.trap b{color:var(--acc)}
+#xio{width:100%;font:inherit;font-size:var(--fs);background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px}
+</style>
+<div id="tip" hidden></div>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const T={L8:'第8回 LTIシステム',C9:'第9回 畳み込み・伝達関数',Z10:'第10回 z変換・極と零点',F11:'第11回 FIRフィルタ',I12:'第12回 IIRフィルタ'};
+const zp=k=>k==0?'':k==1?'z<sup>−1</sup>':'z<sup>−'+k+'</sup>';
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const P=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const num=v=>{const s=String(Math.round(v*1000)/1000);return s.replace('-','−')};
+function poly(c){let s='';c.forEach((v,k)=>{if(Math.abs(v)<1e-12)return;const a=Math.abs(v),neg=v<0;let t=(a==1&&k>0?'':num(a))+zp(k);s+=s?(neg?' − ':' + ')+t:(neg?'−':'')+t});return s||'0'}
+const arr=a=>'['+a.map(num).join(', ')+']';
+function conv(x,h){const y=Array(x.length+h.length-1).fill(0);x.forEach((a,i)=>h.forEach((b,j)=>y[i+j]+=a*b));return y}
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+function fr(n,d){if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;n/=g;d/=g;return d==1?num(n):(n<0?'−':'')+Math.abs(n)+'/'+d}
+
+const S=[];
+function s(fam,t,k,lv,src,q,ch,why,f){S.push({fam,t,k,lv,src,q,ch,why,f})}
+s('lin-def','L8','概念','◎','第8回 線形システム','線形システムが満たす「重ね合わせの原理」は、どの2つの性質からなるか。',['加法性と斉次性','因果性と安定性','時不変性と因果性','周期性と対称性'],'足し算がそのまま通る（加法性）、定数倍がそのまま通る（斉次性）。この2つをまとめて重ね合わせの原理という。','L[a₁x₁(n)+a₂x₂(n)] = a₁y₁(n)+a₂y₂(n)');
+s('lin-def','L8','概念','◎','第8回 線形システム','L[a x(n)] = a y(n) が表す性質は？',['斉次性','加法性','時不変性','因果性'],'入力をa倍したら出力もa倍。定数倍がそのまま通る性質が斉次性。','L[a x(n)] = a y(n)');
+s('lin-def','L8','概念','◎','第8回 線形システム','L[x₁(n)+x₂(n)] = y₁(n)+y₂(n) が表す性質は？',['加法性','斉次性','時不変性','安定性'],'入力を足したものの出力が、それぞれの出力の和になる性質が加法性。','L[x₁+x₂] = y₁+y₂');
+s('ti-def','L8','概念','◎','第8回 線形時不変システム','システムが「時不変」であることを表す式は？',['L[x(n−k)] = y(n−k)','L[a x(n)] = a y(n)','L[x₁(n)+x₂(n)] = y₁(n)+y₂(n)','h(n) = 0 (n&lt;0)'],'入力をkサンプル遅らせたら、出力もkサンプル遅れるだけで形は変わらない。これが時不変。','L[x(n−k)] = y(n−k)');
+s('ti-def','L8','概念','◎','第8回 重要事項の確認1','LTIシステムで、入力をa倍してkサンプルシフトしたときの出力は？',['a y(n−k)','y(n−k)/a','a y(n) + k','y(an − k)'],'線形なのでa倍、時不変なのでkサンプルシフト。両方まとめてa y(n−k)。','L[a x(n−k)] = a y(n−k)');
+s('ti-def','L8','概念','◎','第8回 線形時不変システム','線形性と時不変性をあわせ持つシステムを何と呼ぶか。',['線形時不変（LTI）システム','因果性システム','安定システム','非線形システム'],'Linear Time Invariant＝LTI。','');
+s('imp-def','L8','概念','◎','第8回 インパルス応答','インパルス応答とは何か。',['システムに単位インパルスδ(n)を入力したときの出力h(n)','システムに正弦波を入力したときの出力','出力信号をフーリエ変換したもの','入力信号と出力信号の比'],'L[δ(n)] = h(n)。LTIシステムはこのh(n)だけで完全に記述できる。','L[δ(n)] = h(n)');
+s('imp-def','L8','概念','◎','第8回 復習項目','LTIシステムの特性を完全に記述できるものは？',['インパルス応答','入力信号の振幅','出力信号の最大値','サンプリング周波数'],'どんな入力も、δ(n)をx(k)倍してkずらしたものの和で書ける。だからh(n)さえ分かれば出力が全部計算できる。','x(n)=Σ x(k)δ(n−k)');
+s('delta-d','L8','概念','○','第8回 離散時間での単位インパルス','離散時間の単位インパルスδ(n)の定義として正しいものは？',['n=0で1、n≠0で0','n=0で∞、n≠0で0','すべてのnで1','n=0で0、n≠0で1'],'連続時間のδ(t)はt=0で∞（積分すると1）。離散時間のδ(n)はn=0でちょうど1。混同に注意。','δ(n)=1 (n=0), 0 (n≠0)');
+s('stab-h','L8','概念','◎','第8回 離散時間システムの安定性','離散時間システムが安定（有限な入力に対して出力が有限）であるための、インパルス応答h(n)の条件は？',['Σ|h(n)| &lt; ∞','h(n) = 0 (n&lt;0)','h(0) = 1','Σh(n) = 0'],'インパルス応答の絶対値の総和が有限なら安定。h(n)=0 (n&lt;0) は因果性の条件なので取り違えに注意。','Σ|h(n)| &lt; ∞');
+s('stab-h','L8','概念','◎','第8回 離散時間システムの安定性','LTIシステムが因果性をもつための必要十分条件は？',['h(n) = 0 (n&lt;0)','Σ|h(n)| &lt; ∞','h(n) = 0 (n&gt;0)','h(n)が周期的'],'未来の入力に依存しない＝入力が来る前に出力が出ない。だから負の時刻のインパルス応答は0。','h(n) = 0 (n&lt;0)');
+s('stab-h','L8','概念','◎','第8回 離散時間システムの安定性','因果性システムの説明として正しいものは？',['出力が未来の入力に依存しない','有限な入力に対して出力が有限である','入力をシフトすると出力も同じだけシフトする','入力をa倍すると出力もa倍になる'],'2番目は安定性、3番目は時不変性、4番目は斉次性の説明。','');
+s('analysis','L8','概念','◎','第8回 まとめ','離散時間の信号・システムの「解析手法」と「処理手法」の組み合わせは？',['解析：z変換／処理：畳み込み（和）','解析：ラプラス変換／処理：畳み込み積分','解析：z変換／処理：畳み込み積分','解析：ラプラス変換／処理：畳み込み（和）'],'連続時間ならラプラス変換と畳み込み積分。離散時間ならz変換と畳み込み和。','');
+s('analysis','L8','概念','◎','第8回 まとめ','連続時間の信号・システムの「解析手法」と「処理手法」の組み合わせは？',['解析：ラプラス変換／処理：畳み込み積分','解析：z変換／処理：畳み込み（和）','解析：z変換／処理：畳み込み積分','解析：ラプラス変換／処理：畳み込み（和）'],'連続時間は積分、離散時間は和。解析は連続ならラプラス、離散ならz。','y(t)=∫x(τ)h(t−τ)dτ');
+s('lap-four','L8','概念','○','第8回 ラプラス変換','ラプラス変換（s=σ+jω）とフーリエ変換の関係として正しいものは？',['σ=0のときフーリエ変換に一致する（フーリエ変換はラプラス変換の特殊な場合）','ω=0のときフーリエ変換に一致する','ラプラス変換はフーリエ変換の特殊な場合','両者に関係はない'],'ラプラス変換は x(t)e<sup>−σt</sup> のフーリエ変換。σ=0なら e<sup>−σt</sup>=1 で、フーリエ変換そのもの。','X(s)=∫x(t)e<sup>−st</sup>dt, s=σ+jω');
+s('flat','L8','概念','◎','第8回 復習項目','インパルス応答がシステムの周波数特性を表している理由は？',['インパルスの周波数特性がフラット（フーリエ変換が1）だから','インパルスが周期信号だから','インパルスの振幅が無限大だから','インパルスが低い周波数しか含まないから'],'全周波数を同じ大きさで含む信号を入れた応答なので、出てきたものがそのままシステムの特性になる。','∫δ(t)e<sup>−jωt</sup>dt = 1');
+s('flat','L8','概念','○','第8回・第9回 用語の整理','頭部インパルス応答（HRIR）をフーリエ変換したものを何と呼ぶか。',['頭部伝達関数（HRTF）','声道伝達関数','窓関数','単位インパルス列'],'インパルス応答のフーリエ変換＝伝達関数。頭部なら頭部伝達関数。','伝達関数 = インパルス応答のフーリエ変換');
+s('vt-lti','L8','概念','◎','第8回 課題2','声道（声門から口唇・鼻孔までの空間）を線形時不変システムとみなすときに問題となることは？',['声道形状が変化するため、時不変とみなせない','声道は音を通さないため、線形とみなせない','声道は短すぎるため、インパルス応答が存在しない','声道は因果性をもたないため'],'しゃべると口の形（声道形状）が変わる＝システムが時間で変わる＝時不変ではない。発展：高音域では声帯振動が声道形状の影響を受けるので、線形ともみなせない。','');
+s('vt-lti','L8','概念','◎','第8回 課題3','防災無線の屋外拡声器から受聴者までの経路（位置・方向は一定）をLTIシステムとみなせる条件として最も適切なものは？',['風・別の音源・経路上の物体の移動など、経路を変化させる要因がないこと','拡声器の音量を時間とともに大きくすること','受聴者が移動し続けること','気温が大きく変化すること'],'経路が時間で変わらなければ時不変。風、別の音源、物体の移動のほか、長時間だと気温が変わって音速が変わるのも経路を変える要因。','');
+s('fill-lti','L8','穴埋め','◎','第8回 復習項目','LTIシステムの特性は（イ）で完全に記述できる。（イ）は単位インパルスを入力したときの応答で、その（ロ）は伝達関数と呼ばれる。',['イ：インパルス応答　ロ：フーリエ変換','イ：伝達関数　ロ：逆フーリエ変換','イ：インパルス応答　ロ：微分','イ：窓関数　ロ：フーリエ変換'],'LTIシステムは、単位インパルスを入れたときの出力（インパルス応答）さえ分かれば、どんな入力に対する出力も計算できる。インパルス応答をフーリエ変換したものが伝達関数。逆に伝達関数を逆フーリエ変換すると、インパルス応答に戻る。','h(n) ⟺ H(ω)');
+s('fill-lti','L8','穴埋め','◎','第8回 線形システム','線形システムとは（イ）の原理、すなわち加法性と（ロ）を満たすシステムである。',['イ：重ね合わせ　ロ：斉次性','イ：重ね合わせ　ロ：因果性','イ：サンプリング　ロ：斉次性','イ：不確定性　ロ：安定性'],'線形＝重ね合わせの原理が成り立つこと。重ね合わせの原理は、加法性（足し算がそのまま通る）と斉次性（定数倍がそのまま通る）の2つ。因果性は「未来の入力に依存しない」、安定性は「出力が有限」で、別の性質。','');
+
+s('conv-def','C9','概念','◎','第9回 畳み込み','インパルス応答h(n)のLTIシステムに入力x(n)を入れたときの出力y(n)を求める式は？',['y(n) = Σ x(k) h(n−k)','y(n) = Σ x(k) h(k)','y(n) = x(n) + h(n)','y(n) = x(n) / h(n)'],'入力の各サンプルx(k)で、h(n)をx(k)倍してkだけずらしたものを全部足す。これが畳み込み和。','y(n)=Σ x(k)h(n−k) = Σ h(k)x(n−k)');
+s('conv-def','C9','計算','○','第8回 一般的に書くと','畳み込みで y(3) を表す式は？（x, h とも n≧0 のみ値をもつ）',['x(0)h(3)+x(1)h(2)+x(2)h(1)+x(3)h(0)','x(0)h(0)+x(1)h(1)+x(2)h(2)+x(3)h(3)','x(3)h(3)','x(0)h(3)+x(3)h(0)'],'xの番号とhの番号の和が3になる組を全部足す。','y(n)=Σ x(k)h(n−k)');
+s('conv-def','C9','計算','○','第9回 アニメーションで表すと','畳み込みで y(2) を表す式は？（x, h とも n≧0 のみ値をもつ）',['x(0)h(2)+x(1)h(1)+x(2)h(0)','x(0)h(0)+x(1)h(1)+x(2)h(2)','x(2)h(2)','x(0)h(2)+x(2)h(0)'],'番号の和が2になる組：(0,2)(1,1)(2,0)。','y(n)=Σ x(k)h(n−k)');
+s('comm','C9','概念','◎','第9回 練習問題3・畳み込みのまとめ','畳み込みについて正しいものは？',['hとxを入れ替えて計算しても同じ結果になる','hとxを入れ替えると符号が反転する','入れ替えると結果が時間反転する','入れ替えると結果の長さが変わる'],'練習問題2と3は、hとxを入れ替えただけで答えがまったく同じだった。','x(n)*h(n) = h(n)*x(n)');
+s('conv-prod','C9','概念','◎','第9回 重要！','時間領域の畳み込みは、周波数領域では何になるか。',['積','和','畳み込み','商'],'逆に、時間領域の積は周波数領域の畳み込み（1/2π倍）。セットで覚える。','x₁(t)*x₂(t) ⟺ X₁(ω)X₂(ω)');
+s('conv-prod','C9','概念','◎','第9回 重要！','時間領域の積 x₁(t)x₂(t) は、周波数領域では何になるか。',['X₁(ω)とX₂(ω)の畳み込みの1/2π倍','X₁(ω)X₂(ω)','X₁(ω)+X₂(ω)','X₁(ω)/X₂(ω)'],'畳み込み⇔積 の逆向き。係数1/2πがつく。','x₁(t)x₂(t) ⟺ (1/2π) X₁(ω)*X₂(ω)');
+s('tf-def','C9','概念','◎','第9回 インパルス応答と伝達関数','Y(ω)=H(ω)X(ω) において、H(ω)は何か。',['インパルス応答の周波数特性（伝達関数）','入力信号の周波数特性','出力信号のパワースペクトル','窓関数のスペクトル'],'出力の周波数特性＝インパルス応答の周波数特性（伝達関数）×入力の周波数特性。','Y(ω)=H(ω)X(ω)');
+s('tf-def','C9','概念','◎','第9回 復習事項','Y(ω)=H(ω)X(ω) の両辺の絶対値の常用対数をとって20倍すると、どうなるか。',['20log₁₀|Y| = 20log₁₀|H| + 20log₁₀|X|','20log₁₀|Y| = 20log₁₀|H| × 20log₁₀|X|','20log₁₀|Y| = 20log₁₀|H| − 20log₁₀|X|','20log₁₀|Y| = 20log₁₀(|H|+|X|)'],'log(ab) = log a + log b。対数をとると積が和になる。','log(ab) = log a + log b');
+s('ifft','C9','概念','◎','第9回 課題3','伝達関数からインパルス応答を得るにはどうすればよいか。',['伝達関数を逆（離散）フーリエ変換する','伝達関数を微分する','伝達関数の逆数をとる','伝達関数を2乗する'],'インパルス応答をフーリエ変換すると伝達関数なので、逆向きは逆フーリエ変換。厳密には、fmaxまでしか求めていない場合、fmax〜2fmaxの成分を複素共役で作ってから逆変換する。','h(n) ⟺ H(ω)');
+s('ifft','C9','概念','○','第9回 用語と概念の整理 例：声道','声帯音源に声道インパルス応答を畳み込むと何が起こるか。',['声道を通過した影響が付与され、ブザー音が母音になる','声帯音源の周波数が2倍になる','声帯音源が時間反転される','雑音だけが除去される'],'/a/と/i/でインパルス応答が違う→畳み込んだ波形が違う→母音の違いになる。','y(n)=h(n)*x(n)');
+s('ifft','C9','概念','○','第9回 復習事項','DFT・逆DFTで、時間領域と周波数領域について仮定していることは？',['双方で周期性を仮定している（インパルス応答も伝達関数も周期信号として扱う）','時間領域だけ周期性を仮定している','周波数領域だけ周期性を仮定している','どちらも非周期と仮定している'],'切り出した部分が周期的に繰り返すとみなしている。','');
+s('fill-conv','C9','穴埋め','◎','第9回 インパルス応答と伝達関数のまとめ','時間領域の（イ）は周波数領域の積になる。さらに両辺の対数をとると、積は（ロ）になる。',['イ：畳み込み　ロ：和','イ：積　ロ：差','イ：畳み込み　ロ：商','イ：和　ロ：積'],'時間領域の畳み込みは、周波数領域では積になる（第9回「重要！」）。対数には log(ab) = log a + log b の性質があるので、両辺の対数をとると積が和になる。','y=h*x ⟺ Y=HX');
+s('fill-conv','C9','穴埋め','◎','第9回 課題2','xがmサンプル、yがnサンプルの信号のとき、x*yは（イ）サンプルになる。また、x*yと y*xは（ロ）。',['イ：m+n−1　ロ：等しい','イ：m+n　ロ：等しい','イ：m×n　ロ：異なる','イ：m+n−1　ロ：異なる'],'筆算すると、最後の行は先頭から(n−1)個右にずれるので、長さは m+(n−1)。例：課題1は h（3点）と x（2点）で4点。また、畳み込みは順序を入れ替えても同じ結果になる（練習問題2と3）。','長さ m+n−1、交換法則');
+
+s('zt-prop','Z10','概念','◎','第10回 Z変換の性質(1) 推移定理','x(n)⇔X(z) のとき、x(n−m) のz変換は？',['z<sup>−m</sup>X(z)','z<sup>m</sup>X(z)','X(z) − m','mX(z)'],'1サンプル遅れるごとにz<sup>−1</sup>をかける。','x(n−m) ⇔ z<sup>−m</sup>X(z)');
+s('zt-prop','Z10','概念','◎','第10回 Z変換の性質(2) 畳み込み定理','y(n)=h(n)*x(n) をz変換するとどうなるか。',['Y(z) = H(z)X(z)','Y(z) = H(z) + X(z)','Y(z) = H(z)*X(z)（畳み込みのまま）','Y(z) = H(z)/X(z)'],'時間領域の畳み込みはz領域の積。このH(z)も伝達関数。','Y(z) = H(z)X(z)');
+s('zt-prop','Z10','概念','◎','第10回 Z変換の方法','片側z変換の定義式は？',['X(z) = Σ<sub>n=0</sub><sup>∞</sup> x(n)z<sup>−n</sup>','X(z) = Σ<sub>n=0</sub><sup>∞</sup> x(n)z<sup>n</sup>','X(z) = ∫x(t)e<sup>−st</sup>dt','X(z) = Σ<sub>n=0</sub><sup>∞</sup> x(n)z<sup>−1</sup>'],'n=0から足すのが片側、n=−∞から足すのが両側z変換。','X(z) = Σ x(n)z<sup>−n</sup>');
+s('z-four','Z10','概念','○','第10回 z変換の由来','z変換では、zをどのように置いたか（Tはサンプリング周期）。',['z = e<sup>sT</sup>','z = e<sup>−sT</sup>','z = sT','z = 1/s'],'サンプル値信号のラプラス変換で e<sup>sT</sup> を z と置いた。z変換はデジタル信号に対するラプラス変換。','z = e<sup>sT</sup>, s = σ+jω');
+s('z-four','Z10','概念','◎','第10回 Z変換とフーリエ変換','z変換がフーリエ変換と一致するのは、zがz平面のどこにあるときか。',['単位円の上（σ=0）','実軸の上','原点','単位円の外側'],'z = e<sup>σT</sup>e<sup>jωT</sup>。σ=0なら|z|=1で単位円上。離散時間フーリエ変換はz変換の特殊な場合。','z = e<sup>σT</sup>e<sup>jωT</sup>');
+s('pz-def','Z10','概念','◎','第10回 極と零点','伝達関数H(z)の「極」とは何か。',['H(z)が無限大になるzの値（分母＝0）','H(z)が0になるzの値（分子＝0）','H(z)が1になるzの値','単位円と実軸の交点'],'零点はH(z)=0（分子の根）、極はH(z)=∞（分母の根）。','');
+s('pz-def','Z10','概念','◎','第10回 極と零点','伝達関数H(z)の「零点」とは何か。',['H(z)が0になるzの値（分子＝0）','H(z)が無限大になるzの値（分母＝0）','z=0のこと','H(z)の最大値'],'零点は分子の根、極は分母の根。','');
+s('pz-def','Z10','概念','○','第10回 MATLABによる極と零点の表示','極零配置図で、一般に極と零点はそれぞれ何の記号で表すか。',['極：×　零点：○','極：○　零点：×','極：●　零点：□','極：△　零点：▽'],'授業スライドの図（MATLABのzplaneの表示）では、極を×、零点を○で描く。第12回の課題3の図も、×（極）で描かれている。','');
+s('pz-def','Z10','概念','○','第10回 処理内容の詳細','3点移動平均 H(z)=(1/3)z<sup>−2</sup>(z<sup>2</sup>+z+1) の極はどこか。',['z = 0','z = 1','z = −1','極はない'],'z<sup>−2</sup> = 1/z<sup>2</sup> なので z=0 で無限大。零点は z<sup>2</sup>+z+1=0 の解。','');
+s('ma-lpf','Z10','概念','◎','第10回 比較結果','3点移動平均をかけると信号が「右にシフトし、滑らかになる」。その理由の組み合わせは？',['シフト：過去の点を使うため／滑らか：高周波成分（ギザギザ）が除去されるため','シフト：未来の点を使うため／滑らか：低周波成分が除去されるため','シフト：窓関数のため／滑らか：高周波成分が強調されるため','シフト：サンプリング周波数が変わるため／滑らか：ハイパスフィルタのため'],'y(n)の計算にx(n), x(n−1), x(n−2)を使うので遅れる。高い周波数ほど弱まるのでローパスフィルタ。','y(n) = {x(n)+x(n−1)+x(n−2)}/3');
+s('pz-eff','Z10','概念','○','第10回 伝達関数の振幅の意味','伝達関数の振幅の、z平面での意味として正しいものは？',['単位円上の点と全零点との距離の積 ÷ 全極との距離の積','単位円上の点と原点との距離','全零点の座標の和','極の数 ÷ 零点の数'],'単位円上の点が零点に近づくと分子が小さくなり、その周波数が弱まる（ディップ）。','|H| = 零点までの距離の積 / 極までの距離の積');
+s('pz-eff','Z10','概念','◎','第11回 質問への回答','単位円の上や近くに零点があると、その角度に対応する周波数はどうなるか。',['弱められる（谷ができる）','強められる（山ができる）','位相だけが変わる','変化しない'],'零点は谷。単位円の内側で円に近い極は山。','');
+s('pz-eff','Z10','概念','◎','第11回 質問への回答','単位円の内側で、単位円に近い位置に極があると、その角度に対応する周波数はどうなるか。',['強められる（山ができる）','弱められる（谷ができる）','完全に0になる','変化しない'],'極は山、零点は谷。','');
+s('pz-eff','Z10','概念','◎','第10回 課題3（第11回 解説）','y(n)=x(n)−0.98x(n−1) の周波数特性の変化として正しいものは？',['低い周波数ほど抑圧され、高い周波数ほど強調される（プリエンファシス）','高い周波数ほど抑圧される（ローパス）','すべての周波数が同じだけ強調される','特定の1つの周波数だけが除去される'],'H(z)=1−0.98z<sup>−1</sup>。零点z=0.98が z=1（0 Hz）のすぐそばにあるので低域が弱まる。音声分析で多用。','H(z) = 1 − 0.98z<sup>−1</sup>');
+s('coef','Z10','概念','◎','第10回 H(z)の一般形','H(z)=(b₀+b₁z<sup>−1</sup>+…)/(a₀+a₁z<sup>−1</sup>+…)（a₀=1）で、分母が1のとき b₀, b₁, … は何と同一か。',['インパルス応答','極','零点','入力信号'],'分母が1ならFIR。フィルタ係数b<sub>k</sub>がそのままインパルス応答h(k)。','');
+s('ma-zero','Z10','計算','◎','第10回 課題2（第11回 解説）','4点移動平均 H(z)=(1/4)(1+z<sup>−1</sup>+z<sup>−2</sup>+z<sup>−3</sup>) の零点は？',['z = −1, j, −j','z = 1, j, −j','z = 0（3重）','z = −1, 1, j'],'1+z<sup>−1</sup>+z<sup>−2</sup>+z<sup>−3</sup> = (1+z<sup>−1</sup>)(1+z<sup>−2</sup>) = 0 から、z=−1 と z<sup>2</sup>=−1（z=±j）。','(1+z<sup>−1</sup>)(1+z<sup>−2</sup>)');
+s('ma-zero','Z10','計算','◎','第10回 処理内容の詳細','3点移動平均 H(z)=(1/3)(1+z<sup>−1</sup>+z<sup>−2</sup>) の零点は？',['z = (−1±√3 j)/2','z = (1±√3 j)/2','z = −1, 1','z = 0（2重）'],'H(z)=(1/3)z<sup>−2</sup>(z<sup>2</sup>+z+1)。z<sup>2</sup>+z+1=0 を解の公式で解く。','z = (−b±√(b²−4ac))/2a');
+s('ma-zero','Z10','計算','○','第10回 移動平均','2点移動平均 H(z)=(1/2)(1+z<sup>−1</sup>) の零点は？',['z = −1','z = 1','z = 0','z = ±j'],'1+z<sup>−1</sup>=0 → z<sup>−1</sup>=−1 → z=−1（ナイキスト周波数）。','');
+s('fill-zt','Z10','穴埋め','◎','第10回 Z変換まとめ','z変換では、1サンプルの遅れごとに（イ）をかけて加算する。z変換は（ロ）の信号に対するラプラス変換とみなせる。',['イ：z<sup>−1</sup>　ロ：デジタル（離散時間）','イ：z　ロ：アナログ（連続時間）','イ：z<sup>−1</sup>　ロ：アナログ（連続時間）','イ：e<sup>−jω</sup>　ロ：周期'],'z変換は x(0) + x(1)z<sup>−1</sup> + x(2)z<sup>−2</sup> + … のように、1サンプル遅れるごとにz<sup>−1</sup>をかけて足す。サンプル値信号のラプラス変換で z = e<sup>sT</sup> と置いたものなので、デジタル信号に対するラプラス変換といえる。','x(n−m) ⇔ z<sup>−m</sup>X(z)');
+s('fill-zt','Z10','穴埋め','○','第10回 伝達関数の周波数応答','3点移動平均は（イ）周波数領域の変化は小さく、（ロ）周波数領域は弱められるので、（ハ）フィルタである。',['イ：低い　ロ：高い　ハ：ローパス','イ：高い　ロ：低い　ハ：ハイパス','イ：低い　ロ：高い　ハ：ハイパス','イ：高い　ロ：低い　ハ：ローパス'],'3点移動平均の振幅特性は、低い周波数ではほとんど変化せず、高い周波数ほど下がる（ディップがある）。低い方を通して高い方を弱めるのでローパスフィルタ。','');
+
+s('fir-def','F11','概念','◎','第11回 FIRフィルタ（定義）','FIRフィルタとはどんなフィルタか。',['インパルス応答が有限長のフィルタ','インパルス応答が無限長のフィルタ','過去の出力をフィードバックするフィルタ','必ず不安定になるフィルタ'],'Finite Impulse Response＝有限インパルス応答。IIRはInfinite（無限）。','');
+s('fir-def','F11','概念','◎','第11回 ちなみに・・・','IIRフィルタとはどんなフィルタか。',['インパルス応答が無限長のフィルタ','インパルス応答が有限長のフィルタ','零点だけをもつフィルタ','窓関数で設計するフィルタ'],'Infinite Impulse Response＝無限インパルス応答。','');
+s('fir-def','F11','概念','◎','第11回 FIRフィルタの伝達関数','M次FIRフィルタの伝達関数は？',['H(z) = b₀+b₁z<sup>−1</sup>+…+b<sub>M</sub>z<sup>−M</sup>','H(z) = 1/(1+a₁z<sup>−1</sup>+…+a<sub>M</sub>z<sup>−M</sup>)','H(z) = b₀+b₁z+…+b<sub>M</sub>z<sup>M</sup>','H(z) = b₀/(1+a₁z<sup>−1</sup>)'],'分母が1の、z<sup>−1</sup>の多項式。','H(z) = Σ b<sub>k</sub>z<sup>−k</sup>');
+s('fir-zero','F11','概念','◎','第11回 FIRフィルタの伝達関数','FIRフィルタの特性（伝達関数の特性）は何の配置で決まるか。',['零点','極','窓関数の幅','サンプリング周波数だけ'],'分母が1なので、特性は係数b<sub>k</sub>を係数とする多項式の零点で決まる。','');
+s('fir-zero','F11','概念','◎','第11回 FIRフィルタの伝達関数','ナイキスト周波数の近く（z=−1付近）に零点が集中しているFIRフィルタは何フィルタか。',['低域通過（ローパス）フィルタ','高域通過（ハイパス）フィルタ','帯域通過フィルタ','帯域阻止フィルタ'],'z=−1は角度π＝ナイキスト周波数、z=1は0 Hz。ナイキスト付近でH=0なら高い周波数が弱まる。','z = e<sup>jωT</sup>');
+s('fir-zero','F11','概念','◎','第12回 質問その2','FIRフィルタにおける「フィルタ係数」と「インパルス応答」の関係は？',['まったく同じもの（呼び方が違うだけ）','フィルタ係数はインパルス応答のフーリエ変換','フィルタ係数はインパルス応答の逆数','無関係'],'実装の視点ではフィルタ係数、理論の視点ではインパルス応答。係数で重み付けして加算する処理＝インパルス応答の畳み込み。','');
+s('fsm','F11','概念','○','第11回 落穂拾い1','周波数サンプリング法で、逆DFTで得たインパルス応答の前後を入れ替える理由は？',['負の領域にも信号があり因果性に反するので、右にシフト（遅延）させるため','振幅を2倍にするため','窓関数をかけるため','直流成分を除去するため'],'数学的に正しい信号は0を中心に左右対称で、負の時刻にも値がある。そのままでは因果性に反するので遅らせる。','');
+s('fsm','F11','概念','○','第11回 落穂拾い2','周波数サンプリング法で、最後に窓関数（ハニング窓など）をかける理由は？',['矩形窓で切り出したことになっており、その影響（振幅特性が平坦でない＝リップル）を抑えるため','インパルス応答を長くするため','位相を反転させるため','サンプリング周波数を上げるため'],'有限の点数で打ち切った＝矩形窓をかけた状態。そのため通過域が平坦にならない。','');
+s('fsm','F11','概念','○','第11回 周波数サンプリング法の流れ','周波数サンプリング法の手順の順序として正しいものは？',['通過域1・阻止域0を設定→鏡像で残りを決定→逆DFT→前後入れ替え→窓関数','逆DFT→通過域1・阻止域0を設定→窓関数→鏡像→前後入れ替え','窓関数→逆DFT→通過域1・阻止域0を設定→前後入れ替え→鏡像','前後入れ替え→窓関数→通過域1・阻止域0を設定→逆DFT→鏡像'],'1点数を決める 2周波数間隔 3通過域1・阻止域0 4直流成分と鏡像 5逆フーリエ変換 6前後入れ替え 7窓関数。','');
+s('fsm','F11','概念','○','第11回 フィルタ設計へ応用するには','周波数サンプリング法で、ナイキスト周波数からサンプリング周波数までの成分はどう決めるか。',['ナイキスト周波数までの成分の複素共役（鏡像）として決める','すべて0にする','すべて1にする','直流成分と同じ値にする'],'実信号のDFTでは、X(N−k)はX(k)の複素共役。','X(N−k) = X(k)の複素共役');
+s('filt4','F11','概念','◎','第11回 4種類のフィルタ','4種類の基本的なフィルタ特性の組み合わせとして正しいものは？',['低域通過・高域通過・帯域通過・帯域阻止','低域通過・高域通過・窓関数・移動平均','FIR・IIR・バタワース・チェビシェフ','ハニング・ハミング・ブラックマン・矩形'],'通過域と阻止域の並び方で4種類。','');
+s('fill-fir','F11','穴埋め','◎','第11回 FIRフィルタ（定義）','M次のFIRフィルタの次数は（イ）、タップ数は（ロ）である。',['イ：M　ロ：M+1','イ：M+1　ロ：M','イ：M　ロ：M','イ：M−1　ロ：M'],'係数はb₀〜b<sub>M</sub>のM+1個。これがタップ数。','次数M、タップ数M+1');
+s('fill-fir','F11','穴埋め','◎','第11回 重要項目のまとめ','線形時不変システムのインパルス応答が有限のときは（イ）フィルタで、インパルス応答は（ロ）と同じものである。',['イ：FIR　ロ：フィルタ係数','イ：IIR　ロ：フィルタ係数','イ：FIR　ロ：極','イ：IIR　ロ：窓関数'],'インパルス応答が有限ならFIR、無限ならIIR。FIRでは、フィルタ係数b₀〜b<sub>M</sub>がそのままインパルス応答h(0)〜h(M)（第12回 質問その2）。','');
+
+s('iir-den','I12','概念','◎','第12回 まとめと復習項目','FIRフィルタとIIRフィルタの伝達関数の違いとして正しいものは？',['FIRは分母が1、IIRは分母が1でない多項式（極が存在する）','FIRは分子が1、IIRは分子が多項式','FIRは分母に極があり、IIRには零点しかない','違いはない'],'分母がある＝H(z)が無限大になる点（極）がある。','');
+s('iir-den','I12','概念','◎','第12回 課題1','H(z)=(b₀+b₁z<sup>−1</sup>+…+b<sub>M</sub>z<sup>−M</sup>)/(1+a₁z<sup>−1</sup>+…+a<sub>N</sub>z<sup>−N</sup>) がFIRフィルタになる条件は？',['a₁〜a<sub>N</sub>がすべて0（分母が1）','b₀〜b<sub>M</sub>がすべて0','a₁〜a<sub>N</sub>のうち少なくとも1つが0でない','M = N'],'IIRは逆に、a₁〜a<sub>N</sub>が0とは限らない（少なくとも1つが0でない）とき。','');
+s('iir-den','I12','概念','◎','第12回 課題1','同じ形の伝達関数 H(z)=(b₀+…+b<sub>M</sub>z<sup>−M</sup>)/(1+a₁z<sup>−1</sup>+…+a<sub>N</sub>z<sup>−N</sup>) がIIRフィルタになる条件は？',['a₁〜a<sub>N</sub>のうち少なくとも1つが0でない（分母が1でない）','a₁〜a<sub>N</sub>がすべて0','b₀が0','M &gt; N'],'分母が1でない多項式になれば極が現れ、インパルス応答が無限に続く。','');
+s('iir-den','I12','概念','○','第12回 IIRフィルタの一般系','IIRフィルタの伝達関数の一般形で、分母の定数項（a₀にあたる項）は？',['必ず1にする','必ず0にする','b₀と同じ値','任意の値でよい'],'スライドに「必ず1にする！」とある。','');
+s('stab-rule','I12','概念','◎','第12回 極の配置とフィルタの安定性','IIRフィルタが安定であるための極の条件は？',['すべての極が単位円の内側にある','すべての零点が単位円の内側にある','1つ以上の極が単位円の外側にある','極が実軸上にある'],'すべて内側→安定。z=1を除く単位円上（すべて単根、外側なし）→臨界安定（振動）。1つでも外側→不安定（発散）。','|極| &lt; 1 → 安定');
+s('stab-rule','I12','概念','◎','第12回 極の配置とフィルタの安定性','1つ以上の極が単位円の外側にあるIIRフィルタはどうなるか。',['不安定（発散）','安定','臨界安定（振動）','直線位相になる'],'1つでも極が単位円の外側にあると、インパルス応答がどんどん大きくなって止まらない（発散）。ハウリングがこの例。すべて内側なら安定、z=1を除く単位円上（単根）なら臨界安定（振動）。','');
+s('stab-rule','I12','概念','◎','第12回 極の配置とフィルタの安定性','z=1を除く単位円上に極があり（すべて単根）、外側に極がないIIRフィルタはどうなるか。',['臨界安定（振動）','安定','不安定（発散）','FIRフィルタになる'],'授業ではピーという音が鳴った（ハウリングの前兆現象）。','');
+s('stab-rule','I12','概念','◎','第12回 物理的な意味','ハウリングは、IIRフィルタのどの状態の例か。',['不安定（発散）','安定','臨界安定と無関係な直線位相','FIRフィルタ'],'スピーカから出た音がマイクに拾われて再び拡声される帰還ループ。極が単位円の外にあり発散する。','y(n) = 10x(n) − 1.001y(n−2)');
+s('stab-rule','I12','概念','◎','第12回 フィードバックがあるシステム','IIRフィルタが、無限長のインパルス応答を有限の計算で実現できる理由は？',['過去の出力を戻すフィードバック（帰還）をもつから','窓関数で打ち切るから','サンプリング周波数を無限に上げるから','零点を無限個もつから'],'例：y(n)=(1/2)y(n−1)+x(n)。過去の出力y(n−1)を使う。','');
+s('fill-cmp','I12','穴埋め','◎','第12回 課題2','FIRフィルタは、IIRフィルタに比べてタップ数が（イ）が、安定していて直線位相特性を持つ。IIRフィルタは直線位相特性を持たないが、タップ数が（ロ）ので、必要なメモリが小さく高速な演算が可能である。',['イ：多い　ロ：少ない','イ：少ない　ロ：多い','イ：多い　ロ：多い','イ：少ない　ロ：少ない'],'同じ性能なら、IIRのほうが少ない次数で済む。','');
+s('fill-cmp','I12','穴埋め','◎','第12回 まとめと復習項目','IIRフィルタは、すべての極が単位円の（イ）にあれば安定、1つでも（ロ）にあれば不安定である。',['イ：内側　ロ：外側','イ：外側　ロ：内側','イ：上　ロ：内側','イ：内側　ロ：上'],'すべての極が単位円の内側なら安定。1つでも外側にあれば不安定（発散）。z=1を除く単位円上（単根）なら臨界安定（振動）。','');
+s('fill-cmp','I12','穴埋め','○','第12回 FIRフィルタとIIRフィルタ','FIRフィルタは（イ）位相で波形が変わらない。IIRフィルタは（ロ）位相で波形が変化する。',['イ：直線　ロ：非直線','イ：非直線　ロ：直線','イ：直線　ロ：直線','イ：非直線　ロ：非直線'],'FIRは直線位相（どの周波数も同じだけ遅れるので、波形が変わらない）、IIRは非直線位相（波形が変化する）。第12回のFIRとIIRの比較表より。','');
+s('cmp','I12','概念','◎','第12回 FIRとIIRの比較','FIRフィルタの特徴として正しいものは？',['安定で、直線位相（波形が変化しない）','設計によっては不安定になる','非直線位相で波形が変化する','少ないタップ数で急峻な特性が得られる'],'FIR：安定・直線位相・急峻にするとタップ数が増える（大メモリ・低速）。IIR：不安定の可能性・非直線位相・少ないタップで急峻・小メモリ・高速。','');
+s('cmp','I12','概念','◎','第12回 IIRフィルタの特徴','IIRフィルタの特徴として正しいものは？',['極と零点の組み合わせで、少ない次数で急峻な特性を作れる','必ず安定である','直線位相である','同じ性能ならFIRよりタップ数が多い'],'動作が速く、必要なメモリが少ないので安価。','');
+s('cmp','I12','概念','○','第12回 FIRフィルタとIIRフィルタの選択','「時間遅れは許容されても、位相歪みが許されない（パルス伝送など）」場合に選ぶべきフィルタは？',['FIRフィルタ','IIRフィルタ','どちらでもよい','チェビシェフ特性のIIRフィルタ'],'位相歪みNG・絶対的な安定性が必要・時変フィルタ → FIR。','');
+s('cmp','I12','概念','○','第12回 FIRフィルタとIIRフィルタの選択','「高速性が必要で演算量を抑えたい、急峻な周波数特性が必要」な場合に選ぶべきフィルタは？',['IIRフィルタ','FIRフィルタ','移動平均','どちらでもよい'],'高速・急峻・非常に低い周波数帯域の制御 → IIR。','');
+s('cmp','I12','概念','○','第12回 IIRフィルタの設計','IIRフィルタの設計で使われる、アナログフィルタの代表的な特性の組み合わせは？',['バタワース特性とチェビシェフ特性','ハニング窓とハミング窓','移動平均とプリエンファシス','周波数サンプリング法と窓関数法'],'アナログフィルタの伝達関数を設計し、双一次変換法などでデジタルに変換する。','');
+
+const CX={"「重ね合わせの原理」は、どの2つ": ["因果性は「未来の入力に依存しない」、安定性は「出力が有限」。どちらも重ね合わせの原理ではない", "時不変性は「遅らせても同じ反応」。重ね合わせの原理ではない", "線形性の定義には出てこない"], "L[a x(n)] = a y(n) が表す": ["加法性は L[x₁+x₂]=y₁+y₂（足し算が通る）", "時不変性は L[x(n−k)]=y(n−k)（遅らせても同じ）", "因果性は h(n)=0 (n<0)（未来に依存しない）"], "L[x₁(n)+x₂(n)] = y₁(n)+y₂(n) が表す": ["斉次性は L[a x]=a y（定数倍が通る）", "時不変性は L[x(n−k)]=y(n−k)", "安定性は「有限な入力に対して出力が有限」"], "「時不変」であることを表す式": ["斉次性（定数倍が通る）の式", "加法性（足し算が通る）の式", "因果性の条件"], "入力をa倍してkサンプルシフト": ["a倍が、aで割る形になっている", "遅れが「kを足す」形になっている（遅れは n−k）", "a倍が時間nにかかっている"], "線形性と時不変性をあわせ持つ": ["未来の入力に依存しないシステム", "出力が有限に収まるシステム", "線形ではないシステム"], "インパルス応答とは何か": ["正弦波を入れた出力は、その1つの周波数での反応にすぎない", "出力をフーリエ変換したものは「出力の周波数特性」", "周波数領域での比 Y(ω)/X(ω) は伝達関数"], "特性を完全に記述できるものは": ["入力の性質で、システムの性質ではない", "出力の一部の値で、システム全体は分からない", "サンプリングの細かさで、システムの性質ではない"], "δ(n)の定義として正しい": ["これは連続時間のδ(t)の定義", "すべてのnで1なのは単位インパルスではない", "0と1が逆"], "安定（有限な入力": ["これは因果性の条件", "h(0)の値だけでは安定かどうか決まらない", "総和が0でも、絶対値の総和が無限なら安定ではない"], "因果性をもつための必要十分条件": ["これは安定性の条件", "正の時刻が0では、出力がほとんど出ない", "周期的かどうかは因果性と関係ない"], "因果性システムの説明として正しい": ["安定性の説明", "時不変性の説明", "斉次性の説明"], "離散時間の信号・システムの「解析手法」": ["連続時間の組み合わせ", "離散時間は積分ではなく和", "離散時間の解析はラプラス変換ではなくz変換"], "連続時間の信号・システムの「解析手法」": ["離散時間の組み合わせ", "連続時間の解析はz変換ではなくラプラス変換", "連続時間は和ではなく積分"], "ラプラス変換（s=σ+jω）とフーリエ変換の関係": ["σとωが逆。σ=0のときに一致する", "逆。特殊な場合なのはフーリエ変換のほう", "σ=0で一致するので関係がある"], "インパルス応答がシステムの周波数特性を表している理由": ["単位インパルスは一瞬だけの信号で、周期信号ではない", "離散時間のδ(n)はn=0で1。理由は周波数特性がフラットなこと", "低い周波数だけでなく、全周波数を同じ大きさで含む"], "頭部インパルス応答（HRIR）をフーリエ変換": ["声道インパルス応答をフーリエ変換したもの", "信号の両端を0に近づける関数", "インパルスを並べた信号で、伝達関数ではない"], "声道（声門から口唇・鼻孔までの空間）を線形時不変": ["声道は声が通る空間なので音を通す", "声道にもインパルス応答がある（第9回で声道インパルス応答を使った）", "問題は因果性ではなく、形が変わること（時不変でない）"], "防災無線の屋外拡声器": ["条件は「経路が変わらないこと」。音量を変えることではない", "受聴者が動くと経路が変わり、時不変ではなくなる", "気温が変わると音速が変わり、経路が変化する"], "LTIシステムの特性は（イ）で完全に": ["イとロの関係が逆（伝達関数を逆フーリエ変換するとインパルス応答）", "ロは微分ではなくフーリエ変換", "窓関数は信号を切り出すための関数"], "線形システムとは（イ）の原理": ["因果性は重ね合わせの原理に入らない", "サンプリングは信号を離散化すること", "不確定性も安定性も線形の定義には出てこない"], "出力y(n)を求める式は": ["h(k)のままでずらしていない。正しくは h(n−k)", "足し算ではなく畳み込み", "割り算ではなく畳み込み"], "畳み込みで y(3) を表す": ["番号が同じ同士をかけている。正しくは番号の和が3になる組", "1組だけで、ほかの組が抜けている", "両端の2組だけで、真ん中の組が抜けている"], "畳み込みで y(2) を表す": ["番号が同じ同士をかけている。正しくは番号の和が2になる組", "1組だけで、ほかの組が抜けている", "両端の2組だけで、真ん中の x(1)h(1) が抜けている"], "畳み込みについて正しいものは": ["符号は変わらない（練習問題2と3は同じ答え）", "時間反転もしない", "長さは m+n−1 で、入れ替えても同じ"], "時間領域の畳み込みは、周波数領域では何": ["和ではなく積", "畳み込みになるのは「時間領域の積」のほう", "商ではなく積"], "時間領域の積 x₁(t)x₂(t)": ["積になるのは「時間領域の畳み込み」のほう", "和にはならない", "商にはならない"], "H(ω)は何か": ["入力の周波数特性はX(ω)", "出力の周波数特性はY(ω)。H(ω)はシステムの特性", "窓関数とは関係ない"], "常用対数をとって20倍": ["対数をとると、かけ算は足し算になる", "引き算になるのは割り算の対数", "和の対数ではなく、積の対数を分けたもの"], "伝達関数からインパルス応答を得る": ["微分ではなく逆フーリエ変換", "逆数をとっても時間の信号には戻らない", "2乗するとパワーになるだけ"], "声帯音源に声道インパルス応答": ["周波数が2倍になるわけではない", "時間反転はしない", "雑音除去ではなく、声道の響きが加わる"], "DFT・逆DFTで": ["周波数領域でも周期性を仮定している", "時間領域でも周期性を仮定している", "両方とも周期性を仮定している"], "時間領域の（イ）は周波数領域の積": ["積になるのは時間領域の畳み込み。対数で積は差ではなく和", "対数をとると積は商ではなく和", "和は周波数領域で積にならない"], "x*yは（イ）": ["m+nでは1多い", "長さはかけ算ではなく、入れ替えても結果は同じ", "長さは合っているが、入れ替えても結果は同じ"], "x(n−m) のz変換": ["指数の符号が逆。遅れはマイナス", "mを引くのではなく、z<sup>−m</sup>をかける", "mをかけるのではなく、z<sup>−m</sup>をかける"], "y(n)=h(n)*x(n) をz変換": ["和ではなく積", "z変換すると畳み込みは積になる", "割り算になるのは H(z)=Y(z)/X(z) の形"], "片側z変換の定義式": ["指数の符号が逆", "これはラプラス変換の定義", "z<sup>−1</sup>ではなく z<sup>−n</sup>（nごとに変わる）"], "zをどのように置いたか": ["指数の符号が逆", "指数関数ではなく、ただのかけ算になっている", "この式は使っていない"], "z変換がフーリエ変換と一致する": ["実軸の上ではなく、|z|=1の円の上", "原点ではない", "外側ではない。σ=0は単位円の上"], "「極」とは何か": ["これは零点", "H(z)=1になる点に名前はない", "単位円と実軸の交点は z=±1"], "「零点」とは何か": ["これは極", "z=0が零点とは限らない", "最大値ではなく、H(z)=0になる点"], "一般に極と零点はそれぞれ何の記号": ["記号が逆", "授業の図では使わない記号", "授業の図では使わない記号"], "3点移動平均 H(z)=(1/3)z": ["z=1ではH(z)=1で無限大にならない", "z=−1ではH(z)=1/3で無限大にならない", "z<sup>−2</sup>があるので、z=0で無限大になる（極がある）"], "「右にシフトし、滑らかになる」": ["移動平均は過去の点を使う。低い周波数は残る", "窓関数は使っていない。高周波は弱まる", "サンプリング周波数は変わらない。ハイパスではなくローパス"], "伝達関数の振幅の、z平面での意味": ["原点との距離ではない", "座標の和ではない", "個数の比ではない"], "単位円の上や近くに零点": ["山ができるのは極が近いとき", "位相だけでなく振幅が下がる", "振幅が小さくなる"], "単位円に近い位置に極": ["谷ができるのは零点が近いとき", "0になるのは零点の上", "振幅が大きくなる"], "y(n)=x(n)−0.98x(n−1) の周波数特性": ["逆。零点がz=0.98（0 Hz付近）にあるので低域が弱まる", "周波数によって変わり方が違う", "1つの周波数ではなく、低い周波数全体が弱まる"], "分母が1のとき b₀, b₁, … は何と同一": ["極は分母が0になる点（分母が1なら極は原点だけ）", "零点は分子が0になる点", "入力信号はフィルタに入れる信号"], "4点移動平均 H(z)=(1/4)": ["z=1を入れると1+1+1+1=4で0にならない", "z<sup>−3</sup>があるのでz=0は極（零点ではない）", "z=1は零点ではない"], "3点移動平均 H(z)=(1/3)(1+z": ["符号が違う。z²+z+1=0の解は(−1±√3 j)/2", "z=±1を入れても0にならない", "z=0は極"], "2点移動平均 H(z)=(1/2)(1+z": ["z=1では1+1=2で0にならない", "z=0は極", "z=±jでは0にならない"], "z変換では、1サンプルの遅れごとに（イ）": ["遅れはzではなくz<sup>−1</sup>。z変換はデジタル（離散時間）信号用", "イは合っているが、z変換はデジタル信号に対するもの", "e<sup>−jω</sup>ではなくz<sup>−1</sup>。周期の信号に限らない"], "3点移動平均は（イ）周波数領域": ["逆。高い周波数が弱まる", "低い方が残り高い方が弱まるのはハイパスではなくローパス", "高低が逆"], "FIRフィルタとはどんなフィルタ": ["無限長はIIR", "フィードバックをもつのはIIR", "FIRは安定"], "IIRフィルタとはどんなフィルタ": ["有限長はFIR", "IIRは極ももつ", "窓関数で設計するのはFIR（周波数サンプリング法）"], "M次FIRフィルタの伝達関数": ["分母に多項式があるのはIIR", "指数の符号が逆", "分母があるのはIIR"], "何の配置で決まるか": ["FIRは分母が1なので極は原点だけ", "窓関数は設計に使うが、特性を決めるのは零点の配置", "サンプリング周波数だけでは決まらない"], "ナイキスト周波数の近く（z=−1付近）": ["高い周波数が弱まるので、高域通過ではない", "帯域通過は真ん中だけ通す", "帯域阻止は真ん中だけ止める"], "「フィルタ係数」と「インパルス応答」の関係": ["フーリエ変換すると伝達関数になる", "逆数ではない", "同じもの"], "前後を入れ替える理由": ["振幅は変わらない", "窓関数は最後の手順で別", "直流成分の除去ではない"], "最後に窓関数（ハニング窓など）をかける理由": ["長さは変わらない", "位相の反転ではない", "サンプリング周波数は変わらない"], "周波数サンプリング法の手順の順序": ["逆DFTは係数の設定の後", "窓関数は最後", "前後入れ替えは逆DFTの後"], "ナイキスト周波数からサンプリング周波数までの成分": ["0にすると実数の信号にならない", "1にすると全部通してしまう", "直流成分と同じにする理由はない"], "4種類の基本的なフィルタ特性": ["窓関数・移動平均は特性の種類ではない", "FIR・IIRは作り方、バタワース・チェビシェフはアナログフィルタの特性", "窓関数の名前"], "M次のFIRフィルタの次数は（イ）": ["次数とタップ数が逆", "タップ数はM+1", "次数はM"], "インパルス応答が有限のときは（イ）": ["有限はIIRではなくFIR", "インパルス応答は極ではなく、フィルタ係数と同じ", "有限はFIR。インパルス応答は窓関数ではない"], "FIRフィルタとIIRフィルタの伝達関数の違い": ["分子ではなく分母の違い", "逆。極があるのはIIR", "分母が違う"], "がFIRフィルタになる条件": ["b（分子）が全部0だと出力が0になる", "これはIIRになる条件", "次数が同じかどうかは関係ない"], "がIIRフィルタになる条件": ["これはFIRになる条件", "b₀が0かどうかは関係ない", "次数の大小は関係ない"], "分母の定数項（a₀にあたる項）は": ["0ではなく1", "b₀とは関係ない", "必ず1にする"], "IIRフィルタが安定であるための極の条件": ["安定性を決めるのは零点ではなく極", "外側に極があると不安定", "実軸上かどうかは関係ない"], "1つ以上の極が単位円の外側にあるIIRフィルタはどうなるか": ["安定はすべての極が内側のとき", "臨界安定は単位円の上のとき", "位相とは関係ない"], "z=1を除く単位円上に極があり": ["安定はすべて内側のとき", "不安定は外側に極があるとき", "極があるのでFIRではない"], "ハウリングは": ["安定なら音は大きくならない", "意味のない組み合わせ", "FIRはフィードバックがない"], "無限長のインパルス応答を有限の計算で": ["窓関数で打ち切るのはFIRの設計", "サンプリング周波数は関係ない", "零点の数は関係ない"], "FIRフィルタは、IIRフィルタに比べてタップ数が（イ）": ["逆。FIRの方がタップ数が多い", "IIRは少ない", "FIRは多い"], "IIRフィルタは、すべての極が単位円の（イ）": ["内外が逆", "上は臨界安定、内側は安定", "上は臨界安定"], "FIRフィルタは（イ）位相で": ["逆", "IIRは非直線位相", "FIRは直線位相"], "FIRフィルタの特徴として正しい": ["不安定になる可能性があるのはIIR", "非直線位相なのはIIR", "少ないタップで急峻なのはIIR"], "IIRフィルタの特徴として正しい": ["IIRは不安定になる可能性がある", "直線位相なのはFIR", "タップ数が多いのはFIR"], "位相歪みが許されない": ["IIRは非直線位相で位相が歪む", "どちらでもよくはない", "チェビシェフ特性もIIRなので位相が歪む"], "高速性が必要で演算量を抑えたい": ["FIRはタップ数が多く遅い", "移動平均はFIRの一種", "どちらでもよくはない"], "アナログフィルタの代表的な特性の組み合わせ": ["窓関数の名前", "FIRの例と前処理", "FIRの設計方法"]};S.forEach(q=>{const k=Object.keys(CX).find(k=>q.q.includes(k));if(k)q.cx=[''].concat(CX[k])});
+const EZ={"「重ね合わせの原理」は、どの2つ": "「足したら、答えも足したもの」「2倍したら、答えも2倍」。この2つがそろえば線形。名前は加法性と斉次性だよ。", "L[a x(n)] = a y(n) が表す": "入れるのを2倍にしたら、出てくるのもちょうど2倍。これが斉次性。", "L[x₁(n)+x₂(n)] = y₁(n)+y₂(n) が表す": "2つまとめて入れても、別々に入れて足しても同じ答え。これが加法性。", "「時不変」であることを表す式": "今日やっても明日やっても同じ反応、ってこと。入力を遅らせたら、出力も同じだけ遅れて出てくるだけ。", "入力をa倍してkサンプルシフト": "線形だからa倍、時不変だから同じだけ遅れる。合わせて「a倍して遅れる」。", "線形性と時不変性をあわせ持つ": "線形で、しかも時不変。だから「線形時不変（LTI）システム」。名前そのまんま。", "インパルス応答とは何か": "部屋で手を「パン！」って1回たたいたときに返ってくる響き。それがインパルス応答だよ。", "特性を完全に記述できるものは": "「パン！」の響きさえわかれば、どんな音を入れたらどうなるか全部計算できちゃう。", "δ(n)の定義として正しい": "デジタルのインパルスは「最初の1回だけ1、あとはずっと0」。シンプル。", "安定（有限な入力": "出力が暴走しない＝安定。響きの大きさを全部足しても有限なら、暴走しないってこと。", "因果性をもつための必要十分条件": "入力が来る前に音が出たらおかしいよね。だからマイナスの時刻の響きは0。", "因果性システムの説明として正しい": "因果性＝未来のことはズルできない。今までの入力だけで出力が決まる。", "離散時間の信号・システムの「解析手法」": "デジタル（とびとび）なら、z変換で調べて、足し算で畳み込む。", "連続時間の信号・システムの「解析手法」": "アナログ（なめらか）なら、ラプラス変換で調べて、積分で畳み込む。", "ラプラス変換（s=σ+jω）とフーリエ変換の関係": "ラプラス変換のσを0にしたらフーリエ変換。フーリエ変換はラプラス変換の一部ってこと。", "インパルス応答がシステムの周波数特性を表している理由": "インパルスは低い音も高い音も全部同じ量だけ入ってる。だから返ってきた響きを見れば、どの音が強まった・弱まったかがわかる。", "頭部インパルス応答（HRIR）をフーリエ変換": "インパルス応答をフーリエ変換したら「伝達関数」。頭の場合だから頭部伝達関数。", "声道（声門から口唇・鼻孔までの空間）を線形時不変": "しゃべると口の形がどんどん変わるよね。形が変わる＝いつも同じ反応じゃない＝時不変とはいえない。", "防災無線の屋外拡声器": "音の通り道が変わらなければ、いつでも同じ反応＝時不変。風とか物が動くと通り道が変わっちゃう。", "LTIシステムの特性は（イ）で完全に": "「パン！」の響き（インパルス応答）で全部わかる。それをフーリエ変換したのが伝達関数。", "線形システムとは（イ）の原理": "線形＝重ね合わせの原理＝「足し算が通る」＋「何倍かが通る（斉次性）」。", "出力y(n)を求める式は": "入力の1個1個に響きをくっつけて、ずらして全部足す。それが畳み込みの式。", "畳み込みで y(3) を表す": "y(3)は「xの番号＋hの番号＝3」になるペアを全部かけて足すだけ。", "畳み込みで y(2) を表す": "y(2)は「xの番号＋hの番号＝2」になるペアを全部かけて足すだけ。", "畳み込みについて正しいものは": "畳み込みは、かけ算みたいに順番を入れ替えても答えは同じ。", "時間領域の畳み込みは、周波数領域では何": "時間で畳み込み ⇔ 周波数でかけ算。めんどうな畳み込みが、周波数で見るとただのかけ算になる。", "時間領域の積 x₁(t)x₂(t)": "さっきの逆パターン。時間でかけ算 ⇔ 周波数で畳み込み。", "H(ω)は何か": "出力＝システムのクセ×入力。そのクセのほうH(ω)が伝達関数。", "常用対数をとって20倍": "logをとると、かけ算が足し算に変わる。だからdBだと「出力＝クセ＋入力」で見られる。", "伝達関数からインパルス応答を得る": "インパルス応答→伝達関数がフーリエ変換。逆向きだから逆フーリエ変換。", "声帯音源に声道インパルス応答": "のどのブザーみたいな音に、口の中の響きがくっつくと「あ」「い」みたいな母音になる。", "DFT・逆DFTで": "DFTは、切り取った部分がずっとくり返すものとして計算する。時間も周波数も「くり返し」扱い。", "時間領域の（イ）は周波数領域の積": "時間で畳み込み ⇔ 周波数でかけ算。logをとればかけ算は足し算。", "x*yは（イ）": "畳み込むと長さは「足して1引く」。順番を入れ替えても答えは同じ。", "x(n−m) のz変換": "1つ遅れるごとにz⁻¹をかける。m回遅れたらz⁻ᵐ。", "y(n)=h(n)*x(n) をz変換": "z変換すると、畳み込みはかけ算になっちゃう。楽！", "片側z変換の定義式": "n番目の値に z⁻ⁿ をかけて、0番目から全部足すだけ。", "zをどのように置いたか": "z＝e^(sT) って置いて、ラプラス変換をラクに書けるようにしたのがz変換。", "z変換がフーリエ変換と一致する": "zが半径1の円（単位円）の上にいるとき、z変換はフーリエ変換と同じになる。", "「極」とは何か": "分母が0になって、値が無限大にぶっとぶ点が「極」。", "「零点」とは何か": "分子が0になって、値がちょうど0になる点が「零点」。", "一般に極と零点はそれぞれ何の記号": "図だと、極は×、零点は○で描く。", "3点移動平均 H(z)=(1/3)z": "z⁻²って1/z²のこと。z=0で分母が0になるから、極はz=0。", "「右にシフトし、滑らかになる」": "過去の点を使うから、ちょっと遅れて右にずれる。平均するとギザギザ（高い音）が消えてなめらかに。", "伝達関数の振幅の、z平面での意味": "円の上の点から、零点までの距離と極までの距離で大きさが決まる。零点に近いと小さく、極に近いと大きく。", "単位円の上や近くに零点": "零点の近く＝その周波数が弱まる（谷になる）。", "単位円に近い位置に極": "極の近く＝その周波数が強まる（山になる）。", "y(n)=x(n)−0.98x(n−1) の周波数特性": "今の値から1つ前の値をほぼ引き算。ゆっくりした変化（低い音）は消えて、速い変化（高い音）が残る。", "分母が1のとき b₀, b₁, … は何と同一": "分母が1なら、かける数（係数）がそのままインパルス応答の値になる。", "4点移動平均 H(z)=(1/4)": "1+z⁻¹+z⁻²+z⁻³=0 を解くと、z=−1, j, −j。", "3点移動平均 H(z)=(1/3)(1+z": "z²+z+1=0 を解の公式で解くと、z=(−1±√3 j)/2。", "2点移動平均 H(z)=(1/2)(1+z": "1+z⁻¹=0 だから z⁻¹=−1、つまり z=−1。", "z変換では、1サンプルの遅れごとに（イ）": "1つ遅れるごとにz⁻¹をかける。z変換はデジタル信号用のラプラス変換みたいなもの。", "3点移動平均は（イ）周波数領域": "平均するとギザギザが消える。低い音は残って高い音は弱まる＝ローパス。", "FIRフィルタとはどんなフィルタ": "FIR＝響きがいつか必ず0で終わるフィルタ。", "IIRフィルタとはどんなフィルタ": "IIR＝響きが無限に続くフィルタ（出力を何度も使い回すから）。", "M次FIRフィルタの伝達関数": "FIRは分母なし（1）。係数にz⁻¹, z⁻²…をかけて足しただけの形。", "何の配置で決まるか": "FIRは分母がないから極は関係なし。特性は零点の位置で決まる。", "ナイキスト周波数の近く（z=−1付近）": "z=−1はいちばん高い周波数。そこに零点＝高い音が消える＝ローパス。", "「フィルタ係数」と「インパルス応答」の関係": "FIRだと、フィルタ係数とインパルス応答はまったく同じもの。呼び方が違うだけ。", "前後を入れ替える理由": "計算すると「入力より前」に響きが出ちゃう。それはありえないので、後ろにずらす。", "最後に窓関数（ハニング窓など）をかける理由": "途中でブツッと切ると波打ち（リップル）が出る。端をなめらかにしておさえる。", "周波数サンプリング法の手順の順序": "通したい所を1、止めたい所を0→残りを鏡写しで決める→逆DFT→前後入れ替え→窓関数、の順。", "ナイキスト周波数からサンプリング周波数までの成分": "後半は前半の鏡写し（複素共役）で決まる。", "4種類の基本的なフィルタ特性": "低い所を通す、高い所を通す、真ん中だけ通す、真ん中だけ止める、の4つ。", "M次のFIRフィルタの次数は（イ）": "次数はM。係数はb₀からb_Mまでで、M+1個（これがタップ数）。", "インパルス応答が有限のときは（イ）": "響きが有限ならFIR。FIRならインパルス応答＝フィルタ係数。", "FIRフィルタとIIRフィルタの伝達関数の違い": "FIRは分母が1、IIRは分母がある。分母があると極ができる。", "がFIRフィルタになる条件": "分母のaが全部0なら分母は1。分母が1ならFIR。", "がIIRフィルタになる条件": "分母のaが1つでも0じゃなければ分母がある。分母があればIIR。", "分母の定数項（a₀にあたる項）は": "分母の最初の数は、必ず1にそろえるのがお約束。", "IIRフィルタが安定であるための極の条件": "極が全部、半径1の円の内側にいれば安定（暴走しない）。", "1つ以上の極が単位円の外側にあるIIRフィルタはどうなるか": "極が1つでも円の外にはみ出すと、出力が暴走する（発散）。", "z=1を除く単位円上に極があり": "極がちょうど円の上だと、暴走はしないけどずっと揺れっぱなし（臨界安定）。", "ハウリングは": "マイクとスピーカーの「キーン！」は、音がどんどん大きくなる暴走＝不安定（発散）。", "無限長のインパルス応答を有限の計算で": "出力を入力側に戻して何度も使い回す（フィードバック）から、少ない計算で響きが無限に続く。", "FIRフィルタは、IIRフィルタに比べてタップ数が（イ）": "FIRは安定だけど係数がたくさん要る。IIRは少ない係数で済んで速い。", "IIRフィルタは、すべての極が単位円の（イ）": "極が全部円の内側なら安定、1つでも外なら不安定。", "FIRフィルタは（イ）位相で": "FIRは波形の形がくずれない（直線位相）。IIRはくずれる（非直線位相）。", "FIRフィルタの特徴として正しい": "FIRは「安定で、波形の形がくずれない」。", "IIRフィルタの特徴として正しい": "IIRは「少ない計算で、キレのいい特性を作れる」。", "位相歪みが許されない": "波形の形をくずしたくない→形がくずれないFIRを選ぶ。", "高速性が必要で演算量を抑えたい": "速さと計算の少なさが大事→IIRを選ぶ。", "アナログフィルタの代表的な特性の組み合わせ": "IIRはアナログフィルタをもとに作る。その代表がバタワースとチェビシェフ。"};S.forEach(q=>{const k=Object.keys(EZ).find(k=>q.q.includes(k));if(k)q.ez=EZ[k]});
+const MEMO={'g-convk':'第9回メモ：練習問題1の手計算は絶対に出す','g-ztinv':'第10回メモ：この形式の計算を必ず出す','g-conv':'第9回メモ：練習問題1の手計算は絶対に出す','conv-def':'第11回メモ：「ここまでのまとめ」は必ず出る','imp-def':'第11回メモ：「ここまでのまとめ」は必ず出る','g-len':'第9回メモ：まとめは配点高く出す','tf-def':'第9回メモ：まとめは配点高く出す','conv-prod':'第9回メモ：まとめは配点高く出す','fill-conv':'第9回メモ：まとめは配点高く出す','g-zt':'第10回メモ：この形式の計算を必ず出す','zt-prop':'第10回メモ：Z変換まとめは絶対に出す','fill-zt':'第10回メモ：Z変換まとめは絶対に出す','pz-def':'第10回メモ：復習項目＝出すところ','z-four':'第10回メモ：Z変換まとめは絶対に出す','stab-rule':'第12回メモ：必ずテストに出す','g-stab':'第12回メモ：必ずテストに出す','g-stab4':'第12回メモ：必ずテストに出す'};
+const TRAP={"stab-h": "安定は「絶対値の総和が有限」、因果性は「n<0で0」。条件を取り違えやすい。", "delta-d": "連続のδ(t)はt=0で∞、離散のδ(n)はn=0で1。定番のひっかけ。", "ti-def": "遅れは n−k（マイナス）。n+k にしない。", "lin-def": "加法性＝足し算、斉次性＝定数倍。名前を逆に覚えやすい。", "g-linear": "グラフが直線でも、＋定数があると線形ではない。", "conv-def": "hの番号とxの番号を足すと必ずnになる。", "g-conv": "1つずつ右にずらし忘れると、答えが全部ずれる。", "g-convk": "ペアは「番号の和＝k」の組だけ。番号が同じ同士をかけない。", "g-len": "m+n ではなく m+n−1。", "conv-prod": "畳み込み⇔積。逆の「積⇔畳み込み」には1/2πがつく。", "tf-def": "対数をとると積は和。積のままにしない。", "fill-conv": "対数をとると積は和。積のままにしない。", "ifft": "伝達関数→インパルス応答は「逆」フーリエ変換。向きに注意。", "zt-prop": "z⁻ᵐ（マイナス）。zᵐ にしない。", "fill-zt": "遅れはz⁻¹。zにしない。", "g-zt": "x(0)にはz⁰=1。x(0)にz⁻¹をかけて1つずらすミスに注意。", "g-ztinv": "係数1は書かれない（z⁻¹は1×z⁻¹）。符号も一緒に読む。", "z-four": "単位円の上（|z|=1）。実軸や原点ではない。", "pz-def": "零点は分子=0、極は分母=0。図では極が×、零点が○。", "pz-eff": "零点の近く＝谷、極の近く＝山。逆にしない。", "g-ma": "N点ならNで割って、項はN個。", "ma-zero": "z⁻ⁿの項はz=0で無限大になるので、z=0は零点ではなく極。", "g-firdiff": "FIRは分母が1。係数をそのまま並べる。", "fir-def": "FIR＝有限（Finite）、IIR＝無限（Infinite）。", "fir-zero": "FIRの特性を決めるのは零点。極は原点だけ。", "fill-fir": "次数はM、タップ数はM+1。", "g-taps": "タップ数は次数＋1。IIRの分母のa₀=1は数えない。", "fsm": "前後入れ替え＝因果性のため、窓関数＝リップルを抑えるため。理由を取り違えない。", "filt4": "帯域通過と帯域阻止を取り違えやすい。", "g-ftype": "帯域通過（BPF）と帯域阻止（BSF）を取り違えやすい。", "iir-den": "FIR＝分母が1、IIR＝分母が1でない。", "stab-rule": "安定を決めるのは極（零点ではない）。外に1つでもあれば不安定。", "g-stab": "安定を決めるのは極。外に1つでもあれば不安定、円の上は臨界安定。", "g-stab4": "×が1つでも円の外なら不安定。円の上は臨界安定。", "g-iirtf": "y(n−1)を左に移すと符号が変わる。0.5y(n−1)なら分母は 1−0.5z⁻¹。", "g-iirimp": "h(k)は a×k ではなく aのk乗。", "cmp": "FIR＝安定・直線位相・タップ多い、IIR＝タップ少ない・速い・不安定の可能性。", "fill-cmp": "FIRの方がタップ数が多い。IIRは少ない。", "analysis": "離散時間は「z変換＋和」、連続時間は「ラプラス変換＋積分」。", "vt-lti": "声道は形が変わる＝時不変とみなせない、が答えの中心。"};
+const G={};
+const GEZ={"g-linear": "原点を通る比例（y=ax）だけが線形。+bがついたり2乗があったりしたらアウト。", "g-echo": "響きの各点で「何秒遅れて、何倍の大きさで」音が重なるかを読むだけ。", "g-simple": "h(0)だけなら入力を何倍かするだけ、h(1)だけなら1つ遅らせるだけ。", "g-conv": "xの1個1個でhを何倍かして、1つずつ右にずらして書いて、縦に足す。", "g-len": "畳み込むと長さは「足して1引く」。", "g-zt": "n番目の値に z⁻ⁿ をかけて足すだけ。", "g-ma": "N個足してNで割る。遅れた分だけz⁻¹をかける。", "g-firdiff": "x(n−k)の係数に z⁻ᵏ をかけて並べたら、それがそのまま伝達関数。", "g-iirtf": "y(n−1)の項を左に移して、出力側を分母、入力側を分子にするだけ。", "g-iirimp": "1つ進むたびに同じ数をかける。だからh(k)はその数のk乗。", "g-taps": "タップ数＝係数の個数。0番から数えるから次数より1多い。", "g-ftype": "どこを通してどこを止めるかで名前が決まるよ。", "g-dftf": "1つ目の間隔はfs÷N。k番目はそのk倍。", "g-stab": "×が全部円の内側なら安定、円の上なら揺れっぱなし、外にあったら暴走。", "g-stab4": "×が全部円の内側にある図が「安定」。1つでも外なら暴走。"};const gen=(fam,t,k,lv,fn)=>{G[fam]={t,k,lv,fn:(...x)=>Object.assign({ez:GEZ[fam]},fn(...x))}};
+gen('g-linear','L8','概念','◎',()=>{const a=P([2,3,4,5,-2,-3]),b=P([1,2,3,-1,-4]);
+ if(Math.random()<.5)return{src:'第8回 課題1',q:'次のうち、線形システム（重ね合わせの原理を満たす）はどれか。',ch:['y = '+num(a)+'x','y = '+num(a)+'x '+(b<0?'− '+num(-b):'+ '+b),'y = x<sup>2</sup>','y = '+num(a)+'x<sup>2</sup>'],cx:['','定数項があるので、加法性も斉次性も満たさない（課題1の y=2x+1 と同じ）','2乗があるので、入力を2倍すると出力が4倍になり、斉次性を満たさない','2乗があるので斉次性を満たさない'],why:'定数項があると f(x₁+x₂)=a(x₁+x₂)+b なのに f(x₁)+f(x₂)=a(x₁+x₂)+2b となり加法性が崩れる。2乗は定数倍が通らない（斉次性が崩れる）。原点を通る比例だけが線形。',f:'f(x₁+x₂)=f(x₁)+f(x₂)、f(αx)=αf(x)'};
+ return{src:'第8回 課題1',q:'y = '+num(a)+'x '+(b<0?'− '+num(-b):'+ '+b)+' は線形か。',ch:['No：加法性も斉次性も満たさない','Yes：1次関数だから','Yes：グラフが直線だから','No：時不変でないから'],cx:['','1次関数でも、定数項があると線形ではない','直線でも、原点を通らなければ線形ではない','結論のNoは合っているが理由が違う。加法性・斉次性を満たさないのが理由'],why:'f(x₁+x₂) = '+num(a)+'(x₁+x₂)'+(b<0?'−'+num(-b):'+'+b)+' だが、f(x₁)+f(x₂) では定数項が2回入る。f(αx)≠αf(x) も同様。グラフが直線でも、原点を通らなければ線形ではない。',f:'f(x₁+x₂)=f(x₁)+f(x₂)、f(αx)=αf(x)'}});
+gen('g-echo','L8','概念','○',()=>{const d=P([0.1,0.2,0.25,0.3,0.5]),g1=P([0.5,0.4,0.3,0.2]),g2=P([0.1,0.05,0.15].filter(v=>v<g1));
+ return{src:'第8回 例題（エコー）',q:'インパルス応答が「0秒で1、'+d+'秒で'+g1+'、'+num(2*d)+'秒で'+g2+'、それ以外は0」のシステムに音を入力した。出力はどうなるか。',ch:['入力と同じ信号に、'+d+'秒遅れで'+g1+'倍、'+num(2*d)+'秒遅れで'+g2+'倍の信号が重なる（エコー）','入力と同じ信号に、'+g1+'秒遅れで'+d+'倍、'+g2+'秒遅れで'+num(2*d)+'倍の信号が重なる','入力が'+g1+'倍になるだけ','入力が'+num(2*d)+'秒遅れて出るだけ'],cx:['','遅れの時間と倍率が入れ替わっている','0秒の値以外（遅れて重なる成分）を無視している','途中の値を無視して、最後の遅れだけを見ている'],why:'畳み込み＝インパルス応答の各点で、入力をその値倍して、その時刻だけ遅らせたものを全部足す。',f:'y(n)=Σ h(k)x(n−k)'}});
+gen('g-simple','L8','概念','◎',()=>{const C=[['h(0)=1','入力と同じ信号'],['h(0)=2','入力の振幅を2倍した信号'],['h(1)=1','入力を1サンプル遅らせた信号'],['h(0)=1, h(1)=0.5','0番目を除いて、各サンプルに一つ前のサンプルの半分の値を加えた信号']];const i=R(0,3);
+ return{src:'第8回 簡単な場合1〜4',q:'インパルス応答が「'+C[i][0]+'、それ以外は0」のLTIシステムの出力は？',ch:[C[i][1]].concat(C.filter((_,j)=>j!=i).map(c=>c[1])),cxm:Object.fromEntries(C.map(c=>[c[1],'インパルス応答が「'+c[0]+'」のときの出力'])),why:'h(n)を入力の各サンプルx(k)倍してkずらして足す。h(0)だけなら定数倍、h(1)だけなら1サンプル遅れ。',f:'y(n)=Σ x(k)h(n−k)'}});
+function convTable(h,x){const y=conv(x,h),L=y.length;const cell=v=>'<td>'+(v==null?'':num(v))+'</td>';const row=(a,lab)=>'<tr>'+Array(L).fill(0).map((_,i)=>cell(a[i])).join('')+'<td>'+lab+'</td></tr>';
+ let r=row(h,'h')+row(x,'× x');x.forEach((xv,j)=>{const a=[];h.forEach((hv,i)=>a[i+j]=hv*xv);r+=row(a,num(xv)+'×h')});return'<table class="hs">'+r+row(y,'和')+'</table>'}
+gen('g-conv','C9','計算','◎',()=>{const v=()=>P([-2,-1,1,1,2,3]);const h=Array(R(2,3)).fill(0).map(v),x=Array(R(2,3)).fill(0).map(v);const y=conv(x,h);
+ const c=new Set([arr(y)]);const d=[],CXM={};const add=(a,n)=>{const s=arr(a);if(!c.has(s)){c.add(s);d.push(s);CXM[s]=n}};
+ add(conv(x,h.slice().reverse()),'hを逆向きにして計算している');add(y.map((t,i)=>i==1?t+1:t),'2番目の値がずれている（足し忘れ・計算ミス）');add(y.slice(0,-1),'最後の1サンプルが足りない（長さは m+n−1）');add(y.map((t,i)=>i==y.length-1?-t:t),'最後の値の符号が違う');add(y.map((t,i)=>i==0?t-1:t),'最初の値が違う（最初は h(0)×x(0) だけ）');
+ return{src:'第9回 例題・練習問題1〜3・課題1',q:'h = '+arr(h)+'、x = '+arr(x)+' のとき、h*x を求めよ。',ch:[arr(y)].concat(d.slice(0,3)),cxm:CXM,why:'筆算：上段h、下段x。x(0), x(1), …の順にhを何倍かして、1つずつ右にずらして書き、縦に足す。'+convTable(h,x),f:'y(n)=Σ h(k)x(n−k)、長さ m+n−1'}});
+gen('g-len','C9','計算','◎',()=>{const m=R(3,60),n=R(2,40);const a=m+n-1;const ch=[a,m+n,m*n,Math.max(m,n)].map(String);
+ return{src:'第9回 課題2',q:'xが'+m+'サンプル、yが'+n+'サンプルの信号のとき、x*yは何サンプルの信号になるか。',ch:ch.filter((v,i)=>ch.indexOf(v)==i).concat([String(a+1)]).slice(0,4),cxm:{[m+n]:'1多い（m+n−1 の−1を忘れている）',[m*n]:'かけ算ではない',[Math.max(m,n)]:'長い方の長さのまま。畳み込むと長くなる',[a+1]:'2多い'},why:'畳み込みの筆算で、最後の行は先頭から(n−1)個ずれる。だから m+(n−1)。例：課題1は3点と2点で4点。',f:'m+n−1'}});
+gen('g-zt','Z10','計算','◎',()=>{const L=R(3,4);const x=Array(L).fill(0).map(()=>P([-3,-2,-1,1,2,3,4]));
+ const pos=x.map((v,k)=>(k==0?num(v):(v<0?' − ':' + ')+(Math.abs(v)==1?'':Math.abs(v))+'z<sup>'+k+'</sup>')).join('');
+ return{src:'第10回 Z変換の方法・問題1',q:x.map((v,k)=>'x('+k+') = '+num(v)).join('、')+'、それ以外は0のとき、これをz変換せよ。',ch:[poly(x),pos,poly([0].concat(x)),poly(x.slice().reverse())],cx:['','zの指数の符号が逆。z変換では z<sup>−n</sup>（マイナス）をかける','1サンプルずれている。x(0)にはz<sup>0</sup>=1をかける','係数の並びが逆になっている'],why:'n番目の値に z<sup>−n</sup> をかけて足すだけ。x(0)はz<sup>0</sup>=1。',f:'X(z) = Σ x(n)z<sup>−n</sup>'}});
+gen('g-ma','Z10','計算','◎',()=>{const N=R(2,5);const t=k=>Array(k).fill(0).map((_,i)=>i==0?'1':zp(i)).join(' + ');
+ return{src:'第10回 課題1',q:N+'点の移動平均 y(n) = {'+Array(N).fill(0).map((_,i)=>'x(n'+(i?'−'+i:'')+')').join('+')+'}/'+N+' の伝達関数H(z)は？',ch:['(1/'+N+')('+t(N)+')','(1/'+N+')('+t(N-1)+')','(1/'+(N-1)+')('+t(N)+')','(1/'+N+')('+Array(N).fill(0).map((_,i)=>i==0?'1':i==1?'z':'z<sup>'+i+'</sup>').join(' + ')+')'],cx:['','足す項が1つ足りない（N点ならN個）','割る数が違う（N点ならNで割る）','zの指数の符号が逆（遅れはz<sup>−1</sup>）'],why:'両辺をz変換し、推移定理で x(n−k) → z<sup>−k</sup>X(z)。Y(z)=H(z)X(z) の形にまとめる。',f:'x(n−k) ⇔ z<sup>−k</sup>X(z)、H(z)=Y(z)/X(z)'}});
+gen('g-firdiff','Z10','計算','◎',()=>{const a=P([0.5,-0.5,0.9,-0.98,2,-1,0.3]),b=P([0,0.25,-0.5,1,-0.8]);const c=[1,a,b];
+ const q='y(n) = x(n)'+(a<0?' − ':' + ')+num(Math.abs(a))+'x(n−1)'+(b?(b<0?' − ':' + ')+num(Math.abs(b))+'x(n−2)':'');
+ return{src:'第10回 課題3・Z変換を用いた解析の例',q:q+' の伝達関数H(z)は？',ch:[poly(c),poly([1,-a,-b]),'1/('+poly(c)+')',poly(c).replace(/z<sup>−/g,'z<sup>')],cx:['','係数の符号が逆になっている','分子と分母が逆。x(n−k)の項は分子に入る（分母は1）','zの指数の符号が逆（遅れはz<sup>−1</sup>）'],why:'z変換すると Y(z) = '+poly(c)+'・X(z)。分母が1なのでFIR、係数がそのままインパルス応答。',f:'x(n−k) ⇔ z<sup>−k</sup>X(z)'}});
+gen('g-iirtf','I12','計算','○',()=>{const p=P([0.5,0.9,-0.5,0.8,0.25]),b1=P([0,0,0.5,-1]);const nu=poly([1,b1]);
+ const q='y(n) = '+(p<0?'−':'')+num(Math.abs(p))+'y(n−1) + x(n)'+(b1?(b1<0?' − ':' + ')+num(Math.abs(b1))+'x(n−1)':'');
+ return{src:'第12回 Z変換してみよう！・IIRフィルタの一般系',q:q+' の伝達関数H(z)は？',ch:['('+nu+')/('+poly([1,-p])+')','('+nu+')/('+poly([1,p])+')','('+poly([1,-p])+')/('+nu+')',poly([1,b1+p])],cx:['','分母の符号が逆。y(n−1)を左辺に移すと符号が変わる','分子と分母が逆。過去の出力y(n−1)の項は分母に入る','分母がない形（FIR）。y(n−1)の項があるのでIIRになり分母が必要'],why:'y(n−1)を左辺に移す：y(n) '+(p<0?'+ ':'− ')+num(Math.abs(p))+'y(n−1) = …。z変換して Y(z)でくくると、分母は '+poly([1,-p])+'。移項で符号が変わる所が一番のひっかけ。',f:'y(n)+a₁y(n−1)=b₀x(n)+b₁x(n−1) → H=(b₀+b₁z<sup>−1</sup>)/(1+a₁z<sup>−1</sup>)'}});
+gen('g-iirimp','I12','計算','○',()=>{const ps=[[1,2],[1,3],[-1,2],[2,3],[1,4]];const [n,d]=P(ps),k=R(2,4);const pw=e=>fr(Math.pow(n,e),Math.pow(d,e));
+ const ch=[pw(k),fr(n*k,d),pw(k+1),pw(k-1)];
+ return{src:'第12回 例題：IIRフィルタ・インパルス応答の確認',q:'y(n) = ('+fr(n,d)+')y(n−1) + x(n) のインパルス応答h(n)について、h('+k+')は？（h(0)=1）',ch,cx:['','累乗ではなく、かけ算（a×k）をしている','1回多くかけている（h(0)=1から数える）','1回少ない（h(0)=1、h(1)=aから数える）'],why:'δ(n)を入れると h(0)=1、h(1)='+fr(n,d)+'、h(2)=('+fr(n,d)+')<sup>2</sup>…と毎回'+fr(n,d)+'倍。h(n)=('+fr(n,d)+')<sup>n</sup>で無限に続く（0に見えても0ではない）＝IIR。',f:'H(z)=1/(1−a z<sup>−1</sup>) → h(n)=a<sup>n</sup>'}});
+gen('g-taps','I12','計算','◎',()=>{if(Math.random()<.5){const M=R(3,60);return{src:'第11回 フィルタ係数',q:M+'次のFIRフィルタのタップ数は？',ch:[M+1,M,M+2,2*M].map(String),cx:['','次数Mと同じ。係数はb₀〜b<sub>M</sub>でM+1個','1つ多い','2倍する理由はない'],why:'係数はb₀〜b<sub>M</sub>。0から数えるのでM+1個。',f:'タップ数 = M+1'}}
+ const M=R(2,20),N=R(2,20);return{src:'第12回 FIRフィルタとIIRフィルタの次数とタップ数',q:'分子の次数がM='+M+'、分母の次数がN='+N+'のIIRフィルタの、合計のタップ数は？',ch:[M+N+1,M+N,M+N+2,(M+1)*(N+1)].map(String),cx:['','分子のb₀の分の1を数え忘れている','1つ多い（a₀=1は数えない）','かけ算ではなく足し算'],why:'分子 b₀〜b<sub>M</sub> で M+1 個、分母 a₁〜a<sub>N</sub> で N 個（a₀=1は数えない）。合計 M+N+1。',f:'分子 M+1、分母 N、合計 M+N+1'}});
+gen('g-ftype','F11','概念','◎',()=>{const a=P([500,1000,1500,2000]),b=a+P([500,1000,1500]);const C=[[a+' Hz以下だけを通す','低域通過フィルタ（LPF）'],[b+' Hz以上だけを通す','高域通過フィルタ（HPF）'],[a+'〜'+b+' Hzだけを通す','帯域通過フィルタ（BPF）'],[a+'〜'+b+' Hzだけを阻止する','帯域阻止フィルタ（BSF）']];const i=R(0,3);
+ return{src:'第11回 4種類のフィルタ',q:'「'+C[i][0]+'」フィルタの名前は？',ch:[C[i][1]].concat(C.filter((_,j)=>j!=i).map(c=>c[1])),cxm:Object.fromEntries(C.map(c=>[c[1],'「'+c[0]+'」フィルタの名前'])),why:'通る所＝通過域、止める所＝阻止域。低い方が通過＝低域通過、真ん中だけ通過＝帯域通過、真ん中だけ阻止＝帯域阻止。',f:''}});
+gen('g-dftf','F11','計算','○',()=>{const fs=P([8000,8192,16000,48000]),N=P([16,20,21,32,64]),k=R(1,Math.floor(N/2));const v=k*fs/N,r=x=>String(Math.round(x*10)/10);
+ return{src:'第11回 復習：離散フーリエ変換の成分と周波数の関係',q:'サンプリング周波数 '+fs+' Hz、点数 N='+N+' のとき、DFTの成分X('+k+')は何Hzに対応するか。',ch:[r(v),r(k*fs/(N/2)),r(fs/N),r(k*N)],cx:['','NではなくN/2で割っている','周波数の間隔（X(1)の周波数）で、kをかけていない','番号と点数をかけただけで、fsを使っていない'],why:'周波数間隔 fs/N = '+r(fs/N)+' Hz に番号kをかける。',f:'X(k) → k·fs/N [Hz]'}});
+function zpl(poles,sz){const c=sz/2,s=sz*0.3;let g='<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 '+sz+' '+sz+'" role="img" aria-label="極の配置"><line x1="4" y1="'+c+'" x2="'+(sz-4)+'" y2="'+c+'" stroke="currentColor" stroke-width="1"/><line x1="'+c+'" y1="4" x2="'+c+'" y2="'+(sz-4)+'" stroke="currentColor" stroke-width="1"/><circle cx="'+c+'" cy="'+c+'" r="'+s+'" fill="none" stroke="currentColor" stroke-width="1.5"/>';
+ poles.forEach(([r,a])=>{const x=c+s*r*Math.cos(a),y=c-s*r*Math.sin(a),m=6;g+='<path d="M'+(x-m)+' '+(y-m)+'L'+(x+m)+' '+(y+m)+'M'+(x+m)+' '+(y-m)+'L'+(x-m)+' '+(y+m)+'" stroke="currentColor" stroke-width="2"/>'});return g+'</svg>'}
+function poles(kind){const ps=[];const pair=(r,a)=>{ps.push([r,a],[r,-a])};const ang=()=>P([0.6,0.8,1.0,1.3,2.0,2.3]);
+ pair(R(35,80)/100,ang());if(kind=='s')pair(R(35,85)/100,ang());if(kind=='c')pair(1,ang());if(kind=='u')pair(R(130,150)/100,ang());return ps}
+gen('g-stab','I12','概念','◎',()=>{const k=P(['s','c','u']);const ps=poles(k);const nm={s:'安定',c:'臨界安定（振動）',u:'不安定（発散）'};
+ return{src:'第12回 極の配置とフィルタの安定性',q:'図の極配置（×）をもつIIRフィルタはどれにあたるか。円は単位円。極の絶対値：'+[...new Set(ps.map(p=>p[0]))].join('、'),fig:zpl(ps,180),ch:[nm[k]].concat(Object.keys(nm).filter(x=>x!=k).map(x=>nm[x])).concat(['極の位置に関係なく常に安定']),cxm:{'安定':'すべての極が単位円の内側のとき','臨界安定（振動）':'極が単位円の上（z=1を除く）にあり、外側にないとき','不安定（発散）':'極が1つでも単位円の外側にあるとき','極の位置に関係なく常に安定':'常に安定なのはFIRフィルタ。IIRフィルタは極の位置で決まる'},why:'すべての極が単位円の内側→安定。z=1を除く単位円上（単根、外側なし）→臨界安定。1つでも外側→不安定。',f:'|極|&lt;1：安定、|極|=1：臨界安定、|極|&gt;1：不安定'}});
+gen('g-stab4','I12','概念','◎',ak=>{const ask=ak||(Math.random()<.6?'s':'u');const others=ask=='s'?['c','u','u']:['s','c','s'];const L=['A','B','C','D'];const kinds=shuf([ask].concat(others));
+ const fig='<div class="figs">'+kinds.map((k,i)=>'<div>'+zpl(poles(k),130)+L[i]+'</div>').join('')+'</div>';const ai=kinds.indexOf(ask);
+ return{src:'第12回 課題3',q:'次の極配置（×）をもつIIRフィルタのうち、'+(ask=='s'?'安定':'不安定（発散）')+'なものはどれか。円は単位円。',fig,ch:L,cx:kinds.map(k=>({s:'すべての極が単位円の内側なので安定',c:'単位円の上に極があるので臨界安定（振動）',u:'単位円の外側に極があるので不安定（発散）'})[k]),ans:ai,noShuf:1,why:'安定＝すべての極が単位円の内側。1つでも外側にあれば不安定（発散）。単位円上は臨界安定（振動）。',f:'|極|&lt;1 → 安定'}});
+
+const GL=[
+['システム','L8','入力を受け取って出力を返す「しくみ」。例：部屋（スピーカーの音が入力、耳に届く音が出力）。'],
+['入力','L8','システムに入れる信号。記号はx(n)やx(t)。'],
+['出力','L8','システムから出てくる信号。記号はy(n)やy(t)。'],
+['信号','L8','時間とともに変わる値の並び。音の波形など。'],
+['連続時間','L8','時間がとぎれずに続いている（アナログ）。記号はt。'],
+['離散時間','L8','とびとびの時刻だけで値をもつ（デジタル）。記号はn（何番目の値か）。'],
+['サンプル','L8','デジタル信号の1つ1つの値。「3サンプル」＝値が3個。'],
+['線形','L8','「足したら足した結果、a倍したらa倍の結果」になる性質。加法性と斉次性の両方を満たすこと。'],
+['非線形','L8','線形ではないこと。'],
+['加法性','L8','2つの入力を足して入れると、出力もそれぞれの出力の足し算になる性質。'],
+['斉次性','L8','入力をa倍すると、出力もちょうどa倍になる性質。'],
+['重ね合わせの原理','L8','加法性と斉次性をまとめた呼び名。これを満たすのが線形システム。'],
+['時不変','L8','いつ入力しても同じ反応をする性質。入力を遅らせると、出力も同じだけ遅れるだけ。'],
+['線形時不変システム','L8','線形で、しかも時不変なシステム。英語の頭文字でLTIシステム。この授業のほぼすべての話の土台。',['LTIシステム','LTI']],
+['単位インパルス','L8','一瞬だけ1で、それ以外はずっと0の信号。記号δ(n)（デルタ）。手をパンと1回たたくイメージ。',['インパルス']],
+['インパルス応答','L8','システムに単位インパルスを入れたときの出力。記号h(n)。部屋で手をパンとたたいたときに返ってくる響きのイメージ。LTIシステムの性質はこれだけで全部わかる。'],
+['安定','L8','有限の大きさの入力に対して、出力も有限で収まる（どこまでも大きくならない）こと。'],
+['因果性','L8','未来の入力に出力が左右されないこと。入力が来る前に出力は出ない。'],
+['ラプラス変換','L8','連続時間の信号やシステムを調べる道具。フーリエ変換を広げたもの。'],
+['フーリエ変換','L8','信号を「どの高さ（周波数）の成分がどれだけ含まれているか」に分解する計算。'],
+['周波数','L8','1秒あたりに波がくり返す回数。単位はHz（ヘルツ）。高い音ほど周波数が大きい。'],
+['周波数特性','L8','どの周波数をどれだけ通すか（強める・弱める）という性質。'],
+['頭部インパルス応答','L8','音源で手をたたいたとき、耳で聞こえる響き（インパルス応答）。英語の頭文字でHRIR。',['HRIR']],
+['頭部伝達関数','L8','頭部インパルス応答をフーリエ変換したもの。英語の頭文字でHRTF。',['HRTF']],
+['声道','L8','声門から口・鼻の出口までの、声が通る空間。'],
+['声門','L8','のどの奥の、声帯のあいだのすき間。声の出発点。'],
+['エコー','L8','音が遅れて何回か重なって聞こえること（やまびこ）。'],
+['伝達関数','C9','インパルス応答をフーリエ変換（またはz変換）したもの。システムがどの周波数をどれだけ強める・弱めるかを式で表したもの。記号H(ω)やH(z)。'],
+['畳み込み','C9','入力の各サンプルの大きさだけインパルス応答を何倍かし、そのサンプルの時刻だけずらして、全部足し合わせる計算。エコーをかける計算のイメージ。記号は＊。',['畳み込み和','畳み込み積分']],
+['時間領域','C9','信号を「時間ごとの値」で見る見方。波形そのもの。'],
+['周波数領域','C9','信号を「周波数ごとの大きさ」で見る見方。フーリエ変換した後の世界。'],
+['逆フーリエ変換','C9','フーリエ変換の逆。周波数ごとの大きさから、もとの時間の波形に戻す計算。',['逆離散フーリエ変換','逆DFT']],
+['離散フーリエ変換','C9','デジタル信号用のフーリエ変換。英語の頭文字でDFT。',['DFT']],
+['常用対数','C9','10を何乗したらその数になるかを表す数。log₁₀。掛け算が足し算になる。',['対数']],
+['パワースペクトル','C9','周波数ごとの強さ（パワー）を並べたもの。'],
+['周期性','C9','同じ形が一定間隔でくり返すこと。',['周期']],
+['母音','C9','あ・い・う・え・お の音。'],
+['声帯音源','C9','声帯がふるえて作る、ブザーのような元の音。'],
+['振幅','Z10','波の大きさ（高さ）。'],
+['位相','Z10','波のタイミング（どれだけずれているか）。'],
+['z変換','Z10','デジタル信号用のラプラス変換。n番目の値にz<sup>−n</sup>をかけて足すだけの計算。フィルタを調べるのに使う。',['Z変換','片側z変換','両側z変換','片側Z変換','両側Z変換']],
+['推移定理','Z10','「mサンプル遅らせた信号のz変換は、もとのz変換にz<sup>−m</sup>をかけたもの」という決まり。'],
+['畳み込み定理','Z10','「畳み込みは、z変換すると掛け算になる」という決まり。'],
+['単位円','Z10','z平面で、原点を中心とした半径1の円。この円の上をたどると、0 Hzからナイキスト周波数までの周波数を表せる。'],
+['z平面','Z10','zを点として描く平面（複素平面）。横軸が実数部、縦軸が虚数部。極や零点をここに描く。',['複素平面','Z平面']],
+['実数部','Z10','複素数の「ふつうの数」の部分。z平面の横軸。',['実軸']],
+['虚数部','Z10','複素数のjがついた部分（jは2乗すると−1になる数）。z平面の縦軸。',['虚軸']],
+['極','Z10','伝達関数H(z)の分母が0になって、H(z)が無限大になるzの値。図では×。'],
+['零点','Z10','伝達関数H(z)の分子が0になって、H(z)=0になるzの値。図では○。'],
+['移動平均','Z10','直前のいくつかのサンプルを平均すること。3点移動平均＝今と1つ前と2つ前の平均。波形がなめらかになる。'],
+['フィルタ','Z10','特定の周波数を通したり弱めたりする処理。コーヒーのフィルタのように「ふるい分ける」イメージ。'],
+['フィルタ係数','Z10','フィルタの計算で、各サンプルにかける重みの数。記号a, b。FIRではインパルス応答と同じもの。',['係数']],
+['高周波','Z10','高い周波数（高い音・細かいギザギザ）。',['高周波数','高域']],
+['低周波','Z10','低い周波数（低い音・ゆるやかな変化）。',['低周波数','低域']],
+['サンプリング周波数','Z10','1秒間に何回サンプル（値）をとるか。記号fs。'],
+['ナイキスト周波数','Z10','サンプリング周波数の半分。デジタル信号で表せる一番高い周波数。z平面ではz=−1の位置。'],
+['プリエンファシス','Z10','高い周波数をあらかじめ強めておく処理。音声の分析でよく使う。'],
+['ディップ','Z10','周波数特性のへこみ（谷）。'],
+['ローパスフィルタ','F11','低い周波数を通し、高い周波数を弱めるフィルタ。低域通過フィルタ（LPF）ともいう。',['低域通過フィルタ','低域通過','LPF','ローパス']],
+['ハイパスフィルタ','F11','高い周波数を通し、低い周波数を弱めるフィルタ。高域通過フィルタ（HPF）ともいう。',['高域通過フィルタ','高域通過','HPF','ハイパス']],
+['帯域通過フィルタ','F11','ある範囲（帯域）の周波数だけを通すフィルタ（BPF）。',['帯域通過','BPF']],
+['帯域阻止フィルタ','F11','ある範囲（帯域）の周波数だけを止めるフィルタ（BSF）。',['帯域阻止','BSF']],
+['帯域','F11','周波数のある範囲。'],
+['デジタルフィルタ','F11','デジタル信号に対して計算で行うフィルタ。FIRとIIRがある。'],
+['FIRフィルタ','F11','インパルス応答が有限の長さで終わるフィルタ。伝達関数の分母が1。',['FIR']],
+['次数','F11','伝達関数の中のz<sup>−M</sup>の、一番大きいMのこと。'],
+['タップ数','F11','フィルタ係数の個数。M次のFIRならM+1個。',['タップ']],
+['通過域','F11','フィルタが通す周波数の範囲。'],
+['阻止域','F11','フィルタが止める（弱める）周波数の範囲。'],
+['周波数サンプリング法','F11','「通したい周波数は1、止めたい周波数は0」と決めて、逆DFTでインパルス応答（フィルタ係数）を作る設計方法。'],
+['窓関数','F11','切り出した信号の両端をなめらかに0へ近づけるためにかける関数。',['窓かけ']],
+['ハニング窓','F11','窓関数の一種。山のような形。'],
+['矩形窓','F11','長方形の窓。そのまま切り出すのと同じで、端が急に切れる。'],
+['リップル','F11','本来平らになってほしい所に出る、細かい波打ち。'],
+['鏡像','F11','ナイキスト周波数を境に左右反転した形。'],
+['複素共役','F11','複素数のjの部分の符号を反対にしたもの。例：a+bj と a−bj。'],
+['直流成分','F11','0 Hzの成分。信号全体の平均（かたより）。'],
+['遅延','F11','時間を遅らせること。z<sup>−1</sup>は1サンプルの遅延。'],
+['IIRフィルタ','I12','インパルス応答が無限に続くフィルタ。過去の出力をもう一度使う。伝達関数の分母が1でない。',['IIR']],
+['フィードバック','I12','出力を入力側に戻してもう一度使うこと。帰還ともいう。',['帰還ループ','帰還']],
+['不安定','I12','出力がどんどん大きくなって止まらなくなるフィルタの状態。'],
+['発散','I12','値がどんどん大きくなって止まらないこと。'],
+['臨界安定','I12','発散はしないが、ずっと振動し続ける状態。極が単位円の上にあるとき。'],
+['振動','I12','値が上下にゆれ続けること。'],
+['ハウリング','I12','マイクがスピーカーの音を拾って、また大きくして…をくり返し「キーン」と鳴る現象。'],
+['単根','I12','重なっていない解。同じ値が2回以上出てこない解のこと。'],
+['急峻','I12','通過域と阻止域の切り替わりが急なこと。'],
+['直線位相','I12','どの周波数も同じ時間だけ遅れる性質。波形の形がくずれない。'],
+['非直線位相','I12','周波数によって遅れ方がちがう性質。波形の形が変わる。'],
+['位相歪み','I12','周波数ごとに遅れ方がちがうせいで、波形の形がくずれること。'],
+['アナログフィルタ','I12','電気回路などで作る、連続時間のフィルタ。'],
+['バタワース特性','I12','IIRフィルタの設計で使う、代表的なアナログフィルタの特性の一つ。'],
+['チェビシェフ特性','I12','IIRフィルタの設計で使う、代表的なアナログフィルタの特性の一つ。'],
+['双一次変換法','I12','アナログフィルタの伝達関数を、デジタルフィルタの伝達関数に変換する方法の一つ。']
+].map(([w,t,d,a])=>({w,t,d,a:a||[]}));
+const XG=[['不安定','発散'],['周波数特性','伝達関数'],['非直線位相','位相歪み'],['フーリエ変換','離散フーリエ変換'],['フィルタ','デジタルフィルタ'],['窓関数','矩形窓','ハニング窓'],['バタワース特性','チェビシェフ特性','アナログフィルタ'],['臨界安定','振動'],['IIRフィルタ','フィードバック'],['安定','因果性'],['頭部インパルス応答','インパルス応答'],['頭部伝達関数','伝達関数'],['高周波','ナイキスト周波数']];
+const clash=(a,b)=>XG.some(g=>g.includes(a)&&g.includes(b));
+const KW={};GL.forEach(g=>[g.w].concat(g.a).forEach(k=>KW[k]=g));
+const RX=new RegExp(Object.keys(KW).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
+const plain=h=>h.replace(/<[^>]+>/g,'');
+GL.forEach(g=>{const f='t:'+g.w;G[f]={t:g.t,k:'用語',lv:'◎',fn:()=>{const pool=shuf(GL.filter(x=>x!==g&&!clash(x.w,g.w)));const same=pool.filter(x=>x.t==g.t),oth=pool.filter(x=>x.t!=g.t);const ds=same.concat(oth).slice(0,3);
+ const own=[g.w].concat(g.a);if(Math.random()<.5&&!own.some(k=>plain(g.d).includes(k)))return{src:'用語',q:'次の説明にあてはまる用語は？<br>「'+g.d+'」',ch:[g.w].concat(ds.map(x=>x.w)),why:'「'+g.w+'」＝'+g.d+'<br><br>ほかの選択肢はなんだったの？：<br>'+ds.map(x=>'「'+x.w+'」＝'+x.d).join('<br>'),f:'',noGl:1};
+ return{src:'用語',q:'「'+g.w+'」の意味として正しいものは？',ch:[g.d].concat(ds.map(x=>x.d)),why:'「'+g.w+'」＝'+g.d+'<br><br>ほかの選択肢は、次の用語の説明：<br>'+ds.map(x=>'「'+x.w+'」＝'+x.d).join('<br>'),f:'',noGl:1}}}});
+
+gen('g-convk','C9','計算','◎',()=>{const v=()=>P([-2,-1,1,2,3]);const h=[v(),v(),v()],x=[v(),v()],y=conv(x,h),k=R(1,2);const pr=[[0,k],[1,k-1]];
+ const ans=y[k],one=x[0]*h[k],cxm={};const cand=[[ans+1,'計算ミス（1ずれている）'],[one,'x(0)h('+k+')の1組だけで、もう1組を足し忘れている'],[ans-1,'計算ミス（1ずれている）'],[-ans,'符号が逆'],[ans+2,'計算ミス']];
+ const ch=[num(ans)];cand.forEach(([v2,n])=>{const t=num(v2);if(!ch.includes(t)&&ch.length<4){ch.push(t);cxm[t]=n}});
+ return{src:'第9回 練習問題1（メモ：手計算は絶対に出す）',ez:'「xの番号＋hの番号＝'+k+'」になるペアだけかけて足す。',q:'h = '+arr(h)+'、x = '+arr(x)+' のとき、h*x の y('+k+') はいくつ？',ch,cxm,
+  why:'y('+k+') = '+pr.map(([i,j])=>'x('+i+')h('+j+')').join(' + ')+' = '+pr.map(([i,j])=>'('+num(x[i])+')×('+num(h[j])+')').join(' + ')+' = '+num(ans),f:'y(n) = Σ x(k)h(n−k)'}});
+gen('g-ztinv','Z10','計算','◎',()=>{let x;do{x=Array(4).fill(0).map(()=>P([-3,-2,-1,1,2,3,4]))}while(new Set(x).size<3);const k=R(0,3),a=x[k],cxm={};
+ const cand=[[-a,'符号を読み落としている'],[x[3-k],'並びを逆から読んでいる'],[x[(k+1)%4],'となりの項の数を読んでいる'],[a+1,'係数を読み違えている'],[0,'省略された1や−1を見落としている']];
+ const ch=[num(a)];cand.forEach(([v2,n])=>{const t=num(v2);if(!ch.includes(t)&&ch.length<4){ch.push(t);cxm[t]=n}});
+ return{src:'第10回 Z変換の方法・問題1（メモ：この形式の計算を必ず出す）',ez:'z⁻ᵏ の前についている数が、そのまま x(k)。',q:'X(z) = '+poly(x)+' のとき、x('+k+') はいくつ？',ch,cxm,
+  why:(k==0?'x(0)は定数項（z<sup>0</sup>=1の項）。':'x('+k+')は z<sup>−'+k+'</sup> の前の数。')+'数字が書いていない項は係数が1（マイナスだけなら−1）。答えは '+num(a)+'。',f:'X(z) = x(0) + x(1)z<sup>−1</sup> + x(2)z<sup>−2</sup> + x(3)z<sup>−3</sup>'}});
+const FAM={};S.forEach(q=>{(FAM[q.fam]=FAM[q.fam]||{t:q.t,v:[]}).v.push(q)});Object.keys(G).forEach(f=>FAM[f]={t:G[f].t,g:1});
+const NAME={'lin-def':'線形性の定義','ti-def':'時不変・LTIの定義','imp-def':'インパルス応答','delta-d':'単位インパルス','stab-h':'安定性・因果性の条件','analysis':'解析手法と処理手法','lap-four':'ラプラス変換とフーリエ変換','flat':'インパルスの周波数特性','vt-lti':'LTIとみなす条件（課題）','fill-lti':'穴埋め：LTI','conv-def':'畳み込みの式','comm':'畳み込みの交換法則','conv-prod':'畳み込み⇔積','tf-def':'伝達関数・対数で和','ifft':'伝達関数→インパルス応答','fill-conv':'穴埋め：畳み込み','zt-prop':'z変換の定義・性質','z-four':'z変換とフーリエ変換','pz-def':'極と零点の定義','ma-lpf':'移動平均の効果','pz-eff':'極・零点と周波数特性','coef':'フィルタ係数','ma-zero':'移動平均の零点','fill-zt':'穴埋め：z変換','fir-def':'FIR・IIRの定義','fir-zero':'FIRの特性と係数','fsm':'周波数サンプリング法','filt4':'4種類のフィルタ','fill-fir':'穴埋め：FIR','iir-den':'FIR/IIRの条件','stab-rule':'極配置と安定性','fill-cmp':'穴埋め：FIRとIIRの比較','cmp':'FIRとIIRの比較・選択','g-linear':'線形か判定（計算）','g-echo':'エコーの読み取り','g-simple':'簡単な場合1〜4','g-conv':'畳み込みの手計算','g-len':'畳み込みの長さ','g-zt':'z変換の計算','g-ma':'移動平均の伝達関数','g-firdiff':'差分方程式→H(z)（FIR）','g-iirtf':'差分方程式→H(z)（IIR）','g-iirimp':'IIRのインパルス応答','g-taps':'次数とタップ数','g-ftype':'フィルタの種類','g-dftf':'DFTの番号と周波数','g-stab':'極配置図から判定','g-stab4':'安定なものを選ぶ（課題3）'};
+
+NAME['g-convk']='畳み込みのy(k)だけ求める';NAME['g-ztinv']='X(z)からx(k)を読む';
+GL.forEach(g=>NAME['t:'+g.w]='用語：'+g.w);
+const isT=f=>f.startsWith('t:');
+let st={f:{}};try{st=JSON.parse(localStorage.getItem('mkf1'))||st}catch(e){}
+const save=()=>{try{localStorage.setItem('mkf1',JSON.stringify(st))}catch(e){}};
+const rec=f=>st.f[f]=st.f[f]||{n:0,c:0,s:0,lw:0};
+let mode='auto',topic='',queue=[],cnt=0,cur=null,last='',lastV={},mock=null,sess={n:0,c:0};
+
+function make(fam){const F=FAM[fam];let q;if(F.g){const g=G[fam];for(let i=0;i<20;i++){q=Object.assign({fam,t:g.t,k:g.k,lv:g.lv},g.fn());if(q.ch.length==4&&new Set(q.ch).size==4)break}}else{let vs=F.v;if(vs.length>1)vs=vs.filter(v=>v!==lastV[fam]);q=P(vs);lastV[fam]=q}
+ const ai=q.ans!=null?q.ans:0;let order=q.ch.map((_,i)=>i);if(!q.noShuf)order=shuf(order);return Object.assign({},q,{order,ai})}
+function okFam(f){if(mode=='term')return isT(f);if(mode=='star')return (st.star||[]).includes(f);if(mode=='new')return !isT(f)&&!(st.f[f]&&st.f[f].n);if(mode=='wrong')return !!(st.f[f]&&st.f[f].lw);if(isT(f))return false;return !(mode=='topic'&&topic)||FAM[f].t==topic}
+function pickFam(){const due=queue.findIndex(x=>x.due<=cnt&&okFam(x.fam));if(due>=0&&mode!='mock')return queue.splice(due,1)[0].fam;
+ let fams=Object.keys(FAM);if(mode=='term')fams=fams.filter(isT);else if(mode=='star'||mode=='new')fams=fams.filter(okFam);else if(mode!='wrong')fams=fams.filter(f=>!isT(f));if(mode=='topic'&&topic)fams=fams.filter(f=>FAM[f].t==topic);if(mode=='wrong')fams=fams.filter(f=>st.f[f]&&st.f[f].lw);
+ if(!fams.length)return null;if(fams.length>1)fams=fams.filter(f=>f!=last);
+ const w=fams.map(f=>{const r=st.f[f];const lv=(FAM[f].g?G[f].lv:FAM[f].v[0].lv)=='◎'?3:2;const wr=r&&r.n?1-r.c/r.n:0.5;return lv*(0.5+2*wr)*(r&&r.lw?2:1)*(MEMO[f]?2:1)});
+ let x=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<fams.length;i++){x-=w[i];if(x<=0)return fams[i]}return fams[0]}
+function buildMock(){const by=k=>shuf(Object.keys(FAM).filter(f=>!isT(f)&&(FAM[f].g?G[f].k:FAM[f].v[0].k)==k));const c=by('概念').slice(0,8),f=by('穴埋め').slice(0,5),k=by('計算').slice(0,7);return{list:c.concat(f,k),i:0,res:[]}}
+
+function stats(){const A={};Object.keys(T).forEach(t=>A[t]={n:0,c:0});A.TM={n:0,c:0};Object.keys(st.f).forEach(f=>{if(!FAM[f])return;const r=st.f[f],k=isT(f)?'TM':FAM[f].t;A[k].n+=r.n;A[k].c+=r.c});
+ const TT=Object.assign({},T,{TM:'用語（全回）'});$('#bars').innerHTML=Object.keys(TT).map(t=>{const p=A[t].n?Math.round(A[t].c/A[t].n*100):0;return'<div class="bar"><span>'+TT[t]+'</span><div class="track"><i style="width:'+p+'%"></i></div><span style="text-align:right">'+(A[t].n?p+'%（'+A[t].c+'/'+A[t].n+'）':'未解答')+'</span></div>'}).join('');
+ const fq=Object.keys(FAM).filter(f=>!isT(f)),ft=Object.keys(FAM).filter(isT),dn=a=>a.filter(f=>st.f[f]&&st.f[f].n).length;$('#cov').textContent='網羅率：問題の型 '+dn(fq)+' / '+fq.length+'（'+Math.round(dn(fq)/fq.length*100)+'%）、用語 '+dn(ft)+' / '+ft.length+'（'+Math.round(dn(ft)/ft.length*100)+'%）に挑戦ずみ';
+ const xh=(st.ex||[]).slice().reverse();$('#exh').innerHTML=xh.length?xh.map(r=>'<tr><td>'+r.d+'</td><td class="n">'+r.s+' / 50</td>'+r.p.map(v=>'<td class="n">'+v+'</td>').join('')+'<td class="n">'+r.m+'分</td></tr>').join(''):'<tr><td colspan="7">まだ受けてないよ。</td></tr>';
+ const rows=Object.keys(st.f).filter(f=>FAM[f]&&st.f[f].n).sort((a,b)=>(st.f[a].c/st.f[a].n)-(st.f[b].c/st.f[b].n)).slice(0,15);
+ $('#weak').innerHTML=rows.length?rows.map(f=>{const r=st.f[f];return'<tr><td>'+NAME[f]+'</td><td>'+T[FAM[f].t]+'</td><td class="n">'+r.c+'/'+r.n+'</td><td>'+(r.lw?'もう1回やろう':'クリア')+'</td></tr>'}).join(''):'<tr><td colspan="4">まだ記録がないよ。</td></tr>'}
+$('#rs').onclick=()=>{$('#rsy').hidden=false};$('#rsy').onclick=()=>{st={f:{}};save();$('#rsy').hidden=true;stats();wn()};
+
+const TR=[['◎','極配置図から安定なものを選ぶ','第12回 課題3（「正解はこの講義資料から自分で見つけること」）'],['◎','FIR／IIRになる条件（分母が1かどうか）','第12回 課題1'],['◎','FIRとIIRの比較の穴埋め（タップ数の多い・少ない、直線位相）','第12回 課題2。中間の問題2と同じ穴埋め形式'],['◎','安定・臨界安定・不安定の条件、ハウリング','第12回 極の配置とフィルタの安定性、まとめと復習項目'],['◎','畳み込みの手計算','第9回 例題・練習問題1〜3・課題1'],['◎','畳み込み結果のサンプル数 m+n−1','第9回 課題2'],['◎','伝達関数からインパルス応答（逆フーリエ変換）','第9回 課題3'],['◎','時間領域の畳み込み＝周波数領域の積、対数で和','第9回「重要！」・復習事項'],['◎','y=2x+1は線形か','第8回 課題1'],['◎','声道・防災無線をLTIとみなす条件','第8回 課題2・3'],['◎','LTIの定義、インパルス応答、安定性・因果性','第8回 注意！・復習項目'],['◎','z変換の計算、推移定理、畳み込み定理','第10回 問題1、「特に重要なのは以下の2つ」'],['◎','移動平均の伝達関数と零点','第10回 課題1・2'],['◎','極と零点の定義','第10回 復習項目「説明できること」'],['○','y(n)=x(n)−0.98x(n−1) の特性（プリエンファシス）','第10回 課題3'],['◎','FIRの定義、伝達関数、次数とタップ数、係数＝インパルス応答','第11回 目標と注意・重要項目のまとめ'],['◎','4種類のフィルタ（LPF・HPF・BPF・BSF）','第11回 重要項目のまとめ'],['○','周波数サンプリング法（前後入れ替え・窓関数の理由）','第11回 落穂拾い1・2'],['○','差分方程式からIIRの伝達関数、h(n)=(1/2)<sup>n</sup>','第12回 例題（応用1〜2割の枠）'],['×','MATLABのコマンド','第12回で「出題しません」と明言']];
+function glt(){const k=($('#gq').value||'').trim();$('#glt').innerHTML=GL.filter(g=>!k||g.w.includes(k)||g.a.some(a=>a.includes(k))||plain(g.d).includes(k)).map(g=>'<tr><td><b>'+g.w+'</b>'+(g.a.length?'<br><span class="sub">'+g.a.join('、')+'</span>':'')+'</td><td>'+g.d+'</td><td>'+T[g.t].split(' ')[0]+'</td></tr>').join('')}
+$('#gq').oninput=glt;
+$('#trend').innerHTML=TR.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('');
+
+// ===== 本番テスト =====
+const PARA=[
+{t:'L8',fam:'fill-lti',src:'第8回 線形システム・線形時不変システム・インパルス応答',parts:['線形システムとは，重ね合わせの原理，すなわち加法性と',['斉次性','因果性','入力をa倍すると出力もa倍になる性質が斉次性。因果性は「未来の入力に依存しない」性質で、重ね合わせの原理には入らない。'],'を満たすシステムである。入力をkサンプルシフトしたとき，出力も同じだけシフトするシステムを',['時不変','時変','L[x(n−k)] = y(n−k) が成り立つのが時不変。いつ入力しても同じ反応をする。'],'システムという。線形時不変システムの特性は，単位インパルスを入力したときの応答である',['インパルス応答','伝達関数','単位インパルスを入れたときの出力がインパルス応答。伝達関数はインパルス応答をフーリエ変換したもの。'],'で完全に記述できる。']},
+{t:'L8',fam:'stab-h',src:'第8回 離散時間システムの安定性',parts:['有限な入力に対してその出力が有限であるとき，そのシステムは',['安定である','因果性をもつ','出力が有限に収まる＝安定。因果性は「未来の入力に依存しない」こと。'],'という。このとき，インパルス応答の絶対値の総和は',['有限','無限大','安定の条件は Σ|h(n)| &lt; ∞（絶対値の総和が有限）。'],'になる。また，線形時不変システムが因果性であるための必要十分条件は，n&lt;0 でインパルス応答が',['0','1','入力が来る前に出力は出ないので、負の時刻のインパルス応答は0：h(n) = 0 (n&lt;0)。'],'になることである。']},
+{t:'L8',fam:'analysis',src:'第8回 まとめ',parts:['連続時間の信号やシステムの解析には',['ラプラス変換','z変換','連続時間の解析はラプラス変換、処理は畳み込み積分。'],'を使用し，処理には畳み込み積分を使用する。離散時間の信号やシステムの解析には',['z変換','ラプラス変換','離散時間の解析はz変換（デジタル信号に対するラプラス変換）。'],'を使用し，処理には畳み込み',['和','積分','離散時間は値がとびとびなので、積分ではなく和（Σ）で畳み込む。'],'を使用する。']},
+{t:'L8',fam:'vt-lti',src:'第8回 課題2・課題3・復習項目',parts:['声道を線形時不変システムとみなすときに問題となるのは，声道形状が変化するため',['時不変','線形','口の形が変わる＝システムが時間で変わるので、時不変とみなせない（課題2の解説）。'],'とみなせないことである。防災無線の拡声器から受聴者までの経路は，風や別の音源，経路上の物体の移動など，経路を',['変化させる','変化させない','経路を変える要因がなければ、いつでも同じ反応＝時不変とみなせる（課題3の解説）。'],'要因がなければ線形時不変システムとみなせる。また，インパルスの周波数特性は',['フラット','高い周波数だけが大きい','δ(t)のフーリエ変換は1で、全周波数を同じ大きさで含む。だからインパルス応答はシステムの周波数特性を表す。'],'なので，インパルス応答はシステムの周波数特性を表している。']},
+{t:'C9',fam:'fill-conv',src:'第9回 インパルス応答と伝達関数',parts:['時間領域の畳み込みは，周波数領域では',['積','畳み込み','時間領域の畳み込み⇔周波数領域の積（第9回「重要！」）。逆に、時間領域の積は周波数領域の畳み込み。'],'になる。インパルス応答の周波数特性を',['伝達関数','窓関数','Y(ω)=H(ω)X(ω) のH(ω)が伝達関数＝インパルス応答の周波数特性。'],'と呼ぶ。Y(ω)=H(ω)X(ω) の両辺の絶対値の常用対数をとって20倍すると，出力は伝達関数と入力の',['和','積','対数をとると積が和になる：20log₁₀|Y| = 20log₁₀|H| + 20log₁₀|X|。'],'で表される。']},
+{t:'C9',fam:'comm',src:'第9回 畳み込みのまとめ・課題2・課題3',parts:['畳み込みは，hとxの順序を入れ替えて計算すると結果が',['同じになる','異なる','練習問題2と3は、hとxを入れ替えただけで同じ答えだった：x*h = h*x。'],'。xがmサンプル，hがnサンプルのとき，x*hは',['m+n−1','m+n','筆算の最後の行は先頭から(n−1)個ずれるので m+n−1（課題2）。'],'サンプルになる。伝達関数からインパルス応答を得るには，伝達関数を',['逆フーリエ変換','フーリエ変換','インパルス応答→伝達関数がフーリエ変換なので、逆向きは逆フーリエ変換（課題3）。'],'する。']},
+{t:'Z10',fam:'fill-zt',src:'第10回 Z変換まとめ・Z変換の性質・Z変換とフーリエ変換',parts:['z変換では，1サンプルの遅れごとに',['z<sup>−1</sup>','z','X(z) = Σx(n)z<sup>−n</sup>。1サンプル遅れるごとにz<sup>−1</sup>をかける。'],'をかけて加算する。推移定理より，x(n−m)のz変換は',['z<sup>−m</sup>X(z)','z<sup>m</sup>X(z)','mサンプル遅れ＝z<sup>−1</sup>をm回かける＝z<sup>−m</sup>。'],'である。また，zが単位円の上にあるとき，z変換は',['フーリエ変換','ラプラス変換','σ=0のときzは単位円の上にあり、z変換＝フーリエ変換になる。'],'と一致する。']},
+{t:'Z10',fam:'pz-def',src:'第10回 極と零点・伝達関数の周波数応答',parts:['伝達関数H(z)が0になるzの値を',['零点','極','分子が0 → H(z)=0 → 零点。'],'といい，無限大になるzの値を',['極','零点','分母が0 → H(z)=∞ → 極。'],'という。3点移動平均は，低い周波数の変化は小さく，高い周波数を弱めるので',['ローパス','ハイパス','低い方を通して高い方を弱める＝ローパス（低域通過）フィルタ。'],'フィルタである。']},
+{t:'F11',fam:'fill-fir',src:'第11回 FIRフィルタ（定義）・FIRフィルタの伝達関数',parts:['インパルス応答が有限長のフィルタを',['FIR','IIR','Finite（有限）Impulse Response＝FIR。無限はIIR。'],'フィルタという。M次のFIRフィルタのタップ数は',['M+1','M','係数はb₀〜b<sub>M</sub>で、0から数えるのでM+1個。'],'である。FIRフィルタの特性は，伝達関数の',['零点','極','FIRは分母が1なので、特性は分子の多項式の零点の配置で決まる。'],'の配置で決まる。']},
+{t:'F11',fam:'fsm',src:'第11回 落穂拾い1・2・4種類のフィルタ',parts:['周波数サンプリング法では，逆離散フーリエ変換で求めたインパルス応答の前後を入れ替える。これは，負の領域にも信号があり',['因果性','安定性','負の時刻に値がある＝入力より先に出力が出る＝因果性に反する。だから遅らせる。'],'に反するためである。また，矩形窓で切り出した影響を抑えるために',['窓関数','伝達関数','有限で打ち切る＝矩形窓をかけた状態。その影響（リップル）をハニング窓などの窓関数で抑える。'],'をかける。ある範囲の周波数だけを通すフィルタを',['帯域通過','帯域阻止','範囲だけ通す＝帯域通過（BPF）。範囲だけ止める＝帯域阻止（BSF）。'],'フィルタという。']},
+{t:'I12',fam:'fill-cmp',src:'第12回 課題2・まとめと復習項目',parts:['FIRフィルタは，IIRフィルタに比べてタップ数が',['多い','少ない','FIRは急峻な特性を得ようとするとタップ数が増大する。'],'が，安定していて直線位相特性を持つ。IIRフィルタは直線位相特性を持たないが，タップ数が',['少ない','多い','IIRは同程度の特性を、より少ないタップ数で実現できる。だからメモリが小さく高速。'],'ので，必要なメモリが小さく高速な演算が可能である。IIRフィルタの伝達関数の分母は',['1でない多項式','1','FIRは分母が1、IIRは分母が1でない多項式（極がある）。'],'である。']},
+{t:'I12',fam:'stab-rule',src:'第12回 極の配置とフィルタの安定性・まとめと復習項目',parts:['IIRフィルタは，全ての極が単位円の',['内側','外側','すべての極が単位円の内側なら安定。'],'にあれば安定，1つでも',['外側','内側','1つでも外側に極があると発散する＝不安定。'],'にあれば不安定である。ハウリングは',['不安定（発散）','臨界安定（振動）','スピーカの音をマイクが拾って再び拡声する帰還ループで、発散する例。臨界安定ではピーという音（ハウリングの前兆現象）が鳴った。'],'の例である。']},
+{t:'I12',fam:'cmp',src:'第12回 FIRフィルタとIIRフィルタの選択・IIRフィルタの一般系',parts:['時間遅れは許容されても位相歪みが許されない場合は',['FIR','IIR','FIRは直線位相で、波形が変わらない（位相歪みがない）。'],'フィルタが求められる。高速性が必要で演算量を抑えたい場合は',['IIR','FIR','IIRは少ないタップ数で済むので、高速で演算量が少ない。'],'フィルタが求められる。IIRフィルタの伝達関数の分母の定数項（a₀にあたる項）は必ず',['1','0','スライドに「必ず1にする！」とある。'],'にする。']}
+];
+const KANA=['イ','ロ','ハ','ニ','ホ','ヘ'],MAR=['①','②','③','④'];
+const kindOf=f=>FAM[f].g?G[f].k:FAM[f].v[0].k;
+const lvOf=f=>FAM[f].g?G[f].lv:FAM[f].v[0].lv;
+const prep=q=>{const ix=q.ch.map((_,i)=>i);return Object.assign({},q,{order:q.noShuf?ix:shuf(ix),ai:q.ans!=null?q.ans:0})};
+const uniq=a=>a.filter((v,i)=>a.indexOf(v)==i);
+function buildExam(){const items=[];let id=0;const add=(sec,lab,q)=>{const it=Object.assign(prep(q),{id:id++,sec,lab});items.push(it);return it};
+ const pi=shuf(PARA.map((_,i)=>i));const sel=[pi[0]];for(const i of pi){if(PARA[i].t!=PARA[sel[0]].t){sel.push(i);break}}
+ const ban=sel.map(i=>PARA[i].fam).concat(['stab-rule','g-stab','g-stab4']);
+ const cf=Object.keys(FAM).filter(f=>!isT(f)&&!ban.includes(f)&&kindOf(f)=='概念');const wsh=a=>a.map(f=>[f,Math.random()*(lvOf(f)=='◎'?1:0.6)*(MEMO[f]?1.6:1)]).sort((x,y)=>y[1]-x[1]).map(x=>x[0]);
+ let s1=[];Object.keys(T).forEach(t=>{s1=s1.concat(wsh(cf.filter(f=>FAM[f].t==t)).slice(0,1))});s1=s1.concat(wsh(cf.filter(f=>!s1.includes(f)))).slice(0,8);
+ s1.forEach((f,i)=>add(1,'('+(i+1)+')',make(f)));
+ let kk=0;const paras=sel.map(i=>{const p=PARA[i];return{src:p.src,parts:p.parts.map(x=>typeof x=='string'?x:add(2,KANA[kk++],{kind:'bl',ch:[x[0],x[1]],why:x[2],f:'',fam:p.fam,t:p.t,src:p.src}).id)}});
+ const v=()=>P([-2,-1,1,2,3]);let h;do{h=[v(),v(),v()]}while(h[0]==h[2]);let x=Array(R(2,3)).fill(0).map(v);if(Math.random()<.5){h=[1,2,-1];x=[2,1]}const y=conv(x,h),L=y.length;
+ const st3='インパルス応答が '+h.map((a,i)=>'h('+i+') = '+num(a)).join('，')+'，それ以外は0である線形時不変システムに，'+x.map((a,i)=>'x('+i+') = '+num(a)).join('，')+'，それ以外は0の信号を入力した。以下の問いに答えよ。なお，計算過程は書かなくてよい。';
+ const ycm={[arr(conv(x,h.slice().reverse()))]:'hを逆向きにして計算している',[arr(y.map((t,i)=>i==1?t+1:t))]:'2番目の値がずれている（足し忘れ・計算ミス）',[arr(y.slice(0,-1))]:'最後の1サンプルが足りない（長さは m+n−1）',[arr(y.map((t,i)=>i==L-1?-t:t))]:'最後の値の符号が違う',[arr(y.map((t,i)=>i==0?t-1:t))]:'最初の値が違う（最初は h(0)×x(0) だけ）'};
+ const yc=uniq([arr(y),arr(conv(x,h.slice().reverse())),arr(y.map((t,i)=>i==1?t+1:t)),arr(y.slice(0,-1)),arr(y.map((t,i)=>i==L-1?-t:t)),arr(y.map((t,i)=>i==0?t-1:t))]).slice(0,4);
+ add(3,'(1)',{pt:3,ez:'xの1個1個でhを何倍かして、1つずつ右にずらして書いて、縦に足す。',q:'出力 y(n) を [y(0), y(1), …] の形で求めよ。（3点）',ch:yc,cxm:ycm,why:'筆算：上段h、下段x。x(0), x(1), … の順にhを何倍かして、1つずつ右にずらして書き、縦に足す。'+convTable(h,x),f:'y(n) = Σ h(k)x(n−k)',fam:'g-conv',t:'C9',src:'第9回 練習問題1〜3・課題1（メモ：練習問題1の手計算は絶対に出す・配点高め）'});
+ add(3,'(2)',{ez:'畳み込むと長さは「足して1引く」。',q:'出力 y(n) は何サンプルの信号か。',ch:[L,L+1,x.length*h.length,h.length].map(String),cx:['','1多い（m+n−1 の−1を忘れている）','かけ算ではない','hの長さのまま。畳み込むと長くなる'],why:'hが'+h.length+'サンプル、xが'+x.length+'サンプルなので、'+h.length+'+'+x.length+'−1 = '+L+'。筆算の最後の行は先頭から(xのサンプル数−1)個右にずれるため。',f:'m+n−1',fam:'g-len',t:'C9',src:'第9回 課題2'});
+let z4;do{z4=Array(4).fill(0).map(()=>P([-3,-2,-1,1,2,3]))}while(z4.join()==z4.slice().reverse().join());
+ add(3,'(3)',{pt:3,ez:'n番目の値に z⁻ⁿ をかけて足すだけ。',q:'また，'+z4.map((a,i)=>'x('+i+') = '+num(a)).join('，')+'，それ以外は0の信号をz変換せよ。（3点）',ch:[poly(z4),z4.map((a,k)=>(k==0?num(a):(a<0?' − ':' + ')+(Math.abs(a)==1?'':Math.abs(a))+'z<sup>'+k+'</sup>')).join(''),poly([0].concat(z4)),poly(z4.slice().reverse())],cx:['','zの指数の符号が逆。z変換では z<sup>−n</sup>（マイナス）をかける','1サンプルずれている。x(0)にはz<sup>0</sup>=1をかける','係数の並びが逆になっている'],why:'x(0)にz<sup>0</sup>=1、x(1)にz<sup>−1</sup>、x(2)にz<sup>−2</sup>、x(3)にz<sup>−3</sup>をかけて足す。第10回の問題1とまったく同じ形。',f:'X(z) = Σ x(n)z<sup>−n</sup>',fam:'g-zt',t:'Z10',src:'第10回 問題1（メモ：この形式の計算を必ず出す）'});
+ add(3,'(4)',{ez:'FIRなら、インパルス応答の値に z⁻¹, z⁻² …をかけて足せば伝達関数。',q:'このシステムの伝達関数 H(z) を求めよ。',ch:[poly(h),poly(h).replace(/z<sup>−/g,'z<sup>'),poly(h.slice().reverse()),'1/('+poly(h)+')'],cx:['','zの指数の符号が逆（遅れはz<sup>−1</sup>）','係数の順番が逆。h(0)が定数項','分子と分母が逆。FIRは分母が1'],why:'インパルス応答が有限なのでFIRで、インパルス応答＝フィルタ係数。h(k)にz<sup>−k</sup>をかけて足す（z変換する）と伝達関数になる。分母は1。',f:'H(z) = h(0) + h(1)z<sup>−1</sup> + h(2)z<sup>−2</sup>',fam:'g-firdiff',t:'Z10',src:'第10回 Z変換の方法・第11回 FIRフィルタの伝達関数'});
+ add(3,'(5)',{ez:'響きが3つで終わる＝有限だからFIR。係数が3個だからタップ数3。',q:'このシステムは，FIRフィルタとIIRフィルタのどちらか。また，そのタップ数はいくつか。',ch:['FIRフィルタ，タップ数3','FIRフィルタ，タップ数2','IIRフィルタ，タップ数3','IIRフィルタ，タップ数2'],cx:['','タップ数は係数の個数。h(0)〜h(2)で3個','インパルス応答が有限（分母が1）なのでFIR','FIRで、タップ数は3'],why:'インパルス応答が有限（h(3)以降は0）なのでFIR。係数は h(0), h(1), h(2) の3個なので、次数2・タップ数3。',f:'M次のFIRフィルタ：タップ数 M+1',fam:'g-taps',t:'F11',src:'第11回 FIRフィルタ（定義）・フィルタ係数'});
+ const PS=[[1,2],[1,3],[1,4],[2,3],[-1,2],[-1,3],[3,2],[2,1]];const [pn,pd]=Math.random()<.75?P(PS.slice(0,6)):P(PS.slice(6));const k=R(2,4);
+ const pS=fr(pn,pd),c=pd==1?String(Math.abs(pn)):'('+Math.abs(pn)+'/'+pd+')',sg=pn>0?-1:1,lin=s=>'1 '+(s<0?'− ':'+ ')+c+'z<sup>−1</sup>',small=Math.abs(pn)<pd;
+ const st4='次の式で表されるフィルタについて，以下の問いに答えよ。なお，計算過程は書かなくてよい。<br>y(n) = '+(pn<0?'−':'')+c+'y(n−1) + x(n)';
+ add(4,'(1)',{ez:'y(n−1)の項を左に移して、出力側を分母、入力側を分子にするだけ。',q:'このフィルタの伝達関数 H(z) を求めよ。',ch:['1/('+lin(sg)+')','1/('+lin(-sg)+')',lin(sg),lin(-sg)],cx:['','分母の符号が逆。y(n−1)を左辺に移すと符号が変わる','分母がない形（FIR）。y(n−1)の項があるので分母が必要','分母がなく、符号も逆'],why:'y(n−1)の項を左辺に移す：y(n) '+(pn>0?'− ':'+ ')+c+'y(n−1) = x(n)。z変換すると ('+lin(sg)+')Y(z) = X(z)。H(z) = Y(z)/X(z) = 1/('+lin(sg)+')。移項で符号が変わる所に注意。分母が1でないのでIIRフィルタ。',f:'x(n−1) ⇔ z<sup>−1</sup>X(z)、H(z) = Y(z)/X(z)',fam:'g-iirtf',t:'I12',src:'第12回 Z変換してみよう！'});
+ const pw=e=>fr(Math.pow(pn,e),Math.pow(pd,e));
+ add(4,'(2)',{ez:'1つ進むたびに同じ数をかける。だからh(k)はその数のk乗。',q:'このフィルタのインパルス応答 h(n) について，h('+k+') を求めよ。ただし h(0) = 1 とする。',ch:uniq([pw(k),fr(pn*k,pd),pw(k+1),pw(k-1),fr(-Math.pow(pn,k),Math.pow(pd,k)),fr(pn,pd*k)]).slice(0,4),cxm:{[fr(pn*k,pd)]:'累乗ではなく、かけ算（a×k）をしている',[pw(k+1)]:'1回多くかけている（h(0)=1から数える）',[pw(k-1)]:'1回少ない（h(0)=1、h(1)=aから数える）',[fr(-Math.pow(pn,k),Math.pow(pd,k))]:'符号が逆',[fr(pn,pd*k)]:'aをkで割っている。正しくはaをk回かける'},why:'単位インパルスを入れると h(0)=1、h(1)='+pS+'、h(2)=('+pS+')<sup>2</sup>、… と1つ進むごとに'+pS+'倍になる。h(n) = ('+pS+')<sup>n</sup> で、無限に続く（IIR）。',f:'y(n) = a y(n−1) + x(n) → h(n) = a<sup>n</sup>',fam:'g-iirimp',t:'I12',src:'第12回 例題：IIRフィルタ・インパルス応答の確認'});
+ add(4,'(3)',{ez:'分母が0になる z が極。',q:'このフィルタの極を求めよ。',ch:['z = '+pS,'z = '+fr(-pn,pd),'z = '+fr(pd,pn),'z = 0'],cx:['','符号が逆','逆数になっている','z=0は零点（分子と分母にzをかけたときの分子が0になる点）'],why:'極は H(z) の分母が0になる z。'+lin(sg)+' = 0 を解くと z = '+pS+'。分子と分母に z をかけると H(z) = z/(z '+(pn>0?'− ':'+ ')+c+') なので、z = 0 は零点。',f:'極：分母 = 0、零点：分子 = 0',fam:'pz-def',t:'Z10',src:'第10回 極と零点・第12回 IIRフィルタの一般系'});
+ add(4,'(4)',{ez:'極が円（半径1）の内側なら安定、外なら暴走（不安定）。',q:'このフィルタは安定か。',ch:['安定','臨界安定（振動）','不安定（発散）','極の位置からは判定できない'],cx:['すべての極が単位円の内側のとき','極が単位円の上（z=1を除く）にあり、外側にないとき','極が1つでも単位円の外側にあるとき','極の位置で判定できる（内側なら安定、外側なら不安定）'],ans:small?0:2,why:'極は z = '+pS+'、その絶対値は '+fr(Math.abs(pn),pd)+'。'+(small?'1より小さい＝単位円の内側なので安定。h(n) = ('+pS+')<sup>n</sup> も0に近づいていく。':'1より大きい＝単位円の外側なので不安定（発散）。h(n) = ('+pS+')<sup>n</sup> はどんどん大きくなる。'),f:'すべての極が単位円の内側 → 安定、1つでも外側 → 不安定',fam:'stab-rule',t:'I12',src:'第12回 極の配置とフィルタの安定性'});
+ add(4,'(5)',Object.assign({fam:'g-stab4',t:'I12'},G['g-stab4'].fn('s')));
+ return{items,paras,st3,st4}}
+
+let EX=null,exT=null;
+const exSave=()=>{try{localStorage.setItem('mkx',JSON.stringify(EX))}catch(e){}};
+const exLoad=()=>{try{return JSON.parse(localStorage.getItem('mkx'))}catch(e){return null}};
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const byId=id=>EX.ex.items.find(x=>x.id==id);
+const RS={ok:'正解（2点）',ng:'不正解（0点）',dk:'わからない（0点）',na:'未解答（0点）'};
+const res=it=>{const a=EX.ans[it.id];return a==null?'na':a==-1?'dk':a==it.ai?'ok':'ng'};
+const rev=it=>EX.done||EX.ans[it.id]==-1;
+const lbl=(it,i)=>it.noShuf?'':MAR[i];
+function exCount(){const el=$('#exc');if(el)el.textContent=EX.ex.items.filter(x=>EX.ans[x.id]!=null).length+'/'+EX.ex.items.length}
+function exTick(){if(!EX||EX.done)return;const el=$('#exrem');const s=(Date.now()-EX.t0)/1000;if(EX.lim){const r=Math.max(0,EX.lim-s);if(el)el.textContent='残り '+mmss(r);if(r<=0)exSubmit(true)}else if(el)el.textContent='経過 '+mmss(s)}
+function exSubmit(auto){if(!EX||EX.done)return;EX.done=1;EX.auto=auto?1:0;EX.t1=Date.now();clearInterval(exT);const ps=[0,0,0,0,0];let sc=0;
+ EX.ex.items.forEach(it=>{const ok=EX.ans[it.id]==it.ai;if(ok){sc+=it.pt||2;ps[it.sec]+=it.pt||2}if(!FAM[it.fam])return;const r=rec(it.fam);r.n++;if(ok){r.c++;r.s++;if(r.s>=2)r.lw=0}else{r.s=0;r.lw=1}});
+ EX.score=sc;EX.ps=ps;const d=new Date(),z=n=>String(n).padStart(2,'0');st.ex=(st.ex||[]).concat([{d:d.getFullYear()+'/'+z(d.getMonth()+1)+'/'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes()),s:sc,p:ps.slice(1),m:Math.round((EX.t1-EX.t0)/60000)}]).slice(-30);
+ save();exSave();exPaper();window.scrollTo({top:0});wn()}
+function exNew(lim,help){EX={ex:buildExam(),ans:{},t0:Date.now(),lim,help,done:0};exSave();exPaper();window.scrollTo({top:0})}
+// ---- 一問一答 ----
+function modeOptions(){const n=Object.keys(st.f).filter(f=>st.f[f].lw&&FAM[f]).length,m=$('#mode');
+ m.innerHTML='<option value="auto">おまかせ（苦手なとこ多め）</option><option value="term">まずは用語から</option><option value="wrong">間違えたとこだけ（'+n+'問）</option><option value="new">まだ解いてない型だけ</option><option value="star">保存した問題（'+(st.star||[]).filter(f=>FAM[f]).length+'問）</option><optgroup label="回でしぼる">'+Object.keys(T).map(k=>'<option value="t:'+k+'">'+T[k]+'</option>').join('')+'</optgroup>';
+ m.value=mode=='topic'?'t:'+topic:mode}
+const wn=modeOptions;
+const setMode=v=>{if(v.startsWith('t:')){mode='topic';topic=v.slice(2)}else{mode=v;topic=''}modeOptions();cur=null;next()};
+$('#mode').onchange=e=>setMode(e.target.value);
+function found(h){const set=[];plain(h).replace(RX,m=>{const g=KW[m];if(!set.includes(g))set.push(g);return m});return set}
+function glList(q){const gs=found([q.q].concat(q.ch,q.why||'',q.f||'').join(' '));if(!gs.length)return'';return'<details class="gl"><summary>この問題の用語をチェック（'+gs.length+'）</summary><dl>'+gs.map(g=>'<dt>'+g.w+'</dt><dd>'+g.d+'</dd>').join('')+'</dl></details>'}
+function mark(root,skip){if(!root)return;const seen=new Set(skip?[skip]:[]);const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('summary,.term,.hs,.meta,.gl,button,.src,.cells')?2:1});const ns=[];while(tw.nextNode())ns.push(tw.currentNode);
+ ns.forEach(n=>{const t=n.nodeValue;RX.lastIndex=0;if(!RX.test(t))return;RX.lastIndex=0;const fr=document.createDocumentFragment();let i=0,m;while((m=RX.exec(t))){const g=KW[m[0]];fr.append(t.slice(i,m.index));if(seen.has(g.w))fr.append(m[0]);else{seen.add(g.w);const b=document.createElement('button');b.className='term';b.type='button';b.textContent=m[0];b.dataset.w=g.w;fr.append(b)}i=m.index+m[0].length}fr.append(t.slice(i));n.replaceWith(fr)})}
+function tip(w){const g=GL.find(x=>x.w==w);if(!g)return;const el=$('#tip');el.innerHTML='<div class="tin"><p><b>'+g.w+'</b>　<span class="src">'+T[g.t]+'</span></p><p class="td">'+g.d+'</p><button class="btn" id="tipx">閉じる</button></div>';el.hidden=false;mark(el.querySelector('.td'),g.w);$('#tipx').onclick=()=>{el.hidden=true}}
+document.addEventListener('click',e=>{const b=e.target.closest('.term');if(b){e.preventDefault();tip(b.dataset.w)}});
+function render(){const qa=$('#qa');
+ if(!cur){qa.innerHTML='<p class="empty">'+(mode=='wrong'?'間違えた問題はゼロ！全部クリアしてるよ。':mode=='star'?'保存した問題はまだないよ。問題の右上の「☆ 保存」で保存できる。':mode=='new'?'全部の型に一度は挑戦ずみ！':'出せる問題がないみたい。')+'</p>';foot();return}
+ const q=cur;
+ qa.innerHTML='<div class="mrow"><p class="meta">'+T[q.t]+'　'+q.k+(MEMO[q.fam]?'　メモで「必ず出る」':q.lv=='◎'?'　よく出る':'')+'</p><button class="btn star" id="star" aria-pressed="'+((st.star||[]).includes(q.fam))+'">'+((st.star||[]).includes(q.fam)?'★ 保存ずみ':'☆ 保存')+'</button></div><p class="qt">'+q.q+'</p>'+(q.fig?'<div class="fig">'+q.fig+'</div>':'')+
+ '<div class="opts">'+q.order.map((o,i)=>'<button class="opt" data-o="'+o+'"><b>'+(i+1)+'</b><span>'+q.ch[o]+'</span></button>').join('')+
+ '<button class="opt dk" data-o="-1"><b>5</b><span>わからない…（答えを見る）</span></button></div>'+
+ '<div id="hint">'+(!q.noGl&&q.why?'<details><summary>ヒントがほしい</summary><div class="dd">'+q.why+'</div></details>':'')+(!q.noGl&&q.f?'<details><summary>使う公式を見る</summary><div class="dd">'+q.f+'</div></details>':'')+'</div><div id="res"></div>';
+ if(!q.noGl)mark(qa);$('#star').onclick=()=>{st.star=st.star||[];const i=st.star.indexOf(q.fam);if(i<0)st.star.push(q.fam);else st.star.splice(i,1);save();const on=i<0;$('#star').setAttribute('aria-pressed',on);$('#star').textContent=on?'★ 保存ずみ':'☆ 保存';modeOptions()};foot()}
+function others(q,lab){const rows=q.order.map((o,i)=>[o,i]).filter(x=>x[0]!=q.ai).map(([o,i])=>{let n=(q.cx&&q.cx[o])||(q.cxm&&q.cxm[q.ch[o]])||'';if(!n){const gs=found(q.ch[o]);n=gs.map(g=>'「'+g.w+'」＝'+g.d).join('<br>')}
+ return'<tr><td class="ol">'+lab(i)+'</td><td>'+q.ch[o]+'</td><td>'+(n||'—')+'</td></tr>'}).join('');return'<h4>ほかの選択肢はなんだったの？</h4><div class="scroll"><table class="oth"><tbody>'+rows+'</tbody></table></div>'}
+function showRes(o,ok,r){const q=cur,cn=q.order.indexOf(q.ai)+1;$('#hint').hidden=true;
+ $('#res').innerHTML='<div class="rhead '+(ok?'ok':'ng')+'"><b>'+(ok?'正解！':o<0?'大丈夫、ここで覚えよう':'おしい！')+'</b>'+(ok?(r.lw?'<small>あと1回続けて正解したら、苦手リストから卒業！</small>':''):'<small>答えは '+cn+'「'+q.ch[q.ai]+'」</small>')+'</div>'+
+ (q.ez?'<h4>ざっくり言うと</h4><div class="ez">'+q.ez+'</div>':'')+(TRAP[q.fam]?'<p class="trap"><b>まちがえやすい所</b>　'+TRAP[q.fam]+'</p>':'')+(q.why?'<h4>'+(q.ez?'もうちょっとくわしく':'解説')+'</h4><div class="dd">'+q.why+'</div>':'')+(q.f?'<h4>使う公式</h4><div class="dd">'+q.f+'</div>':'')+(ok||q.noGl?'':others(q,i=>i+1))+(q.noGl?'':glList(q))+
+ '<p class="src">出典：'+q.src+(MEMO[q.fam]?'（'+MEMO[q.fam]+'）':'')+'　出やすさ '+q.lv+(ok?'':'　似た問題をこのあと2問出すね。')+'</p>';
+ if(!q.noGl)mark($('#res'))}
+function answer(o){if(!cur||cur.done)return;cur.done=1;const ok=o==cur.ai,r=rec(cur.fam);r.n++;sess.n++;
+ if(ok){r.c++;r.s++;sess.c++;if(r.s>=2)r.lw=0}else{r.s=0;r.lw=1;queue.push({fam:cur.fam,due:cnt+1},{fam:cur.fam,due:cnt+3})}
+ save();document.querySelectorAll('#qa .opt').forEach(b=>{b.disabled=true;const v=+b.dataset.o;if(v==cur.ai)b.classList.add('ok');else if(v==o)b.classList.add('ng')});
+ showRes(o,ok,r);foot();wn();const h=document.querySelector('.rhead');if(h)h.scrollIntoView({block:'nearest'});$('#nx').focus({preventScroll:true})}
+function foot(){const b=$('#nx'),d=!cur||cur.done;b.textContent=d?'次の問題':'とばす';b.className='btn'+(d?' main':'');$('#ss').textContent='いま '+sess.n+'問中 '+sess.c+'問正解'}
+function next(){cnt++;const f=pickFam();cur=f?make(f):null;if(f)last=f;render();window.scrollTo({top:0})}
+$('#nx').onclick=()=>next();
+$('#qa').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)answer(+b.dataset.o)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){$('#tip').hidden=true;return}if($('#vq').hidden||e.target.matches('select,input,textarea'))return;
+ if(cur&&!cur.done&&/^[1-5]$/.test(e.key)){const o=e.key=='5'?-1:cur.order[+e.key-1];if(o!=null)answer(o)}
+ else if(e.key=='Enter'&&document.activeElement.id!='nx'&&(!cur||cur.done)){e.preventDefault();next()}});
+
+// ---- 本番テスト ----
+function btn(it,o,html,cls){const a=EX.ans[it.id],r=rev(it);let c='ec'+(cls?' '+cls:'');if(r){if(o==it.ai)c+=' ok';else if(o==a)c+=' ng'}
+ return'<button class="'+c+'" data-i="'+it.id+'" data-o="'+o+'" aria-pressed="'+(!r&&a===o)+'"'+(r?' disabled':'')+'>'+html+'</button>'}
+function kaiBody(it){return'<p class="ca">正解：'+(it.noShuf?'':MAR[it.order.indexOf(it.ai)]+' ')+it.ch[it.ai]+'</p>'+(it.ez?'<h4>ざっくり言うと</h4><div class="ez">'+it.ez+'</div>':'')+(TRAP[it.fam]?'<p class="trap"><b>まちがえやすい所</b>　'+TRAP[it.fam]+'</p>':'')+(it.why?'<h4>'+(it.ez?'もうちょっとくわしく':'解説')+'</h4><div class="dd">'+it.why+'</div>':'')+(it.f?'<h4>使う公式</h4><div class="dd">'+it.f+'</div>':'')+(res(it)=='ok'||it.noGl?'':others(it,i=>it.noShuf?'':MAR[i]))+'<p class="src">出典：'+it.src+'</p>'}
+function mcHTML(it){const r=res(it);
+ return'<div class="it'+(EX.done&&r=='ok'?' okit':'')+'" id="x'+it.id+'"><p class="iq"><span class="no">'+it.lab+'</span>'+it.q+'</p>'+(it.fig?'<div class="fig">'+it.fig+'</div>':'')+
+ '<div class="ich">'+it.order.map((o,i)=>btn(it,o,'<b>'+(it.noShuf?'':MAR[i])+'</b><span>'+it.ch[o]+'</span>')).join('')+btn(it,-1,'<b></b><span>わからない…（0点、答えを見る）</span>','dk')+'</div>'+
+ (rev(it)?'<div class="kai"><p class="rs '+(r=='ok'?'ok':'ng')+'">'+RS[r]+'</p>'+(r=='ok'?'<details><summary>解説を見る</summary>'+kaiBody(it)+'</details>':kaiBody(it))+'</div>':'')+'</div>'}
+function paraHTML(p,pi){const bl=p.parts.filter(x=>typeof x!='string').map(byId),shown=bl.filter(rev),allok=EX.done&&bl.every(it=>res(it)=='ok');
+ const txt=p.parts.map(x=>{if(typeof x=='string')return x;const it=byId(x);return'（<span class="bk">'+it.lab+'</span>：'+it.order.map((o,i)=>MAR[i]+it.ch[o]).join('　')+'）'}).join('');
+ return'<div class="pw'+(allok?' okit':'')+'" id="pp'+pi+'"><p class="para"><b>'+(pi+1)+'.</b> '+txt+'</p><div class="bls">'+
+ bl.map(it=>'<div class="blr" id="x'+it.id+'"><span class="bk">'+it.lab+'</span>'+it.order.map((o,i)=>btn(it,o,'<b>'+MAR[i]+'</b><span>'+it.ch[o]+'</span>')).join('')+btn(it,-1,'<span>わからない</span>','dk')+'</div>').join('')+'</div>'+
+ (shown.length?'<div class="kai">'+shown.map(it=>{const r=res(it);return'<p><span class="bk">'+it.lab+'</span><span class="rs '+(r=='ok'?'ok':'ng')+'">'+RS[r]+'</span>正解：'+MAR[it.order.indexOf(it.ai)]+' '+it.ch[it.ai]+'<br>'+it.why+(r=='ok'?'':(()=>{const w=it.ch[1-it.ai],gs=found(w);return'<br>もう一方の「'+w+'」：'+(gs.length?gs.map(g=>'「'+g.w+'」＝'+g.d).join('　'):'この文には当てはまらない')})())+'</p>'}).join('')+'<p class="src">出典：'+p.src+'</p></div>':'')+'</div>'}
+function sheetHTML(){return[1,2,3,4].map(s=>'<div class="sg"><span class="sl">問題'+s+'</span><div class="cells">'+EX.ex.items.filter(x=>x.sec==s).map(it=>{const a=EX.ans[it.id];let c='cell';if(EX.done)c+=res(it)=='ok'?' c-ok':' c-ng';else if(a==-1)c+=' c-dk';else if(a!=null)c+=' c-a';
+  return'<button class="'+c+'" data-j="'+it.id+'" aria-label="問題'+s+' '+it.lab+'">'+it.lab.replace(/[()]/g,'')+'</button>'}).join('')+'</div></div>').join('')+
+ '<p class="src">'+(EX.done?'塗りつぶし＝正解、色の枠＝不正解・わからない・未解答。':'塗りつぶし＝解答済み、点線＝わからない、白＝未解答。')+'番号を押すと、その問題へ移動します。</p>'}
+function panel(k,html){const fp=$('#fp');if(!fp)return;if(!k){fp.hidden=true;fp.dataset.k='';return}fp.dataset.k=k;fp.innerHTML=html;fp.hidden=false}
+const sheetPanel=()=>'<div class="ph"><b>解答状況</b><button class="btn" data-x="close">閉じる</button></div>'+sheetHTML();
+function exScore(){const e=EX,nm=['','選択式（考え方）','穴埋め（①②）','畳み込み・z変換・伝達関数の計算','IIRフィルタ'],cnt=s=>e.ex.items.filter(it=>it.sec==s).length;
+ return'<p class="big2">得点 '+e.score+' / 50</p>'+(e.auto?'<p class="rs ng">時間切れ！自動で提出したよ。</p>':'')+
+ '<div class="scroll"><table><thead><tr><th>問題</th><th>内容</th><th class="n">得点</th></tr></thead><tbody>'+[1,2,3,4].map(s=>'<tr><td>問題'+s+'</td><td>'+nm[s]+'</td><td class="n">'+e.ps[s]+' / '+e.ex.items.filter(it=>it.sec==s).reduce((a,it)=>a+(it.pt||2),0)+'</td></tr>').join('')+'</tbody></table></div>'+
+ '<p class="src">かかった時間 '+mmss((e.t1-e.t0)/1000)+'。まちがえた問題は「一問一答」の「間違えたとこだけ」に入れておいたよ。</p>'+
+ '<h2>1問ずつの結果</h2>'+sheetHTML()+'<div class="row"><button class="btn" id="exflt" aria-pressed="false">まちがえた問題だけ見る</button><span><button class="btn" id="exw2">まちがえた所を練習する</button><button class="btn" id="exa">同じ問題でもう1回</button><button class="btn main" id="exn">新しい問題でもう1回</button></span></div>'}
+function exPaper(){const e=EX.ex,its=s=>e.items.filter(x=>x.sec==s).map(mcHTML).join('');
+ $('#vx').innerHTML=(EX.done?exScore():'<p class="src xin">全24問・1問2点（問題3の(1)(3)は3点）。下の「解答状況」から好きな問題にとべるよ。「わからない」を選ぶとその問題は0点だけど、すぐ答えが見られる。</p>')+
+ '<div id="paper"><section class="dai"><h3>問題1．次の各問いについて，最も適切なものを選べ。</h3>'+its(1)+'</section>'+
+ '<section class="dai"><h3>問題2．以下の文中の（イ）〜（ヘ）に入るものを①，②から選べ。</h3>'+e.paras.map(paraHTML).join('')+'</section>'+
+ '<section class="dai"><h3>問題3．'+e.st3+'</h3>'+its(3)+'</section><section class="dai"><h3>問題4．'+e.st4+'</h3>'+its(4)+'</section></div>'+
+ (EX.done?'<div class="row"><span></span><button class="btn main" id="exn2">新しい問題でもう1回</button></div>':
+ '<div class="foot"><div class="fp" id="fp" hidden></div><div class="fr"><span id="exrem" class="tm"></span><button class="btn" id="exnav">解答状況 <span id="exc"></span></button><button class="btn main" id="exsub">提出する</button></div></div>');
+ if(EX.help||EX.done)mark($('#paper'));
+ if(EX.done){$('#exn').onclick=$('#exn2').onclick=()=>exNew(EX.lim,EX.help);
+  $('#exa').onclick=()=>{EX={ex:EX.ex,ans:{},t0:Date.now(),lim:EX.lim,help:EX.help,done:0};exSave();exPaper();window.scrollTo({top:0})};
+  $('#exw2').onclick=()=>{document.querySelector('[role=tab][data-v=q]').click();setMode('wrong')};
+  $('#exflt').onclick=()=>{const on=$('#paper').classList.toggle('onlyng');$('#exflt').setAttribute('aria-pressed',on)};return}
+ $('#exnav').onclick=()=>{const fp=$('#fp');if(!fp.hidden&&fp.dataset.k=='sheet')panel(null);else panel('sheet',sheetPanel())};
+ $('#exsub').onclick=()=>{const un=e.items.filter(x=>EX.ans[x.id]==null);
+  panel('sub','<p>'+(un.length?'未解答が'+un.length+'問あります（'+un.map(x=>'問題'+x.sec+(x.sec==2?'の'+x.lab:x.lab)).join('、')+'）。このまま出すと、そこは0点になるよ。':'全部答えたね！')+'出したらもう変えられないけど、いい？</p><div class="row"><button class="btn" data-x="close">戻って見直す</button><button class="btn main" id="exok">提出する</button></div>');
+  $('#exok').onclick=()=>exSubmit(false)};
+ clearInterval(exT);exT=setInterval(exTick,1000);exTick();exCount()}
+function exHome(){clearInterval(exT);const sv=exLoad();
+ $('#vx').innerHTML='<h2>期末の予想問題、やってみよう</h2><p>本番と同じで、全部答えてから「提出する」を押すと採点されるよ。それまで答えは出ないから、本番のつもりでどうぞ。</p>'+
+ '<div class="set"><span class="lab">制限時間</span><div class="seg" id="sgl"><button data-v="3600" aria-pressed="true">60分（本番と同じ）</button><button data-v="0" aria-pressed="false">なし</button></div></div>'+
+ '<div class="set"><span class="lab">用語の説明</span><div class="seg" id="sgh"><button data-v="0" aria-pressed="true">なし（本番と同じ）</button><button data-v="1" aria-pressed="false">押すと見られる</button></div></div>'+
+ '<div class="row start"><button class="btn main big" id="exgo">スタート</button>'+(sv&&!sv.done?'<button class="btn" id="exres">続きからやる</button>':'')+(sv&&sv.done?'<button class="btn" id="exv">この前の結果（'+sv.score+'点）を見る</button>':'')+'</div>'+
+ '<h2>どんな試験？</h2><div class="scroll"><table class="info"><tbody>'+
+ '<tr><th>試験時間</th><td>60分（第12回スライド：12:00〜13:00 試験、13:00〜14:00 解説）</td></tr><tr><th>範囲</th><td>第8〜12回。MATLABのコマンドは出ないよ（第12回スライドより）</td></tr>'+
+ '<tr><th>問題1</th><td>選択式（考え方）8問</td></tr><tr><th>問題2</th><td>文中の（イ）〜（ヘ）を①②から選ぶ穴埋め 6問（中間の問題2と同じ形式）</td></tr><tr><th>問題3</th><td>畳み込みの手計算・z変換・伝達関数の計算 5問（メモで「絶対に出す」「配点高め」とされた所）</td></tr><tr><th>問題4</th><td>IIRフィルタ（伝達関数・インパルス応答・極・安定性）5問</td></tr>'+
+ '<tr><th>配点</th><td>1問2点（問題3の(1)(3)だけ3点）の50点満点。期末が50点なのはスライドに書いてあること。問題ごとの配点はこのアプリで決めた仮の配点</td></tr><tr><th>わからない</th><td>選ぶとその問題は0点だけど、すぐ答えと解説が見られる（あとで変えるのはナシ）</td></tr></tbody></table></div>'+
+ '<p class="src">1問ずつ答えを見ながら進めたいときは「一問一答」へ。</p>';
+ $('#exgo').onclick=()=>exNew(+document.querySelector('#sgl [aria-pressed=true]').dataset.v,document.querySelector('#sgh [aria-pressed=true]').dataset.v=='1');
+ if($('#exres'))$('#exres').onclick=()=>{EX=sv;exPaper();if(EX.lim&&Date.now()-EX.t0>=EX.lim*1000)exSubmit(true)};
+ if($('#exv'))$('#exv').onclick=()=>{EX=sv;exPaper();window.scrollTo({top:0})}}
+$('#vx').addEventListener('click',e=>{
+ const sg=e.target.closest('.seg button');if(sg){sg.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===sg));return}
+ if(e.target.closest('[data-x=close]')){panel(null);return}
+ const cl=e.target.closest('.cell');if(cl){panel(null);const t=document.getElementById('x'+cl.dataset.j);if(t){const pp=$('#paper');if(pp.classList.contains('onlyng')&&t.closest('.okit')){pp.classList.remove('onlyng');$('#exflt').setAttribute('aria-pressed','false')}t.scrollIntoView({block:'center'})}return}
+ const b=e.target.closest('.ec');if(!b||!EX||EX.done||b.disabled)return;const i=+b.dataset.i,o=+b.dataset.o,it=byId(i);EX.ans[i]=o;
+ if(o==-1){const pi=EX.ex.paras.findIndex(p=>p.parts.includes(i));let ne;if(it.sec==2){$('#pp'+pi).outerHTML=paraHTML(EX.ex.paras[pi],pi);ne=$('#pp'+pi)}else{$('#x'+i).outerHTML=mcHTML(it);ne=$('#x'+i)}
+  if(EX.help)mark(ne);else ne.querySelectorAll('.kai').forEach(k=>mark(k))}
+ else document.querySelectorAll('.ec[data-i="'+i+'"]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const fp=$('#fp');if(fp&&!fp.hidden&&fp.dataset.k=='sheet')fp.innerHTML=sheetPanel();exCount();exSave()});
+
+document.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x==b));['x','q','r','s','g','t'].forEach(v=>$('#v'+v).hidden=v!=b.dataset.v);$('#tip').hidden=true;window.scrollTo({top:0});if(b.dataset.v=='s')stats();if(b.dataset.v=='g')glt()});
+
+document.querySelectorAll('#vr .cz').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+$('#czh').onclick=()=>document.querySelectorAll('#vr .cz').forEach(b=>b.classList.remove('on'));
+$('#czs').onclick=()=>document.querySelectorAll('#vr .cz').forEach(b=>b.classList.add('on'));
+$('#xout').onclick=()=>{const t=JSON.stringify({f:st.f,ex:st.ex||[],star:st.star||[]});$('#xio').value=t;$('#xio').select();try{navigator.clipboard.writeText(t).then(()=>{$('#xmsg').textContent='コピーしたよ。'},()=>{$('#xmsg').textContent='欄の文字を選んでコピーしてね。'})}catch(e){$('#xmsg').textContent='欄の文字を選んでコピーしてね。'}};
+$('#xin').onclick=()=>{try{const d=JSON.parse($('#xio').value);if(!d||typeof d.f!='object')throw 0;st={f:d.f,ex:Array.isArray(d.ex)?d.ex:[],star:Array.isArray(d.star)?d.star:[]};save();stats();wn();$('#xmsg').textContent='読み込んだよ。'}catch(e){$('#xmsg').textContent='読み込めなかった。書き出した文字をそのまま貼ってね。'}};
+modeOptions();next();exHome();
+}
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>
