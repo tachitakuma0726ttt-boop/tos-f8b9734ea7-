@@ -216,7 +216,8 @@ th,td{padding:6px}
 .trap{margin:8px 0 0;font-size:var(--fs)}.trap b{color:var(--acc)}
 #xio{width:100%;font:inherit;font-size:var(--fs);background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px}
 </style>
-<style>.ask{margin-top:16px;padding-top:8px;border-top:1px solid var(--line)}.ask input{width:100%;font:inherit;font-size:var(--fb);background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px}.aq{font-weight:700;margin:8px 0 2px}.aa{margin:0 0 8px;white-space:pre-wrap;line-height:1.8}</style>
+<style>.cq{display:none;margin-top:12px}body.can-ask .cq{display:block}.cq textarea{width:100%;font:inherit;font-size:var(--fb);background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px}
+.ask{margin-top:16px;padding-top:8px;border-top:1px solid var(--line)}.ask input{width:100%;font:inherit;font-size:var(--fb);background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px}.aq{font-weight:700;margin:8px 0 2px}.aa{margin:0 0 8px;white-space:pre-wrap;line-height:1.8}</style>
 <div id="tip" hidden></div>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>
@@ -702,13 +703,21 @@ $('#xout').onclick=()=>{const t=JSON.stringify({f:st.f,ex:st.ex||[],star:st.star
 $('#xin').onclick=()=>{try{const d=JSON.parse($('#xio').value);if(!d||typeof d.f!='object')throw 0;st={f:d.f,ex:Array.isArray(d.ex)?d.ex:[],star:Array.isArray(d.star)?d.star:[]};save();stats();wn();$('#xmsg').textContent='読み込んだよ。'}catch(e){$('#xmsg').textContent='読み込めなかった。書き出した文字をそのまま貼ってね。'}};
 
 const ASK={};let askN=0;
-function askBox(q){const id='a'+(askN++);ASK[id]=q;return'<div class="ask" data-a="'+id+'"><h4>わからない言葉・疑問をさがす</h4><input type="search" class="aq-in" placeholder="例：極、伝達関数、符号" aria-label="さがす言葉"><div class="alog"></div></div>'}
+function askBox(q){const id='a'+(askN++);ASK[id]=q;return'<div class="ask" data-a="'+id+'"><h4>わからない言葉・疑問をさがす</h4><input type="search" class="aq-in" placeholder="例：極、伝達関数、符号" aria-label="さがす言葉"><div class="alog"></div><div class="cq"><h4>Claudeに質問する（トークンを使うよ）</h4><div class="clog"></div><textarea rows="2" placeholder="例：なんでここで符号が変わるの？"></textarea><div class="row start"><button class="btn askgo">Claudeに聞く</button></div></div></div>'}
 function askFind(t){t=t.trim();if(!t)return'';const out=[];
  GL.forEach(g=>{if([g.w].concat(g.a).some(k=>k.includes(t)||t.includes(k))||plain(g.d).includes(t))out.push('<p><b>'+g.w+'</b>：'+g.d+'</p>')});
  Object.keys(TRAP).forEach(f=>{if(TRAP[f].includes(t))out.push('<p><b>まちがえやすい所</b>：'+TRAP[f]+'</p>')});
  Object.keys(EZ).forEach(k=>{if(EZ[k].includes(t)&&out.length<12)out.push('<p><b>ざっくり</b>：'+EZ[k]+'</p>')});
  return out.length?[...new Set(out)].slice(0,12).join(''):'<p class="src">見つからなかった。短い言葉（例：「極」「零点」「タップ」）でさがしてみてね。用語集タブも見てみて。</p>'}
 document.addEventListener('input',e=>{const el=e.target.closest('.aq-in');if(!el)return;const box=el.closest('.ask');box.querySelector('.alog').innerHTML=askFind(el.value)});
+
+let SAMP=null;(async()=>{try{if(window.claude&&window.claude.use)SAMP=await window.claude.use('sample')}catch(e){}if(SAMP)document.body.classList.add('can-ask')})();
+const HIST={};
+document.addEventListener('click',async e=>{const b=e.target.closest('.askgo');if(!b||!SAMP)return;const box=b.closest('.ask'),id=box.dataset.a,q=ASK[id],ta=box.querySelector('textarea'),t=ta.value.trim();if(!t||!q)return;const h=HIST[id]=HIST[id]||[];
+ const ctx='あなたは大学2年の授業「メディア基礎」（信号処理）の期末対策の先生。相手は専門用語をあまり知らない学生。高校生にもわかるように、くだけた話し言葉の日本語で、短く（3〜6文）答える。まず結論、次に理由。範囲は授業スライド（LTIシステム、畳み込み、z変換、FIRフィルタ、IIRフィルタ）。資料にないことや確かでないことは推測で答えず「授業資料で確認してね」と言う。MATLABの話はしない。\n\n【問題】'+plain(q.q)+'\n【選択肢】'+q.ch.map((c,i)=>(i+1)+'. '+plain(c)).join(' / ')+'\n【正解】'+plain(q.ch[q.ai])+'\n【解説】'+plain(q.why||'')+(q.f?'\n【公式】'+plain(q.f):'');
+ h.push({role:'user',content:h.length?t:ctx+'\n\n【学生の質問】'+t});
+ const log=box.querySelector('.clog'),pq=document.createElement('p'),pa=document.createElement('p');pq.className='aq';pq.textContent='Q. '+t;pa.className='aa';pa.textContent='考え中…';log.append(pq,pa);ta.value='';b.disabled=true;
+ try{const res=await SAMP(h,{cache:false,modelTier:'quick',onText:({text})=>{pa.textContent=text}});pa.textContent=res.text;h.push({role:'assistant',content:res.text})}catch(err){h.pop();pa.textContent=err&&err.code==='rate_limited'?'今は質問が多すぎるみたい。少し待ってからもう一度ね。':err&&err.code==='not_granted'?'質問機能が許可されていないみたい。':'質問できなかった。もう一度試してね。'}b.disabled=false});
 modeOptions();next();exHome();
 }
 </script>
