@@ -123,6 +123,7 @@ details summary::-webkit-details-marker{display:none}details summary::before{con
 .opt:disabled,.ec:disabled{cursor:default}
 .ec[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--on)}.ec[aria-pressed=true] b{color:var(--on)}
 #hint{margin-top:12px}
+.sm{margin:4px 0 8px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .pl{display:grid;grid-template-columns:2em minmax(0,1fr);gap:4px 8px;padding:14px 0;border-top:1px solid var(--line)}.pl .no{font-weight:700;color:var(--navy);font-size:var(--fh)}.pl h3,.kt h3{margin:0 0 4px;font-size:var(--fb);font-weight:700;color:var(--ink)}.pl .ok{color:var(--navy);margin-left:8px}.pl .track{height:8px;margin:8px 0 2px}.pl .row{margin-top:8px;gap:8px}
 .kt{padding:16px 0;border-top:1px solid var(--line)}.kt .pt{color:var(--sub);font-weight:400;margin-left:8px}.kt .row{margin-top:8px}#kata{scroll-margin-top:120px}
 .stp{margin:4px 0 8px;padding-left:1.6em;line-height:1.9}.stp li{margin:2px 0}
@@ -251,6 +252,24 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const num=v=>{const s=String(Math.round(v*1000)/1000);return s.replace('-','−')};
 function poly(c){let s='';c.forEach((v,k)=>{if(Math.abs(v)<1e-12)return;const a=Math.abs(v),neg=v<0;let t=(a==1&&k>0?'':num(a))+zp(k);s+=s?(neg?' − ':' + ')+t:(neg?'−':'')+t});return s||'0'}
 const arr=a=>'['+a.map(num).join(', ')+']';
+const SUMM={'g-conv':'「xの番号 + hの番号 = n」になる組をかけて足す。これを y(0) から最後まで順番にやるだけ。',
+'g-convk':'「xの番号 + hの番号 = k」になる組を探して、かけて足すだけ。',
+'g-len':'2つの長さを足して、1引くだけ。',
+'g-zt':'それぞれの値に z<sup>−番号</sup> をくっつけて、全部足すだけ。',
+'g-ztinv':'z<sup>−k</sup> の前についている数を読むだけ（z変換を逆に読む）。',
+'g-ma':'x(n−k) を z<sup>−k</sup>X(z) に置きかえて、X(z) でくくり、X(z) で割るだけ。',
+'g-firdiff':'x(n−k) を z<sup>−k</sup>X(z) に置きかえて、X(z) でくくり、X(z) で割るだけ。',
+'g-iirtf':'yの項を左、xの項を右に集めて、z変換して、それぞれくくって、Y(z)/X(z) を作るだけ。',
+'g-iirimp':'前の答えに同じ数 a をかけるのをくり返すだけ。だから h(k) は a の k乗。',
+'g-taps':'係数の個数を数えるだけ。0番から数えるので +1 を忘れない。',
+'g-dftf':'1目盛りぶんの周波数 fs/N を出して、番号 k をかけるだけ。',
+'g-stab':'極の絶対値を1と比べるだけ。1より小さい＝内側＝安定。',
+'g-stab4':'極の絶対値を1と比べるだけ。1より小さい＝内側＝安定。',
+'stab-rule':'極の絶対値を1と比べるだけ。1より小さい＝内側＝安定。',
+'pz-def':'「分母 = 0」の式を z について解くだけ。',
+'ma-zero':'「分子 = 0」の式を、両辺に z をかけて z の式に直し、解くだけ。',
+'fx-ft':'定義の式（または逆変換の式）に入れて、δ がある所だけ値が残ることを使うだけ。'};
+const smH=(q,st)=>st?'<h4>計算の流れ</h4>'+((q.sm||SUMM[q.fam])?'<p class="sm"><b>ようするに</b>　'+(q.sm||SUMM[q.fam])+'</p>':'')+st:'';
 const OL=a=>'<ol class="stp">'+a.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
 const pq=v=>v<0?'('+num(v)+')':num(v);
 const zk=k=>k==0?'z<sup>0</sup>':'z<sup>−'+k+'</sup>';
@@ -619,8 +638,8 @@ function buildExam(){const items=[];let id=0;const add=(sec,lab,q)=>{const it=Ob
  add(3,'(2)',{st:OL(['hのサンプル数 m = '+h.length+'、xのサンプル数 n = '+x.length,'畳み込みの長さ = m + n − 1 = '+h.length+' + '+x.length+' − 1 = '+L]),ez:'畳み込むと長さは「足して1引く」。',q:'出力 y(n) は何サンプルの信号か。',ch:[L,L+1,x.length*h.length,h.length].map(String),cx:['','1多い（m+n−1 の−1を忘れている）','かけ算ではない','hの長さのまま。畳み込むと長くなる'],why:'hが'+h.length+'サンプル、xが'+x.length+'サンプルなので、'+h.length+'+'+x.length+'−1 = '+L+'。筆算の最後の行は先頭から(xのサンプル数−1)個右にずれるため。',f:'m+n−1',fam:'g-len',t:'C9',src:'第9回 課題2'});
 let z4;do{z4=Array(4).fill(0).map(()=>P([-3,-2,-1,1,2,3]))}while(z4.join()==z4.slice().reverse().join());
  add(3,'(3)',{st:ztSt(z4),pt:3,ez:'n番目の値に z⁻ⁿ をかけて足すだけ。',q:'また，'+z4.map((a,i)=>'x('+i+') = '+num(a)).join('，')+'，それ以外は0の信号をz変換せよ。（3点）',ch:[poly(z4),z4.map((a,k)=>(k==0?num(a):(a<0?' − ':' + ')+(Math.abs(a)==1?'':Math.abs(a))+'z<sup>'+k+'</sup>')).join(''),poly([0].concat(z4)),poly(z4.slice().reverse())],cx:['','zの指数の符号が逆。z変換では z<sup>−n</sup>（マイナス）をかける','1サンプルずれている。x(0)にはz<sup>0</sup>=1をかける','係数の並びが逆になっている'],why:'x(0)にz<sup>0</sup>=1、x(1)にz<sup>−1</sup>、x(2)にz<sup>−2</sup>、x(3)にz<sup>−3</sup>をかけて足す。第10回の問題1とまったく同じ形。',f:'X(z) = Σ x(n)z<sup>−n</sup>',fam:'g-zt',t:'Z10',src:'第10回 問題1（メモ：この形式の計算を必ず出す）'});
- add(3,'(4)',{st:OL(['インパルス応答が h(2) で終わる（有限）ので FIR。FIRでは、インパルス応答がそのままフィルタ係数。','伝達関数＝インパルス応答のz変換：H(z) = h(0) + h(1)z<sup>−1</sup> + h(2)z<sup>−2</sup>','数を入れる：H(z) = '+h.map((v,k)=>pq(v)+'·'+zk(k)).join(' + '),'整理：H(z) = '+poly(h)]),ez:'FIRなら、インパルス応答の値に z⁻¹, z⁻² …をかけて足せば伝達関数。',q:'このシステムの伝達関数 H(z) を求めよ。',ch:[poly(h),poly(h).replace(/z<sup>−/g,'z<sup>'),poly(h.slice().reverse()),'1/('+poly(h)+')'],cx:['','zの指数の符号が逆（遅れはz<sup>−1</sup>）','係数の順番が逆。h(0)が定数項','分子と分母が逆。FIRは分母が1'],why:'インパルス応答が有限なのでFIRで、インパルス応答＝フィルタ係数。h(k)にz<sup>−k</sup>をかけて足す（z変換する）と伝達関数になる。分母は1。',f:'H(z) = h(0) + h(1)z<sup>−1</sup> + h(2)z<sup>−2</sup>',fam:'g-firdiff',t:'Z10',src:'第10回 Z変換の方法・第11回 FIRフィルタの伝達関数'});
- add(3,'(5)',{st:OL(['h(3)以降は0 → インパルス応答が有限 → FIR','係数は h(0), h(1), h(2) の3個 → 次数 M = 2、タップ数 = M + 1 = 3']),ez:'響きが3つで終わる＝有限だからFIR。係数が3個だからタップ数3。',q:'このシステムは，FIRフィルタとIIRフィルタのどちらか。また，そのタップ数はいくつか。',ch:['FIRフィルタ，タップ数3','FIRフィルタ，タップ数2','IIRフィルタ，タップ数3','IIRフィルタ，タップ数2'],cx:['','タップ数は係数の個数。h(0)〜h(2)で3個','インパルス応答が有限（分母が1）なのでFIR','FIRで、タップ数は3'],why:'インパルス応答が有限（h(3)以降は0）なのでFIR。係数は h(0), h(1), h(2) の3個なので、次数2・タップ数3。',f:'M次のFIRフィルタ：タップ数 M+1',fam:'g-taps',t:'F11',src:'第11回 FIRフィルタ（定義）・フィルタ係数'});
+ add(3,'(4)',{sm:'インパルス応答 h(k) に z<sup>−k</sup> をくっつけて足すだけ（FIRは分母が1）。',st:OL(['インパルス応答が h(2) で終わる（有限）ので FIR。FIRでは、インパルス応答がそのままフィルタ係数。','伝達関数＝インパルス応答のz変換：H(z) = h(0) + h(1)z<sup>−1</sup> + h(2)z<sup>−2</sup>','数を入れる：H(z) = '+h.map((v,k)=>pq(v)+'·'+zk(k)).join(' + '),'整理：H(z) = '+poly(h)]),ez:'FIRなら、インパルス応答の値に z⁻¹, z⁻² …をかけて足せば伝達関数。',q:'このシステムの伝達関数 H(z) を求めよ。',ch:[poly(h),poly(h).replace(/z<sup>−/g,'z<sup>'),poly(h.slice().reverse()),'1/('+poly(h)+')'],cx:['','zの指数の符号が逆（遅れはz<sup>−1</sup>）','係数の順番が逆。h(0)が定数項','分子と分母が逆。FIRは分母が1'],why:'インパルス応答が有限なのでFIRで、インパルス応答＝フィルタ係数。h(k)にz<sup>−k</sup>をかけて足す（z変換する）と伝達関数になる。分母は1。',f:'H(z) = h(0) + h(1)z<sup>−1</sup> + h(2)z<sup>−2</sup>',fam:'g-firdiff',t:'Z10',src:'第10回 Z変換の方法・第11回 FIRフィルタの伝達関数'});
+ add(3,'(5)',{sm:'有限ならFIR。あとは係数の個数を数えるだけ。',st:OL(['h(3)以降は0 → インパルス応答が有限 → FIR','係数は h(0), h(1), h(2) の3個 → 次数 M = 2、タップ数 = M + 1 = 3']),ez:'響きが3つで終わる＝有限だからFIR。係数が3個だからタップ数3。',q:'このシステムは，FIRフィルタとIIRフィルタのどちらか。また，そのタップ数はいくつか。',ch:['FIRフィルタ，タップ数3','FIRフィルタ，タップ数2','IIRフィルタ，タップ数3','IIRフィルタ，タップ数2'],cx:['','タップ数は係数の個数。h(0)〜h(2)で3個','インパルス応答が有限（分母が1）なのでFIR','FIRで、タップ数は3'],why:'インパルス応答が有限（h(3)以降は0）なのでFIR。係数は h(0), h(1), h(2) の3個なので、次数2・タップ数3。',f:'M次のFIRフィルタ：タップ数 M+1',fam:'g-taps',t:'F11',src:'第11回 FIRフィルタ（定義）・フィルタ係数'});
  const PS=[[1,2],[1,3],[1,4],[2,3],[-1,2],[-1,3],[3,2],[2,1]];const [pn,pd]=Math.random()<.75?P(PS.slice(0,6)):P(PS.slice(6));const k=R(2,4);
  const pS=fr(pn,pd),c=pd==1?String(Math.abs(pn)):'('+Math.abs(pn)+'/'+pd+')',sg=pn>0?-1:1,lin=s=>'1 '+(s<0?'− ':'+ ')+c+'z<sup>−1</sup>',small=Math.abs(pn)<pd;
  const st4='次の式で表されるフィルタについて，以下の問いに答えよ。なお，計算過程は書かなくてよい。<br>y(n) = '+(pn<0?'−':'')+c+'y(n−1) + x(n)';
@@ -675,7 +694,7 @@ function others(q,lab){const rows=q.order.map((o,i)=>[o,i]).filter(x=>x[0]!=q.ai
  return'<tr><td class="ol">'+lab(i)+'</td><td>'+q.ch[o]+'</td><td>'+(n||'—')+'</td></tr>'}).join('');return'<h4>ほかの選択肢はなんだったの？</h4><div class="scroll"><table class="oth"><tbody>'+rows+'</tbody></table></div>'}
 function showRes(o,ok,r){const q=cur,cn=q.order.indexOf(q.ai)+1;$('#hint').hidden=true;
  $('#res').innerHTML='<div class="rhead '+(ok?'ok':'ng')+'"><b>'+(ok?(q.conf?'正解！':q.cut?'正解！2択から当てた':'正解！自信なしでも当たった'):o<0?'大丈夫、ここで覚えよう':'おしい！')+'</b>'+(ok?(!q.conf?'<small>当たったけど、まだ「覚えた」にはしないよ。下の解説で、なんでそれが答えか確かめよう。あとでもう1回出すね。</small>':r.lw?'<small>あと1回続けて正解したら、苦手リストから卒業！</small>':''):'<small>答えは '+cn+'「'+q.ch[q.ai]+'」</small>')+'</div>'+
- (q.ez?'<h4>ざっくり言うと</h4><div class="ez">'+q.ez+'</div>':'')+(TRAP[q.fam]?'<p class="trap"><b>まちがえやすい所</b>　'+TRAP[q.fam]+'</p>':'')+(q.st?'<h4>計算の流れ</h4>'+q.st:'')+(q.why?'<h4>'+(q.ez?'もうちょっとくわしく':'解説')+'</h4><div class="dd">'+q.why+'</div>':'')+(q.f?'<h4>使う公式</h4><div class="dd">'+q.f+'</div>':'')+((ok&&q.conf)||q.noGl?'':others(q,i=>i+1))+(q.noGl?'':glList(q))+
+ (q.ez?'<h4>ざっくり言うと</h4><div class="ez">'+q.ez+'</div>':'')+(TRAP[q.fam]?'<p class="trap"><b>まちがえやすい所</b>　'+TRAP[q.fam]+'</p>':'')+smH(q,q.st)+(q.why?'<h4>'+(q.ez?'もうちょっとくわしく':'解説')+'</h4><div class="dd">'+q.why+'</div>':'')+(q.f?'<h4>使う公式</h4><div class="dd">'+q.f+'</div>':'')+((ok&&q.conf)||q.noGl?'':others(q,i=>i+1))+(q.noGl?'':glList(q))+
  '<p class="src">出典：'+q.src+(MEMO[q.fam]?'（'+MEMO[q.fam]+'）':'')+'　出やすさ '+q.lv+(ok?'':'　似た問題をこのあと2問出すね。')+'</p>'+askBox(q);
  if(!q.noGl)mark($('#res'))}
 function togU(){if(!cur||cur.done)return;uns=!uns;const b=$('#unb');if(b)b.setAttribute('aria-pressed',uns)}
@@ -697,7 +716,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'){$('#tip').hidden=tru
 // ---- 本番テスト ----
 function btn(it,o,html,cls){const a=EX.ans[it.id],r=rev(it);let c='ec'+(cls?' '+cls:'');if(r){if(o==it.ai)c+=' ok';else if(o==a)c+=' ng'}
  return'<button class="'+c+'" data-i="'+it.id+'" data-o="'+o+'" aria-pressed="'+(!r&&a===o)+'"'+(r?' disabled':'')+'>'+html+'</button>'}
-function kaiBody(it){return'<p class="ca">正解：'+(it.noShuf?'':MAR[it.order.indexOf(it.ai)]+' ')+it.ch[it.ai]+'</p>'+(it.ez?'<h4>ざっくり言うと</h4><div class="ez">'+it.ez+'</div>':'')+(TRAP[it.fam]?'<p class="trap"><b>まちがえやすい所</b>　'+TRAP[it.fam]+'</p>':'')+(it.st?'<h4>計算の流れ</h4>'+it.st:'')+(it.why?'<h4>'+(it.ez?'もうちょっとくわしく':'解説')+'</h4><div class="dd">'+it.why+'</div>':'')+(it.f?'<h4>使う公式</h4><div class="dd">'+it.f+'</div>':'')+(res(it)=='ok'||it.noGl?'':others(it,i=>it.noShuf?'':MAR[i]))+'<p class="src">出典：'+it.src+'</p>'+askBox(it)}
+function kaiBody(it){return'<p class="ca">正解：'+(it.noShuf?'':MAR[it.order.indexOf(it.ai)]+' ')+it.ch[it.ai]+'</p>'+(it.ez?'<h4>ざっくり言うと</h4><div class="ez">'+it.ez+'</div>':'')+(TRAP[it.fam]?'<p class="trap"><b>まちがえやすい所</b>　'+TRAP[it.fam]+'</p>':'')+smH(it,it.st)+(it.why?'<h4>'+(it.ez?'もうちょっとくわしく':'解説')+'</h4><div class="dd">'+it.why+'</div>':'')+(it.f?'<h4>使う公式</h4><div class="dd">'+it.f+'</div>':'')+(res(it)=='ok'||it.noGl?'':others(it,i=>it.noShuf?'':MAR[i]))+'<p class="src">出典：'+it.src+'</p>'+askBox(it)}
 function mcHTML(it){const r=res(it);
  return'<div class="it'+(EX.done&&r=='ok'?' okit':'')+'" id="x'+it.id+'"><p class="iq"><span class="no">'+it.lab+'</span>'+it.q+'</p>'+(it.fig?'<div class="fig">'+it.fig+'</div>':'')+
  '<div class="ich">'+it.order.map((o,i)=>btn(it,o,'<b>'+(it.noShuf?'':MAR[i])+'</b><span>'+it.ch[o]+'</span>')).join('')+btn(it,-1,'<b></b><span>わからない…（0点、答えを見る）</span>','dk')+'</div>'+unt(it)+
@@ -791,8 +810,8 @@ const KATA=[
  {k:'3(1)',t:'畳み込み y = h*x',fam:'g-conv',how:'y(n) は「xの番号 + hの番号 = n」になる組を全部かけて足す。筆算なら、xの値ごとにhを何倍かして1つずつ右にずらして書き、縦に足す。',ex:'第9回 練習問題1（メモ：手計算を絶対に出す）：h = [1, 2, −1]、x = [2, 1]',st:()=>convSt([1,2,-1],[2,1])},
  {k:'3(2)',t:'出力の長さ',fam:'g-len',how:'mサンプルとnサンプルを畳み込むと m + n − 1 サンプル（足して1引く）。',ex:'練習問題1（hが3サンプル、xが2サンプル）',st:()=>OL(['m + n − 1 = 3 + 2 − 1 = 4','答えの y = [2, 5, 0, −1] も4個'])},
  {k:'3(3)',t:'z変換',fam:'g-zt',how:'n番目の値に z<sup>−n</sup> をかけて足す。x(0)はそのまま（z<sup>0</sup> = 1）。',ex:'第10回 問題1（メモ：この形式の計算を必ず出す）：x(0) = 3、x(1) = 1、x(2) = 2、x(3) = −1',st:()=>ztSt([3,1,2,-1])},
- {k:'3(4)',t:'FIRの伝達関数 H(z)',fam:'g-firdiff',how:'FIRでは、インパルス応答がそのままフィルタ係数。h(k) に z<sup>−k</sup> をかけて足す（インパルス応答をz変換する）。分母は1。',ex:'練習問題1の h = [1, 2, −1] をインパルス応答とするシステム',st:()=>{const h=[1,2,-1];return OL(['インパルス応答が h(2) で終わる（有限）ので FIR','H(z) = h(0) + h(1)z<sup>−1</sup> + h(2)z<sup>−2</sup>','数を入れる：H(z) = '+h.map((v,k)=>pq(v)+'·'+zk(k)).join(' + '),'整理：H(z) = '+poly(h)])}},
- {k:'3(5)',t:'FIRかIIRか・タップ数',fam:'g-taps',how:'インパルス応答が有限なら FIR、無限に続くなら IIR。タップ数は係数の個数（M次なら M + 1）。',ex:'h = [1, 2, −1]',st:()=>OL(['h(3)以降は0 → インパルス応答が有限 → FIR','係数は h(0), h(1), h(2) の3個 → 次数 M = 2、タップ数 M + 1 = 3'])},
+ {k:'3(4)',sm:'インパルス応答 h(k) に z<sup>−k</sup> をくっつけて足すだけ（FIRは分母が1）。',t:'FIRの伝達関数 H(z)',fam:'g-firdiff',how:'FIRでは、インパルス応答がそのままフィルタ係数。h(k) に z<sup>−k</sup> をかけて足す（インパルス応答をz変換する）。分母は1。',ex:'練習問題1の h = [1, 2, −1] をインパルス応答とするシステム',st:()=>{const h=[1,2,-1];return OL(['インパルス応答が h(2) で終わる（有限）ので FIR','H(z) = h(0) + h(1)z<sup>−1</sup> + h(2)z<sup>−2</sup>','数を入れる：H(z) = '+h.map((v,k)=>pq(v)+'·'+zk(k)).join(' + '),'整理：H(z) = '+poly(h)])}},
+ {k:'3(5)',sm:'有限ならFIR。あとは係数の個数を数えるだけ。',t:'FIRかIIRか・タップ数',fam:'g-taps',how:'インパルス応答が有限なら FIR、無限に続くなら IIR。タップ数は係数の個数（M次なら M + 1）。',ex:'h = [1, 2, −1]',st:()=>OL(['h(3)以降は0 → インパルス応答が有限 → FIR','係数は h(0), h(1), h(2) の3個 → 次数 M = 2、タップ数 M + 1 = 3'])},
  {k:'4(1)',t:'IIRの伝達関数 H(z)',fam:'g-iirtf',how:'y(n−1) の項を左辺に移して（符号が逆になる）、両辺をz変換し、Y(z) でくくる。H(z) = Y(z)/X(z)。',ex:'第12回 例題：y(n) = (1/2)y(n−1) + x(n)',st:()=>OL(['y(n−1)の項を左辺に移す：y(n) − (1/2)y(n−1) = x(n)','両辺をz変換する（y(n−1) → z<sup>−1</sup>Y(z)）：Y(z) − (1/2)z<sup>−1</sup>Y(z) = X(z)','左辺を Y(z) でくくる：(1 − (1/2)z<sup>−1</sup>)Y(z) = X(z)','H(z) = Y(z)/X(z) = 1/(1 − (1/2)z<sup>−1</sup>)。分母が1でないので IIR'])},
  {k:'4(2)',t:'インパルス応答 h(k)',fam:'g-iirimp',how:'δ(n) を入れて、h(0) = 1 から1つずつ計算する。毎回同じ数をかけるので h(n) = a<sup>n</sup>。',ex:'同じ例題 y(n) = (1/2)y(n−1) + x(n) で h(3)',st:()=>iirSt(1,2,3)},
  {k:'4(3)',t:'極',fam:'pz-def',how:'極は H(z) の分母が0になる z。z<sup>−1</sup> = 1/z なので、両辺に z をかけて解く。',ex:'H(z) = 1/(1 − (1/2)z<sup>−1</sup>)',st:()=>OL(['分母 = 0：1 − (1/2)z<sup>−1</sup> = 0','両辺に z をかける：z − 1/2 = 0','z = 1/2'])},
@@ -800,7 +819,7 @@ const KATA=[
  {k:'4(5)',t:'極配置の図を選ぶ',fam:'g-stab4',how:'×（極）が全部、円（単位円）の内側 → 安定。1つでも外側 → 不安定（発散）。外側はなく円の上にある（z = 1 を除く）→ 臨界安定（振動）。',ex:'',st:null,fig:()=>'<div class="figs"><div>'+zpl([[0.5,0.8],[0.5,-0.8]],130)+'<br>安定（全部内側）</div><div>'+zpl([[0.5,0.8],[0.5,-0.8],[1.4,2.3],[1.4,-2.3]],130)+'<br>不安定（外側にある）</div></div>'}];
 let EXP=null;const exPts=()=>{if(!EXP){EXP={};buildExam().items.forEach(it=>{EXP[it.sec+it.lab]=it.pt||2;EXP[it.sec]=(EXP[it.sec]||0)+(it.pt||2)})}return EXP};
 function kataR(){const el=$('#katas');if(!el)return;const P=exPts();
- el.innerHTML=KATA.map(k=>'<div class="kt"><h3>問題'+k.k+'　'+k.t+'<span class="pt">'+(P[k.k]||2)+'点</span></h3><p><b>手順</b>　'+k.how+'</p>'+(k.ex?'<p class="src">例：'+k.ex+'</p>':'')+(k.st?k.st():'')+(k.fig?k.fig():'')+'<div class="row start"><button class="btn" data-go="f:'+k.fam+'">この型だけ練習</button></div></div>').join('')}
+ el.innerHTML=KATA.map(k=>'<div class="kt"><h3>問題'+k.k+'　'+k.t+'<span class="pt">'+(P[k.k]||2)+'点</span></h3><p class="sm"><b>ようするに</b>　'+(k.sm||SUMM[k.fam]||'')+'</p><p><b>手順</b>　'+k.how+'</p>'+(k.ex?'<p class="src">例：'+k.ex+'</p>':'')+(k.st?k.st():'')+(k.fig?k.fig():'')+'<div class="row start"><button class="btn" data-go="f:'+k.fam+'">この型だけ練習</button></div></div>').join('')}
 function planR(){const el=$('#plan');if(!el)return;const P=exPts();
  const c=fs=>({n:fs.length,a:fs.filter(learned).length,b:fs.filter(f=>st.f[f]&&st.f[f].n&&!learned(f)).length});
  const bar=o=>'<div class="track st"><i style="width:'+(o.n?o.a/o.n*100:0)+'%"></i><i class="p" style="width:'+(o.n?o.b/o.n*100:0)+'%"></i></div><p class="src">覚えた '+o.a+' / '+o.n+'</p>';
