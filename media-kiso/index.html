@@ -61,7 +61,7 @@ details summary::-webkit-details-marker{display:none}details summary::before{con
 <body>
 <header class="top"><div class="in"><div class="brand">メディア基礎 期末対策<span>第8〜12回</span></div>
 <nav class="tabs" role="tablist">
-<button role="tab" data-v="x" aria-selected="true">本番テスト</button>
+<button role="tab" data-v="p" aria-selected="true">直前対策</button><button role="tab" data-v="x" aria-selected="false">本番テスト</button>
 <button role="tab" data-v="q" aria-selected="false">一問一答</button>
 <button role="tab" data-v="r" aria-selected="false">赤シート</button>
 <button role="tab" data-v="s" aria-selected="false">成績</button>
@@ -97,7 +97,15 @@ details summary::-webkit-details-marker{display:none}details summary::before{con
 .seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--on);font-weight:700}
 .btn.big{font-size:var(--fh);padding:12px 32px;min-height:56px}
 </style>
-<section id="vx"></section>
+<section id="vp">
+<h2>期末直前プラン</h2>
+<p class="src">上から順にやっていこう。メーターは、一問一答と本番テストの結果で自動で進むよ。</p>
+<div id="plan"></div>
+<h2 id="kata">解き方の型（問題3・4）</h2>
+<p class="src">配点が高い計算の小問を、本番テストと同じ順に並べたよ。手順を読んで例題の途中式を追ったら、「この型だけ練習」で解いてみよう。例題はスライドの例題・練習問題と同じ数字。</p>
+<div id="katas"></div>
+</section>
+<section id="vx" hidden></section>
 <style>
 .qbar{display:flex;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .qbar label{font-size:var(--fs);color:var(--sub);flex:none}.qbar select{flex:1;max-width:26em}
@@ -115,6 +123,8 @@ details summary::-webkit-details-marker{display:none}details summary::before{con
 .opt:disabled,.ec:disabled{cursor:default}
 .ec[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--on)}.ec[aria-pressed=true] b{color:var(--on)}
 #hint{margin-top:12px}
+.pl{display:grid;grid-template-columns:2em minmax(0,1fr);gap:4px 8px;padding:14px 0;border-top:1px solid var(--line)}.pl .no{font-weight:700;color:var(--navy);font-size:var(--fh)}.pl h3,.kt h3{margin:0 0 4px;font-size:var(--fb);font-weight:700;color:var(--ink)}.pl .ok{color:var(--navy);margin-left:8px}.pl .track{height:8px;margin:8px 0 2px}.pl .row{margin-top:8px;gap:8px}
+.kt{padding:16px 0;border-top:1px solid var(--line)}.kt .pt{color:var(--sub);font-weight:400;margin-left:8px}.kt .row{margin-top:8px}#kata{scroll-margin-top:120px}
 .stp{margin:4px 0 8px;padding-left:1.6em;line-height:1.9}.stp li{margin:2px 0}
 .qm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;margin-top:12px;font-size:var(--fs);color:var(--sub)}.qm .track{height:8px}
 .opt.out{opacity:.35;text-decoration:line-through}
@@ -545,8 +555,8 @@ let mode='auto',topic='',queue=[],cnt=0,cur=null,last='',lastV={},mock=null,sess
 
 function make(fam){const F=FAM[fam];let q;if(F.g){const g=G[fam];for(let i=0;i<20;i++){q=Object.assign({fam,t:g.t,k:g.k,lv:g.lv},g.fn());if(q.ch.length==4&&new Set(q.ch).size==4)break}}else{let vs=F.v;if(vs.length>1)vs=vs.filter(v=>v!==lastV[fam]);q=P(vs);lastV[fam]=q}
  const ai=q.ans!=null?q.ans:0;let order=q.ch.map((_,i)=>i);if(!q.noShuf)order=shuf(order);return Object.assign({},q,{order,ai})}
-function okFam(f){if(mode=='term')return isT(f);if(mode=='star')return (st.star||[]).includes(f);if(mode=='memo')return !!MEMO[f];if(mode=='formula')return !isT(f)&&kindOf(f)=='公式';if(mode=='new')return !isT(f)&&!(st.f[f]&&st.f[f].n);if(mode=='wrong')return !!(st.f[f]&&st.f[f].lw);if(isT(f))return false;return !(mode=='topic'&&topic)||FAM[f].t==topic}
-function modeFams(){let fams=Object.keys(FAM);if(mode=='term')fams=fams.filter(isT);else if(mode=='star'||mode=='new'||mode=='memo'||mode=='formula')fams=fams.filter(okFam);else if(mode!='wrong')fams=fams.filter(f=>!isT(f));if(mode=='topic'&&topic)fams=fams.filter(f=>FAM[f].t==topic);if(mode=='wrong')fams=fams.filter(f=>st.f[f]&&st.f[f].lw);return fams}
+function okFam(f){if(mode=='calc')return CALC.includes(f);if(mode.startsWith('f:'))return f==mode.slice(2);if(mode=='term')return isT(f);if(mode=='star')return (st.star||[]).includes(f);if(mode=='memo')return !!MEMO[f];if(mode=='formula')return !isT(f)&&kindOf(f)=='公式';if(mode=='new')return !isT(f)&&!(st.f[f]&&st.f[f].n);if(mode=='wrong')return !!(st.f[f]&&st.f[f].lw);if(isT(f))return false;return !(mode=='topic'&&topic)||FAM[f].t==topic}
+function modeFams(){let fams=Object.keys(FAM);if(mode=='term')fams=fams.filter(isT);else if(mode=='star'||mode=='new'||mode=='memo'||mode=='formula'||mode=='calc'||mode.startsWith('f:'))fams=fams.filter(okFam);else if(mode!='wrong')fams=fams.filter(f=>!isT(f));if(mode=='topic'&&topic)fams=fams.filter(f=>FAM[f].t==topic);if(mode=='wrong')fams=fams.filter(f=>st.f[f]&&st.f[f].lw);return fams}
 const learned=f=>!!(st.f[f]&&st.f[f].s>=2&&!st.f[f].lw);
 function meterRow(lab,fs,big){const n=fs.length,a=fs.filter(learned).length,b=fs.filter(f=>st.f[f]&&st.f[f].n&&!learned(f)).length;return'<div class="bar'+(big?' big':'')+'"><span>'+lab+'</span><div class="track st"><i style="width:'+(n?a/n*100:0)+'%"></i><i class="p" style="width:'+(n?b/n*100:0)+'%"></i></div><span style="text-align:right">'+a+' / '+n+'</span></div>'}
 function qmeter(){const el=$('#qm');if(!el)return;if(mode=='wrong'){const n=Object.keys(st.f).filter(f=>st.f[f].lw&&FAM[f]).length;el.innerHTML='<div class="qm"><span>間違えたとこ のこり '+n+'問（2回つづけて自信ありで正解すると卒業）</span></div>';return}
@@ -641,7 +651,7 @@ function exSubmit(auto){if(!EX||EX.done)return;EX.done=1;EX.auto=auto?1:0;EX.t1=
 function exNew(lim,help){EX={ex:buildExam(),ans:{},t0:Date.now(),lim,help,done:0};exSave();exPaper();window.scrollTo({top:0})}
 // ---- 一問一答 ----
 function modeOptions(){const n=Object.keys(st.f).filter(f=>st.f[f].lw&&FAM[f]).length,m=$('#mode');
- m.innerHTML='<option value="memo">絶対出るとこだけ（'+Object.keys(MEMO).filter(f=>FAM[f]).length+'種類）</option><option value="formula">公式だけ</option><option value="auto">おまかせ（苦手なとこ多め）</option><option value="term">まずは用語から</option><option value="wrong">間違えたとこだけ（'+n+'問）</option><option value="new">まだ解いてない型だけ</option><option value="star">保存した問題（'+(st.star||[]).filter(f=>FAM[f]).length+'問）</option><optgroup label="回でしぼる">'+Object.keys(T).map(k=>'<option value="t:'+k+'">'+T[k]+'</option>').join('')+'</optgroup>';
+ m.innerHTML=(mode.startsWith('f:')?'<option value="'+mode+'">この型だけ：'+((KATA.find(k=>k.fam==mode.slice(2))||{}).t||NAME[mode.slice(2)]||'')+'</option>':'')+'<option value="memo">絶対出るとこだけ（'+Object.keys(MEMO).filter(f=>FAM[f]).length+'種類）</option><option value="calc">計算だけ（問題3・4の型）</option><option value="formula">公式だけ</option><option value="auto">おまかせ（苦手なとこ多め）</option><option value="term">まずは用語から</option><option value="wrong">間違えたとこだけ（'+n+'問）</option><option value="new">まだ解いてない型だけ</option><option value="star">保存した問題（'+(st.star||[]).filter(f=>FAM[f]).length+'問）</option><optgroup label="回でしぼる">'+Object.keys(T).map(k=>'<option value="t:'+k+'">'+T[k]+'</option>').join('')+'</optgroup>';
  m.value=mode=='topic'?'t:'+topic:mode}
 const wn=modeOptions;
 const setMode=v=>{if(v.startsWith('t:')){mode='topic';topic=v.slice(2)}else{mode=v;topic=''}modeOptions();cur=null;next()};
@@ -749,7 +759,7 @@ $('#vx').addEventListener('click',e=>{
  else document.querySelectorAll('.ec[data-i="'+i+'"]').forEach(x=>x.setAttribute('aria-pressed',x===b));
  const fp=$('#fp');if(fp&&!fp.hidden&&fp.dataset.k=='sheet')fp.innerHTML=sheetPanel();exCount();exSave()});
 
-document.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x==b));['x','q','r','s','g','t'].forEach(v=>$('#v'+v).hidden=v!=b.dataset.v);$('#tip').hidden=true;window.scrollTo({top:0});if(b.dataset.v=='s')stats();if(b.dataset.v=='g')glt()});
+document.querySelectorAll('[role=tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x==b));['p','x','q','r','s','g','t'].forEach(v=>$('#v'+v).hidden=v!=b.dataset.v);if(b.dataset.v=='p')planR();$('#tip').hidden=true;window.scrollTo({top:0});if(b.dataset.v=='s')stats();if(b.dataset.v=='g')glt()});
 
 document.querySelectorAll('#vr .cz').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
 $('#czh').onclick=()=>document.querySelectorAll('#vr .cz').forEach(b=>b.classList.remove('on'));
@@ -776,7 +786,36 @@ async function askGo(b){const box=b.closest('.ask'),id=box.dataset.a,q=ASK[id],t
  try{const res=await SAMP(h,{cache:false,modelTier:'quick',onText:({text})=>{pa.textContent=text}});pa.textContent=res.text;h.push({role:'assistant',content:res.text})}catch(err){h.pop();pa.innerHTML=(err&&err.code==='rate_limited'?'今は質問が多すぎるみたい。少し待ってからもう一度ね。':err&&err.code==='not_granted'?'質問機能が許可されていないみたい。':'Claudeに聞けなかった。もう一度試してね。')+termHits(t)}b.disabled=false}
 document.addEventListener('click',e=>{const b=e.target.closest('.askgo');if(b)askGo(b)});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&(e.metaKey||e.ctrlKey)&&e.target.matches('.ask textarea')){e.preventDefault();askGo(e.target.closest('.ask').querySelector('.askgo'))}});
-modeOptions();next();exHome();
+const CALC=['g-conv','g-len','g-zt','g-firdiff','g-taps','g-iirtf','g-iirimp','pz-def','stab-rule','g-stab4'].filter(f=>FAM[f]);
+const KATA=[
+ {k:'3(1)',t:'畳み込み y = h*x',fam:'g-conv',how:'y(n) は「xの番号 + hの番号 = n」になる組を全部かけて足す。筆算なら、xの値ごとにhを何倍かして1つずつ右にずらして書き、縦に足す。',ex:'第9回 練習問題1（メモ：手計算を絶対に出す）：h = [1, 2, −1]、x = [2, 1]',st:()=>convSt([1,2,-1],[2,1])},
+ {k:'3(2)',t:'出力の長さ',fam:'g-len',how:'mサンプルとnサンプルを畳み込むと m + n − 1 サンプル（足して1引く）。',ex:'練習問題1（hが3サンプル、xが2サンプル）',st:()=>OL(['m + n − 1 = 3 + 2 − 1 = 4','答えの y = [2, 5, 0, −1] も4個'])},
+ {k:'3(3)',t:'z変換',fam:'g-zt',how:'n番目の値に z<sup>−n</sup> をかけて足す。x(0)はそのまま（z<sup>0</sup> = 1）。',ex:'第10回 問題1（メモ：この形式の計算を必ず出す）：x(0) = 3、x(1) = 1、x(2) = 2、x(3) = −1',st:()=>ztSt([3,1,2,-1])},
+ {k:'3(4)',t:'FIRの伝達関数 H(z)',fam:'g-firdiff',how:'FIRでは、インパルス応答がそのままフィルタ係数。h(k) に z<sup>−k</sup> をかけて足す（インパルス応答をz変換する）。分母は1。',ex:'練習問題1の h = [1, 2, −1] をインパルス応答とするシステム',st:()=>{const h=[1,2,-1];return OL(['インパルス応答が h(2) で終わる（有限）ので FIR','H(z) = h(0) + h(1)z<sup>−1</sup> + h(2)z<sup>−2</sup>','数を入れる：H(z) = '+h.map((v,k)=>pq(v)+'·'+zk(k)).join(' + '),'整理：H(z) = '+poly(h)])}},
+ {k:'3(5)',t:'FIRかIIRか・タップ数',fam:'g-taps',how:'インパルス応答が有限なら FIR、無限に続くなら IIR。タップ数は係数の個数（M次なら M + 1）。',ex:'h = [1, 2, −1]',st:()=>OL(['h(3)以降は0 → インパルス応答が有限 → FIR','係数は h(0), h(1), h(2) の3個 → 次数 M = 2、タップ数 M + 1 = 3'])},
+ {k:'4(1)',t:'IIRの伝達関数 H(z)',fam:'g-iirtf',how:'y(n−1) の項を左辺に移して（符号が逆になる）、両辺をz変換し、Y(z) でくくる。H(z) = Y(z)/X(z)。',ex:'第12回 例題：y(n) = (1/2)y(n−1) + x(n)',st:()=>OL(['y(n−1)の項を左辺に移す：y(n) − (1/2)y(n−1) = x(n)','両辺をz変換する（y(n−1) → z<sup>−1</sup>Y(z)）：Y(z) − (1/2)z<sup>−1</sup>Y(z) = X(z)','左辺を Y(z) でくくる：(1 − (1/2)z<sup>−1</sup>)Y(z) = X(z)','H(z) = Y(z)/X(z) = 1/(1 − (1/2)z<sup>−1</sup>)。分母が1でないので IIR'])},
+ {k:'4(2)',t:'インパルス応答 h(k)',fam:'g-iirimp',how:'δ(n) を入れて、h(0) = 1 から1つずつ計算する。毎回同じ数をかけるので h(n) = a<sup>n</sup>。',ex:'同じ例題 y(n) = (1/2)y(n−1) + x(n) で h(3)',st:()=>iirSt(1,2,3)},
+ {k:'4(3)',t:'極',fam:'pz-def',how:'極は H(z) の分母が0になる z。z<sup>−1</sup> = 1/z なので、両辺に z をかけて解く。',ex:'H(z) = 1/(1 − (1/2)z<sup>−1</sup>)',st:()=>OL(['分母 = 0：1 − (1/2)z<sup>−1</sup> = 0','両辺に z をかける：z − 1/2 = 0','z = 1/2'])},
+ {k:'4(4)',t:'安定かどうか',fam:'stab-rule',how:'すべての極の絶対値が1より小さい（単位円の内側）→ 安定。1つでも1より大きい（外側）→ 不安定（発散）。',ex:'極 z = 1/2',st:()=>OL(['|z| = 1/2','1/2 < 1 → 単位円の内側 → 安定','インパルス応答 h(n) = (1/2)<sup>n</sup> も 1, 1/2, 1/4, … と0に近づく'])},
+ {k:'4(5)',t:'極配置の図を選ぶ',fam:'g-stab4',how:'×（極）が全部、円（単位円）の内側 → 安定。1つでも外側 → 不安定（発散）。外側はなく円の上にある（z = 1 を除く）→ 臨界安定（振動）。',ex:'',st:null,fig:()=>'<div class="figs"><div>'+zpl([[0.5,0.8],[0.5,-0.8]],130)+'<br>安定（全部内側）</div><div>'+zpl([[0.5,0.8],[0.5,-0.8],[1.4,2.3],[1.4,-2.3]],130)+'<br>不安定（外側にある）</div></div>'}];
+let EXP=null;const exPts=()=>{if(!EXP){EXP={};buildExam().items.forEach(it=>{EXP[it.sec+it.lab]=it.pt||2;EXP[it.sec]=(EXP[it.sec]||0)+(it.pt||2)})}return EXP};
+function kataR(){const el=$('#katas');if(!el)return;const P=exPts();
+ el.innerHTML=KATA.map(k=>'<div class="kt"><h3>問題'+k.k+'　'+k.t+'<span class="pt">'+(P[k.k]||2)+'点</span></h3><p><b>手順</b>　'+k.how+'</p>'+(k.ex?'<p class="src">例：'+k.ex+'</p>':'')+(k.st?k.st():'')+(k.fig?k.fig():'')+'<div class="row start"><button class="btn" data-go="f:'+k.fam+'">この型だけ練習</button></div></div>').join('')}
+function planR(){const el=$('#plan');if(!el)return;const P=exPts();
+ const c=fs=>({n:fs.length,a:fs.filter(learned).length,b:fs.filter(f=>st.f[f]&&st.f[f].n&&!learned(f)).length});
+ const bar=o=>'<div class="track st"><i style="width:'+(o.n?o.a/o.n*100:0)+'%"></i><i class="p" style="width:'+(o.n?o.b/o.n*100:0)+'%"></i></div><p class="src">覚えた '+o.a+' / '+o.n+'</p>';
+ const memo=c(Object.keys(MEMO).filter(f=>FAM[f])),calc=c(CALC),xs=st.ex||[],best=xs.length?Math.max(...xs.map(r=>r.s)):0,last=xs[xs.length-1],wr=Object.keys(st.f).filter(f=>st.f[f].lw&&FAM[f]).length;
+ const ST=[
+  {t:'絶対出るとこを全部「覚えた」にする',d:'授業で「出す」と言われた所（PDFのメモの所）。2回つづけて自信ありで正解すると「覚えた」になる。',m:bar(memo),ok:memo.n&&memo.a==memo.n,b:'<button class="btn main" data-go="memo">絶対出るとこだけ をやる</button>'},
+  {t:'計算の型（問題3・4）を全部「覚えた」にする',d:'問題3・4は計算で、50点中'+((P[3]||0)+(P[4]||0))+'点。先に下の「解き方の型」を見ておくと解きやすいよ。',m:bar(calc),ok:calc.n&&calc.a==calc.n,b:'<button class="btn main" data-go="calc">計算だけ をやる</button><button class="btn" data-go="#kata">解き方の型を見る</button>'},
+  {t:'本番テストを1回、通しでやる',d:'60分・50点満点。問題1〜4の予想の形で出るよ。',m:'<p class="src">'+(last?'最新 '+last.s+' / 50点、最高 '+best+' / 50点（'+xs.length+'回）':'まだ受けてないよ')+'</p>',ok:xs.length>0,b:'<button class="btn main" data-go="tab:x">本番テストへ</button>'},
+  {t:'間違えたとこを0にする',d:'間違えた型と、2択や「自信なし」で当てた型が入ってる。',m:'<p class="src">のこり '+wr+'問</p>',ok:wr==0&&(xs.length>0||memo.a>0),b:'<button class="btn main" data-go="wrong">間違えたとこだけ をやる</button>'},
+  {t:'朝：解き方の型と赤シートを見直す',d:'朝は新しい問題を解かずに見直しだけ。計算の手順と、赤シートの色のついた所を確認しよう。',m:'',ok:false,b:'<button class="btn" data-go="#kata">解き方の型へ</button><button class="btn" data-go="tab:r">赤シートへ</button>'}];
+ el.innerHTML=ST.map((x,i)=>'<div class="pl"><span class="no">'+(i+1)+'</span><div><h3>'+x.t+(x.ok?'<span class="ok">できた</span>':'')+'</h3><p class="src">'+x.d+'</p>'+x.m+'<div class="row start">'+x.b+'</div></div></div>').join('')}
+const goTab=v=>document.querySelector('[role=tab][data-v="'+v+'"]').click();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;
+ if(g.startsWith('tab:'))goTab(g.slice(4));else if(g.startsWith('#')){if($('#vp').hidden)goTab('p');const t=$(g);if(t)setTimeout(()=>t.scrollIntoView({block:'start'}),0)}else{goTab('q');setMode(g)}});
+modeOptions();next();exHome();planR();kataR();
 }
 </script>
 <style>body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}textarea,input,.cells,svg{word-break:normal}</style>
