@@ -6,7 +6,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="メディア基礎">
 <meta name="theme-color" content="#1f3a5f">
 <title>メディア基礎 期末予想問題</title>
@@ -217,6 +216,7 @@ th,td{padding:6px}
 .trap{margin:8px 0 0;font-size:var(--fs)}.trap b{color:var(--acc)}
 #xio{width:100%;font:inherit;font-size:var(--fs);background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px}
 </style>
+<style>.ask{display:none;margin-top:16px;padding-top:8px;border-top:1px solid var(--line)}body.can-ask .ask{display:block}.ask textarea{width:100%;font:inherit;font-size:var(--fb);background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:8px}.aq{font-weight:700;margin:8px 0 2px}.aa{margin:0 0 8px;white-space:pre-wrap;line-height:1.8}</style>
 <div id="tip" hidden></div>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>
@@ -616,7 +616,7 @@ function others(q,lab){const rows=q.order.map((o,i)=>[o,i]).filter(x=>x[0]!=q.ai
 function showRes(o,ok,r){const q=cur,cn=q.order.indexOf(q.ai)+1;$('#hint').hidden=true;
  $('#res').innerHTML='<div class="rhead '+(ok?'ok':'ng')+'"><b>'+(ok?'正解！':o<0?'大丈夫、ここで覚えよう':'おしい！')+'</b>'+(ok?(r.lw?'<small>あと1回続けて正解したら、苦手リストから卒業！</small>':''):'<small>答えは '+cn+'「'+q.ch[q.ai]+'」</small>')+'</div>'+
  (q.ez?'<h4>ざっくり言うと</h4><div class="ez">'+q.ez+'</div>':'')+(TRAP[q.fam]?'<p class="trap"><b>まちがえやすい所</b>　'+TRAP[q.fam]+'</p>':'')+(q.why?'<h4>'+(q.ez?'もうちょっとくわしく':'解説')+'</h4><div class="dd">'+q.why+'</div>':'')+(q.f?'<h4>使う公式</h4><div class="dd">'+q.f+'</div>':'')+(ok||q.noGl?'':others(q,i=>i+1))+(q.noGl?'':glList(q))+
- '<p class="src">出典：'+q.src+(MEMO[q.fam]?'（'+MEMO[q.fam]+'）':'')+'　出やすさ '+q.lv+(ok?'':'　似た問題をこのあと2問出すね。')+'</p>';
+ '<p class="src">出典：'+q.src+(MEMO[q.fam]?'（'+MEMO[q.fam]+'）':'')+'　出やすさ '+q.lv+(ok?'':'　似た問題をこのあと2問出すね。')+'</p>'+askBox(q);
  if(!q.noGl)mark($('#res'))}
 function answer(o){if(!cur||cur.done)return;cur.done=1;const ok=o==cur.ai,r=rec(cur.fam);r.n++;sess.n++;
  if(ok){r.c++;r.s++;sess.c++;if(r.s>=2)r.lw=0}else{r.s=0;r.lw=1;queue.push({fam:cur.fam,due:cnt+1},{fam:cur.fam,due:cnt+3})}
@@ -633,7 +633,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'){$('#tip').hidden=tru
 // ---- 本番テスト ----
 function btn(it,o,html,cls){const a=EX.ans[it.id],r=rev(it);let c='ec'+(cls?' '+cls:'');if(r){if(o==it.ai)c+=' ok';else if(o==a)c+=' ng'}
  return'<button class="'+c+'" data-i="'+it.id+'" data-o="'+o+'" aria-pressed="'+(!r&&a===o)+'"'+(r?' disabled':'')+'>'+html+'</button>'}
-function kaiBody(it){return'<p class="ca">正解：'+(it.noShuf?'':MAR[it.order.indexOf(it.ai)]+' ')+it.ch[it.ai]+'</p>'+(it.ez?'<h4>ざっくり言うと</h4><div class="ez">'+it.ez+'</div>':'')+(TRAP[it.fam]?'<p class="trap"><b>まちがえやすい所</b>　'+TRAP[it.fam]+'</p>':'')+(it.why?'<h4>'+(it.ez?'もうちょっとくわしく':'解説')+'</h4><div class="dd">'+it.why+'</div>':'')+(it.f?'<h4>使う公式</h4><div class="dd">'+it.f+'</div>':'')+(res(it)=='ok'||it.noGl?'':others(it,i=>it.noShuf?'':MAR[i]))+'<p class="src">出典：'+it.src+'</p>'}
+function kaiBody(it){return'<p class="ca">正解：'+(it.noShuf?'':MAR[it.order.indexOf(it.ai)]+' ')+it.ch[it.ai]+'</p>'+(it.ez?'<h4>ざっくり言うと</h4><div class="ez">'+it.ez+'</div>':'')+(TRAP[it.fam]?'<p class="trap"><b>まちがえやすい所</b>　'+TRAP[it.fam]+'</p>':'')+(it.why?'<h4>'+(it.ez?'もうちょっとくわしく':'解説')+'</h4><div class="dd">'+it.why+'</div>':'')+(it.f?'<h4>使う公式</h4><div class="dd">'+it.f+'</div>':'')+(res(it)=='ok'||it.noGl?'':others(it,i=>it.noShuf?'':MAR[i]))+'<p class="src">出典：'+it.src+'</p>'+askBox(it)}
 function mcHTML(it){const r=res(it);
  return'<div class="it'+(EX.done&&r=='ok'?' okit':'')+'" id="x'+it.id+'"><p class="iq"><span class="no">'+it.lab+'</span>'+it.q+'</p>'+(it.fig?'<div class="fig">'+it.fig+'</div>':'')+
  '<div class="ich">'+it.order.map((o,i)=>btn(it,o,'<b>'+(it.noShuf?'':MAR[i])+'</b><span>'+it.ch[o]+'</span>')).join('')+btn(it,-1,'<b></b><span>わからない…（0点、答えを見る）</span>','dk')+'</div>'+
@@ -700,6 +700,15 @@ $('#czh').onclick=()=>document.querySelectorAll('#vr .cz').forEach(b=>b.classLis
 $('#czs').onclick=()=>document.querySelectorAll('#vr .cz').forEach(b=>b.classList.add('on'));
 $('#xout').onclick=()=>{const t=JSON.stringify({f:st.f,ex:st.ex||[],star:st.star||[]});$('#xio').value=t;$('#xio').select();try{navigator.clipboard.writeText(t).then(()=>{$('#xmsg').textContent='コピーしたよ。'},()=>{$('#xmsg').textContent='欄の文字を選んでコピーしてね。'})}catch(e){$('#xmsg').textContent='欄の文字を選んでコピーしてね。'}};
 $('#xin').onclick=()=>{try{const d=JSON.parse($('#xio').value);if(!d||typeof d.f!='object')throw 0;st={f:d.f,ex:Array.isArray(d.ex)?d.ex:[],star:Array.isArray(d.star)?d.star:[]};save();stats();wn();$('#xmsg').textContent='読み込んだよ。'}catch(e){$('#xmsg').textContent='読み込めなかった。書き出した文字をそのまま貼ってね。'}};
+
+let SAMP=null;(async()=>{try{if(window.claude&&window.claude.use)SAMP=await window.claude.use('sample')}catch(e){}if(SAMP)document.body.classList.add('can-ask')})();
+const ASK={};let askN=0;
+function askBox(q){const id='a'+(askN++);ASK[id]={q,h:[]};return'<div class="ask" data-a="'+id+'"><h4>この問題について質問する</h4><div class="alog"></div><textarea rows="2" placeholder="例：なんでここで符号が変わるの？"></textarea><div class="row start"><button class="btn askgo">質問する</button></div></div>'}
+document.addEventListener('click',async e=>{const b=e.target.closest('.askgo');if(!b||!SAMP)return;const box=b.closest('.ask'),A=ASK[box.dataset.a],ta=box.querySelector('textarea'),t=ta.value.trim();if(!t||!A)return;const q=A.q;
+ const ctx='あなたは大学2年の授業「メディア基礎」（信号処理）の期末対策の先生。相手は専門用語をあまり知らない学生。高校生にもわかるように、くだけた話し言葉の日本語で、短く（3〜6文）答える。まず結論、次に理由。範囲は授業スライド（LTIシステム、畳み込み、z変換、FIRフィルタ、IIRフィルタ）。資料にないことや確かでないことは推測で答えず「授業資料で確認してね」と言う。MATLABの話はしない。\n\n【問題】'+plain(q.q)+'\n【選択肢】'+q.ch.map((c,i)=>(i+1)+'. '+plain(c)).join(' / ')+'\n【正解】'+plain(q.ch[q.ai])+'\n【解説】'+plain(q.why||'')+(q.f?'\n【公式】'+plain(q.f):'');
+ A.h.push({role:'user',content:A.h.length?t:ctx+'\n\n【学生の質問】'+t});
+ const log=box.querySelector('.alog'),pq=document.createElement('p'),pa=document.createElement('p');pq.className='aq';pq.textContent='Q. '+t;pa.className='aa';pa.textContent='考え中…';log.append(pq,pa);ta.value='';b.disabled=true;
+ try{const res=await SAMP(A.h,{cache:false,modelTier:'quick',onText:({text})=>{pa.textContent=text}});pa.textContent=res.text;A.h.push({role:'assistant',content:res.text})}catch(err){A.h.pop();pa.textContent=err&&err.code==='rate_limited'?'今は質問が多すぎるみたい。少し待ってからもう一度ね。':err&&err.code==='not_granted'?'質問機能が許可されていないみたい。':'質問できなかった。もう一度試してね。'}b.disabled=false});
 modeOptions();next();exHome();
 }
 </script>
