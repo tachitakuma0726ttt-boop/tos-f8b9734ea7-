@@ -130,7 +130,7 @@ details summary::-webkit-details-marker{display:none}details summary::before{con
 <div class="qbar"><label for="mode">出題</label><select id="mode"></select></div>
 <div id="qm"></div>
 <div id="qa"></div>
-<p class="src keys">点線の下線がついた言葉は、押すと意味が出るよ。<span class="kb">キーボードなら 1〜4 で答える、5 でわからない（1回目は2択にしぼる）、6 で自信なし、Enter で次へ。</span></p>
+<p class="src keys">点線の下線がついた言葉は、押すと意味が出るよ。<span class="kb">キーボードなら 1〜4 で答える、5 でわからない、6 で自信なし、7 で2択にしぼる、Enter で次へ。</span></p>
 <div class="foot"><div class="fr"><span id="ss" class="src"></span><button class="btn" id="nx">スキップ</button></div></div>
 </section>
 <section id="vr" hidden>
@@ -275,7 +275,7 @@ s('comm','C9','概念','◎','第9回 練習問題3・畳み込みのまとめ',
 s('conv-prod','C9','概念','◎','第9回 重要！','時間領域の畳み込みは、周波数領域では何になるか。',['積','和','畳み込み','商'],'逆に、時間領域の積は周波数領域の畳み込み（1/2π倍）。セットで覚える。','x₁(t)*x₂(t) ⟺ X₁(ω)X₂(ω)');
 s('conv-prod','C9','概念','◎','第9回 重要！','時間領域の積 x₁(t)x₂(t) は、周波数領域では何になるか。',['X₁(ω)とX₂(ω)の畳み込みの1/2π倍','X₁(ω)とX₂(ω)の積 X₁(ω)X₂(ω)','X₁(ω)とX₂(ω)の和 X₁(ω)+X₂(ω)','X₁(ω)とX₂(ω)の商 X₁(ω)/X₂(ω)'],'畳み込み⇔積 の逆向き。係数1/2πがつく。','x₁(t)x₂(t) ⟺ (1/2π) X₁(ω)*X₂(ω)');
 s('tf-def','C9','概念','◎','第9回 インパルス応答と伝達関数','Y(ω)=H(ω)X(ω) において、H(ω)は何か。',['インパルス応答の周波数特性（伝達関数）','入力信号x(t)の周波数特性（スペクトル）','出力信号y(t)のパワースペクトル','切り出しに使う窓関数のスペクトル'],'出力の周波数特性＝インパルス応答の周波数特性（伝達関数）×入力の周波数特性。','Y(ω)=H(ω)X(ω)');
-s('tf-def','C9','概念','◎','第9回 復習事項','Y(ω)=H(ω)X(ω) の両辺の絶対値の常用対数をとって20倍すると、どうなるか。',['20log₁₀|Y| = 20log₁₀|H| + 20log₁₀|X|','20log₁₀|Y| = 20log₁₀|H| × 20log₁₀|X|','20log₁₀|Y| = 20log₁₀|H| − 20log₁₀|X|','20log₁₀|Y| = 20log₁₀(|H|+|X|)'],'log(ab) = log a + log b。対数をとると積が和になる。','log(ab) = log a + log b');
+s('tf-def','C9','概念','◎','第9回 復習事項','Y(ω)=H(ω)X(ω) の両辺の絶対値の常用対数をとって20倍すると、どうなるか。',['20log₁₀|Y| = 20log₁₀|H| + 20log₁₀|X|','20log₁₀|Y| = 20log₁₀|H| × 20log₁₀|X|','20log₁₀|Y| = 20log₁₀|H| − 20log₁₀|X|','20log₁₀|Y| = 20log₁₀(|H|+|X|)'],'<b>変形の流れ</b><br>① 両辺の絶対値をとる：|Y| = |H||X|（かけ算の絶対値は、絶対値のかけ算）<br>② 両辺の常用対数（底が10のlog）をとる：log₁₀|Y| = log₁₀(|H||X|) = log₁₀|H| + log₁₀|X|（log(ab) = log a + log b で、積が和になる）<br>③ 両辺を20倍する：20log₁₀|Y| = 20log₁₀|H| + 20log₁₀|X|（両辺に同じ数をかけるだけなので「＋」はそのまま）<br><br><b>なんで10？</b>　常用対数は「底が10」のlogだから。音や信号の強さはデシベル（dB）で表すけど、dBは10を底にした対数で決まっている（中間範囲の公式 dB = 10log₁₀P）。<br><b>なんで20？</b>　dBは本来、パワー（強さ）Pに対して 10log₁₀P。パワーは振幅の2乗に比例する（中間範囲の P = |X|²/N）。|X|は2乗してない振幅なので、10log₁₀|X|² = 10×2×log₁₀|X| = 20log₁₀|X|（log a² = 2log a）。だから振幅のときは20になる。第9回スライドでも「常用対数をとって20倍してパワースペクトルとする」と書いてある。','log(ab) = log a + log b<br>log a² = 2log a<br>パワーのdB：10log₁₀P　振幅のdB：20log₁₀|X|');
 s('ifft','C9','概念','◎','第9回 課題3','伝達関数からインパルス応答を得るにはどうすればよいか。',['伝達関数を逆（離散）フーリエ変換する','伝達関数を周波数ωで微分する','伝達関数の逆数 1/H(ω) をとる','伝達関数を2乗してパワーにする'],'インパルス応答をフーリエ変換すると伝達関数なので、逆向きは逆フーリエ変換。厳密には、fmaxまでしか求めていない場合、fmax〜2fmaxの成分を複素共役で作ってから逆変換する。','h(n) ⟺ H(ω)');
 s('ifft','C9','概念','○','第9回 用語と概念の整理 例：声道','声帯音源に声道インパルス応答を畳み込むと何が起こるか。',['声道を通過した影響が付与され、ブザー音が母音になる','声帯音源の周波数が2倍になり、声が高くなる','声帯音源が時間反転され、逆再生の音になる','声帯音源から雑音だけが除去され、きれいになる'],'/a/と/i/でインパルス応答が違う→畳み込んだ波形が違う→母音の違いになる。','y(n)=h(n)*x(n)');
 s('ifft','C9','概念','○','第9回 復習事項','DFT・逆DFTで、時間領域と周波数領域について仮定していることは？',['時間領域と周波数領域の双方で、周期性を仮定している','時間領域だけで周期性を仮定し、周波数領域は仮定しない','周波数領域だけで周期性を仮定し、時間領域は仮定しない','時間領域も周波数領域も、非周期だと仮定している'],'切り出した部分が周期的に繰り返すとみなしている。','');
@@ -431,6 +431,7 @@ const GL=[
 ['離散フーリエ変換','C9','デジタル信号用のフーリエ変換。英語の頭文字でDFT。',['DFT']],
 ['常用対数','C9','10を何乗したらその数になるかを表す数。log₁₀。掛け算が足し算になる。',['対数']],
 ['パワースペクトル','C9','周波数ごとの強さ（パワー）を並べたもの。'],
+['デシベル','C9','強さを、底が10の対数で表す単位。記号dB。パワーPなら10log₁₀P、振幅|X|なら20log₁₀|X|（パワーは振幅の2乗だから2倍の20になる）。',['dB']],
 ['周期性','C9','同じ形が一定間隔でくり返すこと。',['周期']],
 ['母音','C9','あ・い・う・え・お の音。'],
 ['声帯音源','C9','声帯がふるえて作る、ブザーのような元の音。'],
@@ -635,10 +636,10 @@ function render(){const qa=$('#qa');
  const q=cur;uns=false;
  qa.innerHTML='<div class="mrow"><p class="meta">'+T[q.t]+'　'+q.k+(MEMO[q.fam]?'　メモで「必ず出る」':q.lv=='◎'?'　よく出る':'')+'</p><button class="btn star" id="star" aria-pressed="'+((st.star||[]).includes(q.fam))+'">'+((st.star||[]).includes(q.fam)?'★ 保存ずみ':'☆ 保存')+'</button></div><p class="qt">'+q.q+'</p>'+(q.fig?'<div class="fig">'+q.fig+'</div>':'')+
  '<div class="opts">'+q.order.map((o,i)=>'<button class="opt" data-o="'+o+'"><b>'+(i+1)+'</b><span>'+q.ch[o]+'</span></button>').join('')+
- '<button class="opt dk" data-o="-1"><b>5</b><span>わからない…（まず2択にしぼる）</span></button></div>'+
- '<div class="row start ub"><button class="btn" id="unb" aria-pressed="false">自信ないけど答える</button><span class="src" id="cutm"></span></div>'+
+ '<button class="opt dk" data-o="-1"><b>5</b><span>わからない…（答えを見る）</span></button></div>'+
+ '<div class="row start ub"><button class="btn" id="cutb">2択にしぼる（ヒント）</button><button class="btn" id="unb" aria-pressed="false">自信ないけど答える</button><span class="src" id="cutm"></span></div>'+
  '<div id="hint">'+(!q.noGl&&q.why?'<details><summary>ヒントがほしい</summary><div class="dd">'+q.why+'</div></details>':'')+(!q.noGl&&q.f?'<details><summary>使う公式を見る</summary><div class="dd">'+q.f+'</div></details>':'')+'</div><div id="res"></div>';
- if(!q.noGl)mark(qa);$('#unb').onclick=togU;$('#star').onclick=()=>{st.star=st.star||[];const i=st.star.indexOf(q.fam);if(i<0)st.star.push(q.fam);else st.star.splice(i,1);save();const on=i<0;$('#star').setAttribute('aria-pressed',on);$('#star').textContent=on?'★ 保存ずみ':'☆ 保存';modeOptions()};foot()}
+ if(!q.noGl)mark(qa);$('#unb').onclick=togU;$('#cutb').onclick=cut2;$('#star').onclick=()=>{st.star=st.star||[];const i=st.star.indexOf(q.fam);if(i<0)st.star.push(q.fam);else st.star.splice(i,1);save();const on=i<0;$('#star').setAttribute('aria-pressed',on);$('#star').textContent=on?'★ 保存ずみ':'☆ 保存';modeOptions()};foot()}
 function others(q,lab){const rows=q.order.map((o,i)=>[o,i]).filter(x=>x[0]!=q.ai).map(([o,i])=>{let n=(q.cx&&q.cx[o])||(q.cxm&&q.cxm[q.ch[o]])||'';if(!n){const gs=found(q.ch[o]);n=gs.map(g=>'「'+g.w+'」＝'+g.d).join('<br>')}
  return'<tr><td class="ol">'+lab(i)+'</td><td>'+q.ch[o]+'</td><td>'+(n||'—')+'</td></tr>'}).join('');return'<h4>ほかの選択肢はなんだったの？</h4><div class="scroll"><table class="oth"><tbody>'+rows+'</tbody></table></div>'}
 function showRes(o,ok,r){const q=cur,cn=q.order.indexOf(q.ai)+1;$('#hint').hidden=true;
@@ -647,7 +648,8 @@ function showRes(o,ok,r){const q=cur,cn=q.order.indexOf(q.ai)+1;$('#hint').hidde
  '<p class="src">出典：'+q.src+(MEMO[q.fam]?'（'+MEMO[q.fam]+'）':'')+'　出やすさ '+q.lv+(ok?'':'　似た問題をこのあと2問出すね。')+'</p>'+askBox(q);
  if(!q.noGl)mark($('#res'))}
 function togU(){if(!cur||cur.done)return;uns=!uns;const b=$('#unb');if(b)b.setAttribute('aria-pressed',uns)}
-function dkPress(){if(!cur||cur.done)return;const wr=cur.order.filter(o=>o!=cur.ai&&!cur.cut);if(!cur.cut&&wr.length>=2){cur.cut=1;shuf(wr).slice(0,wr.length-1).forEach(o=>{const b=document.querySelector('#qa .opt[data-o="'+o+'"]');if(b){b.disabled=true;b.classList.add('out')}});const d=document.querySelector('#qa .opt.dk span');if(d)d.textContent='それでもわからない（答えを見る）';$('#cutm').textContent='2択にしぼったよ。勘でいいから、どっちか選んでみよう。';return}answer(-1)}
+function dkPress(){answer(-1)}
+function cut2(){if(!cur||cur.done||cur.cut)return;const wr=cur.order.filter(o=>o!=cur.ai);if(wr.length>=2){cur.cut=1;const cb=$('#cutb');if(cb)cb.disabled=true;shuf(wr).slice(0,wr.length-1).forEach(o=>{const b=document.querySelector('#qa .opt[data-o="'+o+'"]');if(b){b.disabled=true;b.classList.add('out')}});$('#cutm').textContent='2択にしぼったよ。勘でいいから、どっちか選んでみよう。'}}
 function answer(o){if(!cur||cur.done)return;cur.done=1;cur.conf=!cur.cut&&!uns;const ok=o==cur.ai,r=rec(cur.fam);r.n++;sess.n++;if(o<0)sess.d++;
  if(ok){r.c++;sess.c++;if(cur.conf){r.s++;if(r.s>=2)r.lw=0}else{r.s=0;r.lw=1;queue.push({fam:cur.fam,due:cnt+3})}}else{r.s=0;r.lw=1;queue.push({fam:cur.fam,due:cnt+1},{fam:cur.fam,due:cnt+3})}
  const ub=document.querySelector('#qa .ub');if(ub)ub.style.display='none';
@@ -658,7 +660,7 @@ function next(){cnt++;const f=pickFam();cur=f?make(f):null;if(f)last=f;render();
 $('#nx').onclick=()=>next();
 $('#qa').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b&&!b.disabled){const o=+b.dataset.o;if(o<0)dkPress();else answer(o)}});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'){$('#tip').hidden=true;return}if($('#vq').hidden||e.target.matches('select,input,textarea'))return;
- if(cur&&!cur.done&&/^[1-6]$/.test(e.key)){if(e.key=='5')dkPress();else if(e.key=='6')togU();else{const o=cur.order[+e.key-1],b=document.querySelector('#qa .opt[data-o="'+o+'"]');if(o!=null&&b&&!b.disabled)answer(o)}}
+ if(cur&&!cur.done&&/^[1-7]$/.test(e.key)){if(e.key=='5')dkPress();else if(e.key=='6')togU();else if(e.key=='7')cut2();else{const o=cur.order[+e.key-1],b=document.querySelector('#qa .opt[data-o="'+o+'"]');if(o!=null&&b&&!b.disabled)answer(o)}}
  else if(e.key=='Enter'&&document.activeElement.id!='nx'&&(!cur||cur.done)){e.preventDefault();next()}});
 
 // ---- 本番テスト ----
@@ -720,7 +722,6 @@ $('#vx').addEventListener('click',e=>{
  const cl=e.target.closest('.cell');if(cl){panel(null);const t=document.getElementById('x'+cl.dataset.j);if(t){const pp=$('#paper');if(pp.classList.contains('onlyng')&&t.closest('.okit')){pp.classList.remove('onlyng');$('#exflt').setAttribute('aria-pressed','false')}t.scrollIntoView({block:'center'})}return}
  const ut=e.target.closest('.unt');if(ut){if(!EX||EX.done)return;EX.un=EX.un||{};const id=+ut.dataset.u;EX.un[id]=!EX.un[id];ut.setAttribute('aria-pressed',!!EX.un[id]);const fp=$('#fp');if(fp&&!fp.hidden&&fp.dataset.k=='sheet')fp.innerHTML=sheetPanel();exSave();return}
  const b=e.target.closest('.ec');if(!b||!EX||EX.done||b.disabled)return;const i=+b.dataset.i,o=+b.dataset.o,it=byId(i);
- if(o==-1&&b.dataset.c!='1'){b.dataset.c='1';b.querySelector('span').textContent='ほんとに答えを見る？もう1回押すと0点で答えが出るよ。迷ってるなら1つ選んで「？ 自信なし」にしておくと、当たれば点になる。';return}
  EX.ans[i]=o;
  if(o==-1){const pi=EX.ex.paras.findIndex(p=>p.parts.includes(i));let ne;if(it.sec==2){$('#pp'+pi).outerHTML=paraHTML(EX.ex.paras[pi],pi);ne=$('#pp'+pi)}else{$('#x'+i).outerHTML=mcHTML(it);ne=$('#x'+i)}
   if(EX.help)mark(ne);else ne.querySelectorAll('.kai').forEach(k=>mark(k))}
