@@ -123,6 +123,7 @@ details summary::-webkit-details-marker{display:none}details summary::before{con
 .opt:disabled,.ec:disabled{cursor:default}
 .ec[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--on)}.ec[aria-pressed=true] b{color:var(--on)}
 #hint{margin-top:12px}
+#star,#okb{white-space:nowrap;word-break:normal;flex-shrink:0;padding-left:10px;padding-right:10px;width:auto}
 .sm{margin:4px 0 8px;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .pl{display:grid;grid-template-columns:2em minmax(0,1fr);gap:4px 8px;padding:14px 0;border-top:1px solid var(--line)}.pl .no{font-weight:700;color:var(--navy);font-size:var(--fh)}.pl h3,.kt h3{margin:0 0 4px;font-size:var(--fb);font-weight:700;color:var(--ink)}.pl .ok{color:var(--navy);margin-left:8px}.pl .track{height:8px;margin:8px 0 2px}.pl .row{margin-top:8px;gap:8px}
 .kt{padding:16px 0;border-top:1px solid var(--line)}.kt .pt{color:var(--sub);font-weight:400;margin-left:8px}.kt .row{margin-top:8px}#kata{scroll-margin-top:120px}
@@ -574,17 +575,18 @@ let mode='auto',topic='',queue=[],cnt=0,cur=null,last='',lastV={},mock=null,sess
 
 function make(fam){const F=FAM[fam];let q;if(F.g){const g=G[fam];for(let i=0;i<20;i++){q=Object.assign({fam,t:g.t,k:g.k,lv:g.lv},g.fn());if(q.ch.length==4&&new Set(q.ch).size==4)break}}else{let vs=F.v;if(vs.length>1)vs=vs.filter(v=>v!==lastV[fam]);q=P(vs);lastV[fam]=q}
  const ai=q.ans!=null?q.ans:0;let order=q.ch.map((_,i)=>i);if(!q.noShuf)order=shuf(order);return Object.assign({},q,{order,ai})}
-function okFam(f){if(mode=='learned')return learned(f);if(mode=='calc')return CALC.includes(f);if(mode.startsWith('f:'))return f==mode.slice(2);if(mode=='term')return isT(f);if(mode=='star')return (st.star||[]).includes(f);if(mode=='memo')return !!MEMO[f];if(mode=='formula')return !isT(f)&&kindOf(f)=='公式';if(mode=='new')return !isT(f)&&!(st.f[f]&&st.f[f].n);if(mode=='wrong')return !!(st.f[f]&&st.f[f].lw);if(isT(f))return false;return !(mode=='topic'&&topic)||FAM[f].t==topic}
-function modeFams(){let fams=Object.keys(FAM);if(mode=='term')fams=fams.filter(isT);else if(mode=='star'||mode=='new'||mode=='memo'||mode=='formula'||mode=='calc'||mode=='learned'||mode.startsWith('f:'))fams=fams.filter(okFam);else if(mode!='wrong')fams=fams.filter(f=>!isT(f));if(mode=='topic'&&topic)fams=fams.filter(f=>FAM[f].t==topic);if(mode=='wrong')fams=fams.filter(f=>st.f[f]&&st.f[f].lw);return fams}
+function okFam(f){if(mode=='sk')return SK(f);if(mode=='learned')return learned(f);if(mode=='calc')return CALC.includes(f);if(mode.startsWith('f:'))return f==mode.slice(2);if(mode=='term')return isT(f);if(mode=='star')return (st.star||[]).includes(f);if(mode=='memo')return !!MEMO[f];if(mode=='formula')return !isT(f)&&kindOf(f)=='公式';if(mode=='new')return !isT(f)&&!(st.f[f]&&st.f[f].n);if(mode=='wrong')return !!(st.f[f]&&st.f[f].lw);if(isT(f))return false;return !(mode=='topic'&&topic)||FAM[f].t==topic}
+function modeFams(){let fams=Object.keys(FAM);if(mode=='term')fams=fams.filter(isT);else if(mode=='star'||mode=='new'||mode=='memo'||mode=='formula'||mode=='calc'||mode=='learned'||mode=='sk'||mode.startsWith('f:'))fams=fams.filter(okFam);else if(mode!='wrong')fams=fams.filter(f=>!isT(f));if(mode=='topic'&&topic)fams=fams.filter(f=>FAM[f].t==topic);if(mode=='wrong')fams=fams.filter(f=>st.f[f]&&st.f[f].lw);return fams}
 const learned=f=>!!(st.f[f]&&st.f[f].s>=2&&!st.f[f].lw);
 function meterRow(lab,fs,big){const n=fs.length,a=fs.filter(learned).length,b=fs.filter(f=>st.f[f]&&st.f[f].n&&!learned(f)).length;return'<div class="bar'+(big?' big':'')+'"><span>'+lab+'</span><div class="track st"><i style="width:'+(n?a/n*100:0)+'%"></i><i class="p" style="width:'+(n?b/n*100:0)+'%"></i></div><span style="text-align:right">'+a+' / '+n+'</span></div>'}
 function qmeter(){const el=$('#qm');if(!el)return;if(mode=='wrong'){const n=Object.keys(st.f).filter(f=>st.f[f].lw&&FAM[f]).length;el.innerHTML='<div class="qm"><span>間違えたとこ のこり '+n+'問（2回つづけて自信ありで正解すると卒業）</span></div>';return}
  const fs=mode=='new'?Object.keys(FAM).filter(f=>!isT(f)):modeFams(),n=fs.length,a=fs.filter(learned).length,b=fs.filter(f=>st.f[f]&&st.f[f].n&&!learned(f)).length;
- el.innerHTML=n?'<div class="qm"><span>覚えた '+a+' / '+n+'（'+Math.round(a/n*100)+'%）</span><div class="track st"><i style="width:'+a/n*100+'%"></i><i class="p" style="width:'+b/n*100+'%"></i></div></div>':''}
-function pickFam(){const due=queue.findIndex(x=>x.due<=cnt&&okFam(x.fam));if(due>=0&&mode!='mock')return queue.splice(due,1)[0].fam;
- let fams=modeFams();
+ const lf=fs.filter(f=>!learned(f));el.innerHTML=n?'<div class="qm"><span>覚えた '+a+' / '+n+'（'+Math.round(a/n*100)+'%）</span><div class="track st"><i style="width:'+a/n*100+'%"></i><i class="p" style="width:'+b/n*100+'%"></i></div>'+(lf.length&&lf.length<=3?'<span style="grid-column:1/-1">のこり：'+lf.map(f=>NAME[f]||f).join('、')+'（2回つづけて自信ありで正解すると「覚えた」）</span>':'')+'</div>':''}
+const SK=f=>!!(st.sk&&st.sk.includes(f));
+function pickFam(){const keepSK=mode=='learned'||mode=='sk'||mode.startsWith('f:');const due=queue.findIndex(x=>x.due<=cnt&&okFam(x.fam)&&(keepSK||!SK(x.fam)));if(due>=0&&mode!='mock')return queue.splice(due,1)[0].fam;
+ let fams=modeFams();if(!keepSK)fams=fams.filter(f=>!SK(f));
  if(!fams.length)return null;if(fams.length>1)fams=fams.filter(f=>f!=last);
- const w=fams.map(f=>{const r=st.f[f];const lv=(FAM[f].g?G[f].lv:FAM[f].v[0].lv)=='◎'?3:2;const wr=r&&r.n?1-r.c/r.n:0.5;return lv*(0.5+2*wr)*(r&&r.lw?2:1)*(MEMO[f]?2:1)});
+ const w=fams.map(f=>{const r=st.f[f];const lv=(FAM[f].g?G[f].lv:FAM[f].v[0].lv)=='◎'?3:2;const wr=r&&r.n?1-r.c/r.n:0.5;return lv*(0.5+2*wr)*(r&&r.lw?2:1)*(MEMO[f]?2:1)*((mode=='memo'||mode=='calc'||mode=='formula')?(learned(f)?0.15:3):1)});
  let x=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<fams.length;i++){x-=w[i];if(x<=0)return fams[i]}return fams[0]}
 function buildMock(){const by=k=>shuf(Object.keys(FAM).filter(f=>!isT(f)&&(FAM[f].g?G[f].k:FAM[f].v[0].k)==k));const c=by('概念').slice(0,8),f=by('穴埋め').slice(0,5),k=by('計算').slice(0,7);return{list:c.concat(f,k),i:0,res:[]}}
 
@@ -670,7 +672,7 @@ function exSubmit(auto){if(!EX||EX.done)return;EX.done=1;EX.auto=auto?1:0;EX.t1=
 function exNew(lim,help){EX={ex:buildExam(),ans:{},t0:Date.now(),lim,help,done:0};exSave();exPaper();window.scrollTo({top:0})}
 // ---- 一問一答 ----
 function modeOptions(){const n=Object.keys(st.f).filter(f=>st.f[f].lw&&FAM[f]).length,m=$('#mode');
- m.innerHTML=(mode.startsWith('f:')?'<option value="'+mode+'">この型だけ：'+((KATA.find(k=>k.fam==mode.slice(2))||{}).t||NAME[mode.slice(2)]||'')+'</option>':'')+'<option value="memo">絶対出るとこだけ（'+Object.keys(MEMO).filter(f=>FAM[f]).length+'種類）</option><option value="calc">計算だけ（問題3・4の型）</option><option value="formula">公式だけ</option><option value="auto">おまかせ（苦手なとこ多め）</option><option value="term">まずは用語から</option><option value="wrong">間違えたとこだけ（'+n+'問）</option><option value="new">まだ解いてない型だけ</option><option value="learned">覚えた問題だけ（確認用・'+Object.keys(FAM).filter(learned).length+'問）</option><option value="star">保存した問題（'+(st.star||[]).filter(f=>FAM[f]).length+'問）</option><optgroup label="回でしぼる">'+Object.keys(T).map(k=>'<option value="t:'+k+'">'+T[k]+'</option>').join('')+'</optgroup>';
+ m.innerHTML=(mode.startsWith('f:')?'<option value="'+mode+'">この型だけ：'+((KATA.find(k=>k.fam==mode.slice(2))||{}).t||NAME[mode.slice(2)]||'')+'</option>':'')+'<option value="memo">絶対出るとこだけ（'+Object.keys(MEMO).filter(f=>FAM[f]).length+'種類）</option><option value="calc">計算だけ（問題3・4の型）</option><option value="formula">公式だけ</option><option value="auto">おまかせ（苦手なとこ多め）</option><option value="term">まずは用語から</option><option value="wrong">間違えたとこだけ（'+n+'問）</option><option value="new">まだ解いてない型だけ</option><option value="learned">覚えた問題だけ（確認用・'+Object.keys(FAM).filter(learned).length+'問）</option>'+((st.sk||[]).length?'<option value="sk">「もう大丈夫」にした問題（'+st.sk.length+'問）</option>':'')+'<option value="star">保存した問題（'+(st.star||[]).filter(f=>FAM[f]).length+'問）</option><optgroup label="回でしぼる">'+Object.keys(T).map(k=>'<option value="t:'+k+'">'+T[k]+'</option>').join('')+'</optgroup>';
  m.value=mode=='topic'?'t:'+topic:mode}
 const wn=modeOptions;
 const setMode=v=>{if(v.startsWith('t:')){mode='topic';topic=v.slice(2)}else{mode=v;topic=''}modeOptions();cur=null;next()};
@@ -684,12 +686,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('.term');if(b){e.
 function render(){const qa=$('#qa');
  if(!cur){qa.innerHTML='<p class="empty">'+(mode=='wrong'?'間違えた問題はゼロ！全部クリアしてるよ。':mode=='star'?'保存した問題はまだないよ。問題の右上の「☆ 保存」で保存できる。':mode=='new'?'全部の型に一度は挑戦ずみ！':'出せる問題がないみたい。')+'</p>';foot();return}
  const q=cur;uns=false;
- qa.innerHTML='<div class="mrow"><p class="meta">'+T[q.t]+'　'+q.k+(MEMO[q.fam]?'　メモで「必ず出る」':q.lv=='◎'?'　よく出る':'')+'</p><button class="btn star" id="star" aria-pressed="'+((st.star||[]).includes(q.fam))+'">'+((st.star||[]).includes(q.fam)?'★ 保存ずみ':'☆ 保存')+'</button></div><p class="qt">'+q.q+'</p>'+(q.fig?'<div class="fig">'+q.fig+'</div>':'')+
+ qa.innerHTML='<div class="mrow"><p class="meta">'+T[q.t]+'　'+q.k+(MEMO[q.fam]?'　メモで「必ず出る」':q.lv=='◎'?'　よく出る':'')+'</p><button class="btn star" id="star" aria-pressed="'+((st.star||[]).includes(q.fam))+'">'+((st.star||[]).includes(q.fam)?'★ 保存ずみ':'☆ 保存')+'</button><button class="btn star" id="okb" aria-pressed="'+SK(q.fam)+'">'+(SK(q.fam)?'やっぱり出す':'もう大丈夫')+'</button></div><p class="qt">'+q.q+'</p>'+(q.fig?'<div class="fig">'+q.fig+'</div>':'')+
  '<div class="opts">'+q.order.map((o,i)=>'<button class="opt" data-o="'+o+'"><b>'+(i+1)+'</b><span>'+q.ch[o]+'</span></button>').join('')+
  '<button class="opt dk" data-o="-1"><b>5</b><span>わからない…（答えを見る）</span></button></div>'+
  '<div class="row start ub"><button class="btn" id="cutb">2択にしぼる（ヒント）</button><button class="btn" id="unb" aria-pressed="false">自信ないけど答える</button><span class="src" id="cutm"></span></div>'+
  '<div id="hint">'+(!q.noGl&&q.why?'<details><summary>ヒントがほしい</summary><div class="dd">'+q.why+'</div></details>':'')+(!q.noGl&&q.f?'<details><summary>使う公式を見る</summary><div class="dd">'+q.f+'</div></details>':'')+'</div><div id="res"></div>';
- if(!q.noGl)mark(qa);$('#unb').onclick=togU;$('#cutb').onclick=cut2;$('#star').onclick=()=>{st.star=st.star||[];const i=st.star.indexOf(q.fam);if(i<0)st.star.push(q.fam);else st.star.splice(i,1);save();const on=i<0;$('#star').setAttribute('aria-pressed',on);$('#star').textContent=on?'★ 保存ずみ':'☆ 保存';modeOptions()};foot()}
+ if(!q.noGl)mark(qa);$('#unb').onclick=togU;$('#cutb').onclick=cut2;$('#okb').onclick=()=>{st.sk=st.sk||[];const i=st.sk.indexOf(q.fam),r=rec(q.fam);if(i<0){st.sk.push(q.fam);r.s=Math.max(r.s||0,2);r.lw=0}else st.sk.splice(i,1);save();modeOptions();if(i<0)next();else{$('#okb').setAttribute('aria-pressed',false);$('#okb').textContent='もう大丈夫'}foot()};$('#star').onclick=()=>{st.star=st.star||[];const i=st.star.indexOf(q.fam);if(i<0)st.star.push(q.fam);else st.star.splice(i,1);save();const on=i<0;$('#star').setAttribute('aria-pressed',on);$('#star').textContent=on?'★ 保存ずみ':'☆ 保存';modeOptions()};foot()}
 function others(q,lab){const rows=q.order.map((o,i)=>[o,i]).filter(x=>x[0]!=q.ai).map(([o,i])=>{let n=(q.cx&&q.cx[o])||(q.cxm&&q.cxm[q.ch[o]])||'';if(!n){const gs=found(q.ch[o]);n=gs.map(g=>'「'+g.w+'」＝'+g.d).join('<br>')}
  return'<tr><td class="ol">'+lab(i)+'</td><td>'+q.ch[o]+'</td><td>'+(n||'—')+'</td></tr>'}).join('');return'<h4>ほかの選択肢はなんだったの？</h4><div class="scroll"><table class="oth"><tbody>'+rows+'</tbody></table></div>'}
 function showRes(o,ok,r){const q=cur,cn=q.order.indexOf(q.ai)+1;$('#hint').hidden=true;
@@ -821,8 +823,8 @@ let EXP=null;const exPts=()=>{if(!EXP){EXP={};buildExam().items.forEach(it=>{EXP
 function kataR(){const el=$('#katas');if(!el)return;const P=exPts();
  el.innerHTML=KATA.map(k=>'<div class="kt"><h3>問題'+k.k+'　'+k.t+'<span class="pt">'+(P[k.k]||2)+'点</span></h3><p class="sm"><b>ようするに</b>　'+(k.sm||SUMM[k.fam]||'')+'</p><p><b>手順</b>　'+k.how+'</p>'+(k.ex?'<p class="src">例：'+k.ex+'</p>':'')+(k.st?k.st():'')+(k.fig?k.fig():'')+'<div class="row start"><button class="btn" data-go="f:'+k.fam+'">この型だけ練習</button></div></div>').join('')}
 function planR(){const el=$('#plan');if(!el)return;const P=exPts();
- const c=fs=>({n:fs.length,a:fs.filter(learned).length,b:fs.filter(f=>st.f[f]&&st.f[f].n&&!learned(f)).length});
- const bar=o=>'<div class="track st"><i style="width:'+(o.n?o.a/o.n*100:0)+'%"></i><i class="p" style="width:'+(o.n?o.b/o.n*100:0)+'%"></i></div><p class="src">覚えた '+o.a+' / '+o.n+'</p>';
+ const c=fs=>({left:fs.filter(f=>!learned(f)),n:fs.length,a:fs.filter(learned).length,b:fs.filter(f=>st.f[f]&&st.f[f].n&&!learned(f)).length});
+ const bar=o=>'<div class="track st"><i style="width:'+(o.n?o.a/o.n*100:0)+'%"></i><i class="p" style="width:'+(o.n?o.b/o.n*100:0)+'%"></i></div><p class="src">覚えた '+o.a+' / '+o.n+(o.n-o.a&&o.n-o.a<=3?'　のこり：'+o.left.map(f=>NAME[f]||f).join('、'):'')+'</p>';
  const memo=c(Object.keys(MEMO).filter(f=>FAM[f])),calc=c(CALC),xs=st.ex||[],best=xs.length?Math.max(...xs.map(r=>r.s)):0,last=xs[xs.length-1],wr=Object.keys(st.f).filter(f=>st.f[f].lw&&FAM[f]).length;
  const ST=[
   {t:'絶対出るとこを全部「覚えた」にする',d:'授業で「出す」と言われた所（PDFのメモの所）。2回つづけて自信ありで正解すると「覚えた」になる。',m:bar(memo),ok:memo.n&&memo.a==memo.n,b:'<button class="btn main" data-go="memo">絶対出るとこだけ をやる</button>'},
