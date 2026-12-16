@@ -660,7 +660,7 @@ const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const byId=id=>EX.ex.items.find(x=>x.id==id);
 const RS={ok:'正解（2点）',ng:'不正解（0点）',dk:'わからない（0点）',na:'未解答（0点）'};
 const res=it=>{const a=EX.ans[it.id];return a==null?'na':a==-1?'dk':a==it.ai?'ok':'ng'};
-const rev=it=>EX.done||EX.ans[it.id]==-1;
+const rev=it=>EX.done||EX.ans[it.id]==-1||(EX.each&&EX.ans[it.id]!=null);
 const unt=it=>rev(it)?(EX.un&&EX.un[it.id]?'<p class="src">「自信なし」にしていた問題</p>':''):'<button class="unt" type="button" data-u="'+it.id+'" aria-pressed="'+!!(EX.un&&EX.un[it.id])+'">？ 自信なし</button>';
 const lbl=(it,i)=>it.noShuf?'':MAR[i];
 function exCount(){const el=$('#exc');if(el)el.textContent=EX.ex.items.filter(x=>EX.ans[x.id]!=null).length+'/'+EX.ex.items.length}
@@ -669,7 +669,7 @@ function exSubmit(auto){if(!EX||EX.done)return;EX.done=1;EX.auto=auto?1:0;EX.t1=
  EX.ex.items.forEach(it=>{const ok=EX.ans[it.id]==it.ai;if(ok){sc+=it.pt||2;ps[it.sec]+=it.pt||2}if(!FAM[it.fam])return;const r=rec(it.fam);r.n++;const un=EX.un&&EX.un[it.id];if(ok){r.c++;if(un){r.s=0;r.lw=1}else{r.s++;if(r.s>=2)r.lw=0}}else{r.s=0;r.lw=1}});
  EX.score=sc;EX.ps=ps;const d=new Date(),z=n=>String(n).padStart(2,'0');st.ex=(st.ex||[]).concat([{d:d.getFullYear()+'/'+z(d.getMonth()+1)+'/'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes()),s:sc,p:ps.slice(1),m:Math.round((EX.t1-EX.t0)/60000)}]).slice(-30);
  save();exSave();exPaper();window.scrollTo({top:0});wn()}
-function exNew(lim,help){EX={ex:buildExam(),ans:{},t0:Date.now(),lim,help,done:0};exSave();exPaper();window.scrollTo({top:0})}
+function exNew(lim,help,each){EX={ex:buildExam(),ans:{},t0:Date.now(),lim,help,each,done:0};exSave();exPaper();window.scrollTo({top:0})}
 // ---- 一問一答 ----
 function modeOptions(){const n=Object.keys(st.f).filter(f=>st.f[f].lw&&FAM[f]).length,m=$('#mode');
  m.innerHTML=(mode.startsWith('f:')?'<option value="'+mode+'">この型だけ：'+((KATA.find(k=>k.fam==mode.slice(2))||{}).t||NAME[mode.slice(2)]||'')+'</option>':'')+'<option value="memo">絶対出るとこだけ（'+Object.keys(MEMO).filter(f=>FAM[f]).length+'種類）</option><option value="calc">計算だけ（問題3・4の型）</option><option value="formula">公式だけ</option><option value="auto">おまかせ（苦手なとこ多め）</option><option value="term">まずは用語から</option><option value="wrong">間違えたとこだけ（'+n+'問）</option><option value="new">まだ解いてない型だけ</option><option value="learned">覚えた問題だけ（確認用・'+Object.keys(FAM).filter(learned).length+'問）</option>'+((st.sk||[]).length?'<option value="sk">「もう大丈夫」にした問題（'+st.sk.length+'問）</option>':'')+'<option value="star">保存した問題（'+(st.star||[]).filter(f=>FAM[f]).length+'問）</option><optgroup label="回でしぼる">'+Object.keys(T).map(k=>'<option value="t:'+k+'">'+T[k]+'</option>').join('')+'</optgroup>';
@@ -756,16 +756,17 @@ function exPaper(){const e=EX.ex,its=s=>e.items.filter(x=>x.sec==s).map(mcHTML).
   $('#exok').onclick=()=>exSubmit(false)};
  clearInterval(exT);exT=setInterval(exTick,1000);exTick();exCount()}
 function exHome(){clearInterval(exT);const sv=exLoad();
- $('#vx').innerHTML='<h2>期末の予想問題、やってみよう</h2><p>本番と同じで、全部答えてから「提出する」を押すと採点されるよ。それまで答えは出ないから、本番のつもりでどうぞ。</p>'+
+ $('#vx').innerHTML='<h2>期末の予想問題、やってみよう</h2><p>本番と同じで、全部答えてから「提出する」を押すと採点されるよ。それまで答えは出ないから、本番のつもりでどうぞ。「答え合わせ」を「1問ずつ見る」にすると、選んだらすぐ答えと解説が出るよ（点数は提出したときにまとめて出る）。</p>'+
  '<div class="set"><span class="lab">制限時間</span><div class="seg" id="sgl"><button data-v="3600" aria-pressed="true">60分（本番と同じ）</button><button data-v="0" aria-pressed="false">なし</button></div></div>'+
  '<div class="set"><span class="lab">用語の説明</span><div class="seg" id="sgh"><button data-v="0" aria-pressed="true">なし（本番と同じ）</button><button data-v="1" aria-pressed="false">押すと見られる</button></div></div>'+
+ '<div class="set"><span class="lab">答え合わせ</span><div class="seg" id="sge"><button data-v="0" aria-pressed="true">提出してから（本番と同じ）</button><button data-v="1" aria-pressed="false">1問ずつ見る</button></div></div>'+
  '<div class="row start"><button class="btn main big" id="exgo">スタート</button>'+(sv&&!sv.done?'<button class="btn" id="exres">続きからやる</button>':'')+(sv&&sv.done?'<button class="btn" id="exv">この前の結果（'+sv.score+'点）を見る</button>':'')+'</div>'+
  '<h2>どんな試験？</h2><div class="scroll"><table class="info"><tbody>'+
  '<tr><th>試験時間</th><td>60分（第12回スライド：12:00〜13:00 試験、13:00〜14:00 解説）</td></tr><tr><th>範囲</th><td>第8〜12回。MATLABのコマンドは出ないよ（第12回スライドより）</td></tr>'+
  '<tr><th>問題1</th><td>選択式（考え方）8問</td></tr><tr><th>問題2</th><td>文中の（イ）〜（ヘ）を①②から選ぶ穴埋め 6問（中間の問題2と同じ形式）</td></tr><tr><th>問題3</th><td>畳み込みの手計算・z変換・伝達関数の計算 5問（メモで「絶対に出す」「配点高め」とされた所）</td></tr><tr><th>問題4</th><td>IIRフィルタ（伝達関数・インパルス応答・極・安定性）5問</td></tr>'+
  '<tr><th>配点</th><td>1問2点（問題3の(1)(3)だけ3点）の50点満点。期末が50点なのはスライドに書いてあること。問題ごとの配点はこのアプリで決めた仮の配点</td></tr><tr><th>わからない</th><td>選ぶとその問題は0点だけど、すぐ答えと解説が見られる（あとで変えるのはナシ）</td></tr></tbody></table></div>'+
  '<p class="src">1問ずつ答えを見ながら進めたいときは「一問一答」へ。</p>';
- $('#exgo').onclick=()=>exNew(+document.querySelector('#sgl [aria-pressed=true]').dataset.v,document.querySelector('#sgh [aria-pressed=true]').dataset.v=='1');
+ $('#exgo').onclick=()=>exNew(+document.querySelector('#sgl [aria-pressed=true]').dataset.v,document.querySelector('#sgh [aria-pressed=true]').dataset.v=='1',document.querySelector('#sge [aria-pressed=true]').dataset.v=='1');
  if($('#exres'))$('#exres').onclick=()=>{EX=sv;exPaper();if(EX.lim&&Date.now()-EX.t0>=EX.lim*1000)exSubmit(true)};
  if($('#exv'))$('#exv').onclick=()=>{EX=sv;exPaper();window.scrollTo({top:0})}}
 $('#vx').addEventListener('click',e=>{
@@ -775,7 +776,7 @@ $('#vx').addEventListener('click',e=>{
  const ut=e.target.closest('.unt');if(ut){if(!EX||EX.done)return;EX.un=EX.un||{};const id=+ut.dataset.u;EX.un[id]=!EX.un[id];ut.setAttribute('aria-pressed',!!EX.un[id]);const fp=$('#fp');if(fp&&!fp.hidden&&fp.dataset.k=='sheet')fp.innerHTML=sheetPanel();exSave();return}
  const b=e.target.closest('.ec');if(!b||!EX||EX.done||b.disabled)return;const i=+b.dataset.i,o=+b.dataset.o,it=byId(i);
  EX.ans[i]=o;
- if(o==-1){const pi=EX.ex.paras.findIndex(p=>p.parts.includes(i));let ne;if(it.sec==2){$('#pp'+pi).outerHTML=paraHTML(EX.ex.paras[pi],pi);ne=$('#pp'+pi)}else{$('#x'+i).outerHTML=mcHTML(it);ne=$('#x'+i)}
+ if(o==-1||EX.each){const pi=EX.ex.paras.findIndex(p=>p.parts.includes(i));let ne;if(it.sec==2){$('#pp'+pi).outerHTML=paraHTML(EX.ex.paras[pi],pi);ne=$('#pp'+pi)}else{$('#x'+i).outerHTML=mcHTML(it);ne=$('#x'+i)}
   if(EX.help)mark(ne);else ne.querySelectorAll('.kai').forEach(k=>mark(k))}
  else document.querySelectorAll('.ec[data-i="'+i+'"]').forEach(x=>x.setAttribute('aria-pressed',x===b));
  const fp=$('#fp');if(fp&&!fp.hidden&&fp.dataset.k=='sheet')fp.innerHTML=sheetPanel();exCount();exSave()});
